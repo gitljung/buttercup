@@ -185,21 +185,21 @@
   "slug": "yatai",
   "name": "Yatai",
   "doc": "Yatai",
-  "version": 23,
-  "exported": "2026-11-29 10:40"
+  "version": 24,
+  "exported": "2026-11-29 11:12"
  },
  {
   "slug": "yatai-event",
   "name": "Yatai – event (grill ute, allt utfällt)",
   "doc": "Yatai",
-  "version": 23,
-  "exported": "2026-11-29 10:46"
+  "version": 24,
+  "exported": "2026-11-29 11:18"
  },
  {
   "slug": "yatai-transport",
   "name": "Yatai – transport (allt infällt)",
   "doc": "Yatai",
-  "version": 23,
-  "exported": "2026-11-29 10:52"
+  "version": 24,
+  "exported": "2026-11-29 11:24"
  }
 ]
