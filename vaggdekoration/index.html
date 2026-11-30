@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Väggdekoration – STEP till byggsats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gul:#fbc021;--chili:#c8321a;--ox:#5a1a14;--cream:#f6efe2;--ink:#1d1a16;--mut:#655e54;--blue:#143c7d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--cream);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif}
+header{display:flex;align-items:baseline;gap:14px;padding:10px 18px;background:var(--ink);color:var(--cream)}
+header h1{font:28px Anton,Impact,sans-serif;letter-spacing:.5px;margin:0;color:var(--gul)}
+header span{color:#d8cbb4;font-size:14px}
+main{display:grid;grid-template-columns:340px 1fr;height:calc(100% - 52px)}
+aside{overflow:auto;padding:14px 16px;border-right:2px solid #e2d6c0;background:#fbf7ef}
+h2{font:700 15px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;margin:16px 0 6px;color:var(--ox)}
+#drop{border:2px dashed var(--mut);border-radius:10px;padding:16px;text-align:center;cursor:pointer;background:#fff}
+#drop.over{border-color:var(--chili);background:#fff4e8}
+#drop b{display:block;font:20px Anton,sans-serif;color:var(--ink)}
+.rad{display:grid;grid-template-columns:1fr 92px;gap:6px;align-items:center;margin:3px 0}
+.rad label{font-size:14px}
+.rad input,.rad select{width:100%;padding:4px 6px;border:1px solid #cdbfa6;border-radius:6px;font:inherit;background:#fff}
+button{font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.5px;border-radius:8px;padding:8px 12px;cursor:pointer;border:2px solid var(--ink);background:#fff}
+button.pri{background:var(--gul)}
+button:disabled{opacity:.45;cursor:default}
+.knappar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#status{font-size:13px;color:var(--mut);margin-top:8px;white-space:pre-line}
+#status.fel{color:var(--chili)}
+#vy{position:relative;background:#e9e1d2}
+#vy canvas{display:block}
+#legend{position:absolute;left:12px;bottom:10px;background:rgba(255,255,255,.85);border-radius:8px;padding:6px 10px;font-size:13px}
+#legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px -1px 10px}
+#info{position:absolute;right:12px;top:10px;background:rgba(29,26,22,.85);color:var(--cream);border-radius:8px;padding:8px 12px;font-size:13px;max-width:360px;white-space:pre-line}
+#vis{position:absolute;left:12px;top:10px;background:rgba(255,255,255,.85);border-radius:8px;padding:6px 10px;font-size:13px}
+.not{font-size:12.5px;color:var(--mut);margin-top:14px}
+@media (max-width:800px){main{grid-template-columns:1fr;grid-template-rows:auto 60vh;height:auto}aside{border-right:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<header><h1>VÄGGDEKORATION</h1><span>STEP → lameller + slitsad bakskiva · allt räknas i din webbläsare, filen lämnar aldrig datorn</span></header>
+<main>
+<aside>
+  <div id="drop"><b>Släpp STEP-fil här</b>eller klicka för att välja (.step/.stp)<input id="fil" type="file" accept=".step,.stp,.STEP,.STP" hidden></div>
+  <div class="knappar"><button id="exempel">Ladda exempel-STEP (1200×800)</button></div>
+  <div id="status">Väntar på fil.</div>
+
+  <h2>Modell</h2>
+  <div class="rad"><label>Framsida (reliefen pekar mot)</label><select id="fram"><option value="auto">auto (tunnaste axeln)</option><option>+Z</option><option>-Z</option><option>+Y</option><option>-Y</option><option>+X</option><option>-X</option></select></div>
+  <div class="rad"><label>Lamellerna står längs</label><select id="langs"><option value="hojd">höjden (stående)</option><option value="bredd">bredden (liggande)</option></select></div>
+  <div class="rad"><label>Tessellering, tolerans mm</label><input id="tol" type="number" step="0.05" value="0.1"></div>
+  <div class="rad"><label>Kapa bort bakifrån, mm</label><input id="kapa" type="number" step="1" value="0"></div>
+
+  <h2>Byggsats</h2>
+  <div class="rad"><label>Material</label><input id="material" value="MDF"></div>
+  <div class="rad"><label>Lamelltjocklek t</label><input id="t" type="number" step="0.5" value="18"></div>
+  <div class="rad"><label>c/c lameller</label><input id="cc" type="number" step="1" value="50"></div>
+  <div class="rad"><label>Bakskiva tjocklek</label><input id="tb" type="number" step="0.5" value="18"></div>
+  <div class="rad"><label>Bakskiva kant utanför</label><input id="marg" type="number" step="1" value="40"></div>
+  <div class="rad"><label>Minsta djup</label><input id="dmin" type="number" step="1" value="25"></div>
+  <div class="rad"><label>Tapplängd</label><input id="tapp" type="number" step="1" value="60"></div>
+  <div class="rad"><label>Tappar per lamell</label><input id="ntapp" type="number" step="1" value="3"></div>
+  <div class="rad"><label>Spel per sida (slits)</label><input id="spel" type="number" step="0.05" value="0.2"></div>
+  <div class="rad"><label>Fräs Ø (dogbone i slitsar)</label><input id="fras" type="number" step="0.5" value="6"></div>
+  <div class="rad"><label>Profilsteg längs lamell</label><input id="steg" type="number" step="0.5" value="1"></div>
+  <div class="knappar"><button id="rakna" class="pri" disabled>Räkna om</button></div>
+
+  <h2>Ladda ner</h2>
+  <div class="knappar">
+    <button id="dl_lam" disabled>lameller.dxf</button>
+    <button id="dl_bak" disabled>bakskiva.dxf</button>
+    <button id="dl_csv" disabled>stycklista.csv</button>
+  </div>
+  <p class="not">DXF 1:1 i mm. Lameller: lager KONTUR (ytterkontur med tappar) och GRAVYR (L01…, UPP-pil). Bakskiva: KONTUR, SLITS (med dogbone Ø fräs i hörnen) och GRAVYR (nummer vid slitsraden). Lamellernas framkant = STEP-ytans snitt i lamellens mittplan. Ingen nesting eller skarvning i denna version.</p>
+</aside>
+<section id="vy">
+  <div id="vis"><label><input type="checkbox" id="v_step" checked> STEP</label> &nbsp;<label><input type="checkbox" id="v_lam" checked> lameller</label> &nbsp;<label><input type="checkbox" id="v_bak" checked> bakskiva</label></div>
+  <div id="info">Ingen modell laddad.</div>
+  <div id="legend"><i style="background:#9aa3ad"></i>STEP-modell <i style="background:#d9a95f"></i>lameller <i style="background:#efe6d6;border:1px solid #888"></i>bakskiva <i style="background:#143c7d"></i>slitsar</div>
+</section>
+</main>
+<script src="./lib/occt-import-js.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './lib/OrbitControls.js';
+
+const $ = id => document.getElementById(id);
+const S = window.__vd = { ready:false, err:null, tider:{} };
+window.addEventListener('error', e => { S.err = String(e.message || e); });
+
+// ---------- 3D-vy ----------
+const vy = $('vy');
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+vy.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe9e1d2);
+const cam = new THREE.PerspectiveCamera(35, 1, 1, 50000);
+const ctl = new OrbitControls(cam, renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7d70, 1.6));
+const sol = new THREE.DirectionalLight(0xffffff, 1.6); sol.position.set(-0.6, 0.8, 1); scene.add(sol);
+const grp = { step:new THREE.Group(), lam:new THREE.Group(), bak:new THREE.Group() };
+Object.values(grp).forEach(g => scene.add(g));
+function resize(){ const r = vy.getBoundingClientRect(); renderer.setSize(r.width, r.height); cam.aspect = r.width / Math.max(r.height,1); cam.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(vy); resize();
+(function loop(){ requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+['step','lam','bak'].forEach(k => $('v_'+k).onchange = e => grp[k].visible = e.target.checked);
+S.view = (az=-35, el=22, dist=null) => {   // testkrok: kamera runt väggens mitt
+  const c = S.mitt || new THREE.Vector3(), d = dist || S.dist || 2000;
+  const a = az*Math.PI/180, b = el*Math.PI/180;
+  cam.position.set(c.x + d*Math.sin(a)*Math.cos(b), c.y + d*Math.sin(b), c.z + d*Math.cos(a)*Math.cos(b));
+  ctl.target.copy(c); ctl.update();
+};
+S.vis = (k, on) => { grp[k].visible = on; $('v_'+k).checked = on; };
+
+// ---------- STEP-läsning (OCCT som wasm, lokalt) ----------
+let occtP = null;
+const occt = () => occtP || (occtP = occtimportjs({ locateFile: f => './lib/' + f }));
+let MESH = null;   // {pos: Float32Array (världens mm), idx: Uint32Array}
+let FIL = null;    // {namn, bytes}
+
+function status(t, fel){ const s = $('status'); s.textContent = t; s.classList.toggle('fel', !!fel); }
+
+async function lasStep(namn, buf){
+  FIL = { namn, bytes:new Uint8Array(buf) };
+  status(`Läser ${namn} (${(buf.byteLength/1024).toFixed(0)} kB) …`);
+  const t0 = performance.now();
+  const oc = await occt();
+  const t1 = performance.now();
+  const tol = Math.max(0.01, +$('tol').value || 0.1);
+  const res = oc.ReadStepFile(FIL.bytes, { linearUnit:'millimeter', linearDeflectionType:'absolute_value', linearDeflection:tol, angularDeflection:0.25 });
+  const t2 = performance.now();
+  if (!res.success || !res.meshes.length) { status('Kunde inte läsa STEP-filen (inga ytor hittades).', true); S.err = 'step'; return; }
+  let nv = 0, ni = 0; res.meshes.forEach(m => { nv += m.attributes.position.array.length; ni += m.index.array.length; });
+  const pos = new Float32Array(nv), idx = new Uint32Array(ni); let ov = 0, oi = 0;
+  res.meshes.forEach(m => { const p = m.attributes.position.array, q = m.index.array, b = ov/3;
+    pos.set(p, ov); for (let i=0;i<q.length;i++) idx[oi+i] = q[i] + b; ov += p.length; oi += q.length; });
+  MESH = { raw:pos, idx };
+  S.tider = { wasm: Math.round(t1-t0), step: Math.round(t2-t1) };
+  S.tri = ni/3; S.fil = namn;
+  $('rakna').disabled = false;
+  berakna();
+}
+
+// orientera: framsida -> +Z, lamellernas längdriktning -> Y, lamellerna fördelas längs X; min-hörn i origo
+function orientera(){
+  const p = MESH.raw, n = p.length/3, mn = [1e9,1e9,1e9], mx = [-1e9,-1e9,-1e9];
+  for (let i=0;i<n;i++) for (let k=0;k<3;k++){ const v = p[3*i+k]; if (v<mn[k]) mn[k]=v; if (v>mx[k]) mx[k]=v; }
+  const ext = [0,1,2].map(k => mx[k]-mn[k]);
+  let fram = $('fram').value;
+  if (fram === 'auto') { const k = ext.indexOf(Math.min(...ext)); fram = '+' + 'XYZ'[k]; }
+  const fa = 'XYZ'.indexOf(fram[1]), fs = fram[0] === '-' ? -1 : 1;
+  const ovr = [0,1,2].filter(k => k !== fa);           // de två väggaxlarna
+  // "höjd" = den väggaxel som är Z om framsidan är horisontell, annars Z om Z är kvar, annars den längsta-kortaste ordning
+  let hAx = ovr.includes(2) ? 2 : ovr[1];
+  let bAx = ovr.find(k => k !== hAx);
+  if ($('langs').value === 'bredd') [hAx, bAx] = [bAx, hAx];
+  // högerhänt: (b, h, fram) ska vara högerhänt, annars spegla b
+  const e = k => { const v=[0,0,0]; v[k]=1; return v; };
+  const B = e(bAx), Hh = e(hAx), F = e(fa).map(v=>v*fs);
+  const kr = [B[1]*Hh[2]-B[2]*Hh[1], B[2]*Hh[0]-B[0]*Hh[2], B[0]*Hh[1]-B[1]*Hh[0]];
+  const bs = (kr[0]*F[0]+kr[1]*F[1]+kr[2]*F[2]) > 0 ? 1 : -1;
+  const out = new Float32Array(p.length);
+  const kapa = +$('kapa').value || 0;
+  for (let i=0;i<n;i++){
+    const x = bs>0 ? p[3*i+bAx]-mn[bAx] : mx[bAx]-p[3*i+bAx];
+    const y = p[3*i+hAx]-mn[hAx];
+    const z = fs>0 ? p[3*i+fa]-mn[fa] : mx[fa]-p[3*i+fa];
+    out[3*i]=x; out[3*i+1]=y; out[3*i+2]=z-kapa;
+  }
+  MESH.pos = out; MESH.W = ext[bAx]; MESH.H = ext[hAx]; MESH.D = ext[fa]-kapa; MESH.fram = fram;
+}
+
+// snitt med planet x = X: övre envelopp z(y) samplat med steg (exakt linjär interpolation längs triangelkanterna)
+function bucket(){
+  const p = MESH.pos, q = MESH.idx, nb = 256, W = MESH.W || 1, B = Array.from({length:nb}, () => []);
+  for (let t=0;t<q.length;t+=3){
+    const x0 = p[3*q[t]], x1 = p[3*q[t+1]], x2 = p[3*q[t+2]];
+    const a = Math.max(0, Math.floor(Math.min(x0,x1,x2)/W*nb)), b = Math.min(nb-1, Math.floor(Math.max(x0,x1,x2)/W*nb));
+    for (let k=a;k<=b;k++) B[k].push(t);
+  }
+  MESH.B = B; MESH.nb = nb;
+}
+function snitt(X, ys){
+  const p = MESH.pos, q = MESH.idx, nb = MESH.nb;
+  const k = Math.min(nb-1, Math.max(0, Math.floor(X/MESH.W*nb)));
+  const z = new Float64Array(ys.length).fill(-Infinity);
+  const dy = ys.length>1 ? ys[1]-ys[0] : 1;
+  for (const t of MESH.B[k]){
+    const P = [q[t],q[t+1],q[t+2]].map(i => [p[3*i],p[3*i+1],p[3*i+2]]);
+    const pts = [];
+    for (let e=0;e<3;e++){ const A = P[e], C = P[(e+1)%3];
+      if ((A[0]-X)*(C[0]-X) < 0 || (A[0]===X && C[0]!==X)) { const s = (X-A[0])/(C[0]-A[0]); pts.push([A[1]+s*(C[1]-A[1]), A[2]+s*(C[2]-A[2])]); }
+    }
+    if (pts.length < 2) continue;
+    let [a, b] = pts; if (a[0] > b[0]) [a, b] = [b, a];
+    const i0 = Math.max(0, Math.ceil((a[0]-ys[0])/dy - 1e-9)), i1 = Math.min(ys.length-1, Math.floor((b[0]-ys[0])/dy + 1e-9));
+    for (let i=i0;i<=i1;i++){ const y = ys[i], s = b[0]>a[0] ? (y-a[0])/(b[0]-a[0]) : 0, zz = a[1]+s*(b[1]-a[1]); if (zz > z[i]) z[i] = zz; }
+  }
+  return z;
+}
+// Douglas–Peucker för att hålla DXF:en liten utan att lämna toleransen
+function forenkla(pts, tol){
+  if (pts.length < 3) return pts;
+  const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length-1] = 1;
+  const st = [[0, pts.length-1]];
+  while (st.length){ const [a,b] = st.pop(); let dm = 0, im = -1;
+    const [ax,ay] = pts[a], [bx,by] = pts[b], L = Math.hypot(bx-ax, by-ay) || 1e-9;
+    for (let i=a+1;i<b;i++){ const d = Math.abs((bx-ax)*(ay-pts[i][1]) - (ax-pts[i][0])*(by-ay))/L; if (d>dm){dm=d;im=i;} }
+    if (dm > tol){ keep[im]=1; st.push([a,im],[im,b]); } }
+  return pts.filter((_,i) => keep[i]);
+}
+
+function P(){ const g = id => +$(id).value; return { t:g('t'), cc:g('cc'), tb:g('tb'), marg:g('marg'), dmin:g('dmin'), tapp:g('tapp'), ntapp:Math.max(1,Math.round(g('ntapp'))), spel:g('spel'), fras:g('fras'), steg:Math.max(0.2,g('steg')), tol:Math.max(0.01,g('tol')), material:$('material').value }; }
+
+function berakna(){
+  if (!MESH) return;
+  const t0 = performance.now();
+  orientera(); bucket();
+  const p = P(), W = MESH.W, H = MESH.H;
+  const n = Math.max(1, Math.floor((W - p.t)/p.cc) + 1), x0 = (W - (n-1)*p.cc)/2;
+  const ys = []; for (let y=0; y<H-1e-6; y+=p.steg) ys.push(y); ys.push(H);
+  const L = []; let tomma = 0;
+  for (let i=0;i<n;i++){
+    const x = x0 + i*p.cc, z = snitt(x, ys);
+    const d = Array.from(z, v => { if (!isFinite(v)) { tomma++; return p.dmin; } return Math.max(p.dmin, v); });
+    const hl = H, tc = Array.from({length:p.ntapp}, (_,k) => hl*(k+0.5)/p.ntapp);
+    const fram = forenkla(ys.map((y,j) => [y, d[j]]), Math.min(0.05, p.tol/2));
+    const pts = [[0,0]];
+    for (const c of tc){ const a = c-p.tapp/2, b = c+p.tapp/2; pts.push([a,0],[a,-p.tb],[b,-p.tb],[b,0]); }
+    pts.push([hl,0]); for (let j=fram.length-1;j>=0;j--) pts.push(fram[j]);
+    L.push({ nr:'L'+String(i+1).padStart(2,'0'), x, hl, tc, kontur:pts, dmin:Math.min(...d), dmax:Math.max(...d) });
+  }
+  const Sl = [];
+  for (const l of L) l.tc.forEach((c,k) => { const y = p.marg + c;
+    Sl.push({ nr:l.nr, k:k+1, x0:p.marg+l.x-p.t/2-p.spel, x1:p.marg+l.x+p.t/2+p.spel, y0:y-p.tapp/2-p.spel, y1:y+p.tapp/2+p.spel }); });
+  S.res = { p, W, H, D:MESH.D, L, S:Sl, BW:W+2*p.marg, BH:H+2*p.marg, tomma, fram:MESH.fram };
+  S.tider.snitt = Math.round(performance.now()-t0);
+  rita3d(); infotext();
+  ['dl_lam','dl_bak','dl_csv'].forEach(k => $(k).disabled = false);
+  S.ready = true;
+}
+
+function infotext(){
+  const r = S.res, t = S.tider;
+  const txt = `${S.fil}\nModell ${r.W.toFixed(0)} × ${r.H.toFixed(0)} mm, djup ${r.D.toFixed(0)} mm (framsida ${r.fram})\n`+
+    `${r.L.length} lameller c/c ${r.p.cc} · ${r.S.length} slitsar · bakskiva ${r.BW.toFixed(0)} × ${r.BH.toFixed(0)}\n`+
+    `Djup lameller ${Math.min(...r.L.map(l=>l.dmin)).toFixed(0)}–${Math.max(...r.L.map(l=>l.dmax)).toFixed(0)} mm`+
+    (r.tomma ? `\n⚠️ ${r.tomma} profilpunkter utan yta → satta till minsta djup` : '') +
+    `\n${S.tri.toLocaleString('sv')} trianglar · wasm ${t.wasm} ms · STEP ${t.step} ms · snitt ${t.snitt} ms`;
+  $('info').textContent = txt;
+  status(`Klart: ${r.L.length} lameller, ${r.S.length} slitsar. Räknat lokalt på ${((t.step+t.snitt)/1000).toFixed(1)} s.`);
+}
+
+function rensa(g){ while (g.children.length){ const o = g.children.pop(); o.geometry && o.geometry.dispose(); } }
+function rita3d(){
+  const r = S.res, p = r.p;
+  Object.values(grp).forEach(rensa);
+  // STEP (flyttad så att bakskivans framsida = z 0 och modellen ligger innanför kanten)
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(MESH.pos, 3)); g.setIndex(new THREE.BufferAttribute(MESH.idx, 1)); g.computeVertexNormals();
+  const ms = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color:0x9aa3ad, transparent:true, opacity:.45, side:THREE.DoubleSide, depthWrite:false, roughness:.8 }));
+  ms.position.set(p.marg, p.marg, 0); grp.step.add(ms);
+  // lameller: profil (s, z) extruderad t, s -> Y, z -> Z, extrudering -> X
+  const mat = new THREE.MeshStandardMaterial({ color:0xd9a95f, roughness:.75 });
+  const M = new THREE.Matrix4().makeBasis(new THREE.Vector3(0,1,0), new THREE.Vector3(0,0,1), new THREE.Vector3(1,0,0));
+  for (const l of r.L){
+    const sh = new THREE.Shape(l.kontur.map(([s,z]) => new THREE.Vector2(s, z)));
+    const eg = new THREE.ExtrudeGeometry(sh, { depth:p.t, bevelEnabled:false, curveSegments:1 });
+    eg.applyMatrix4(M);
+    const m = new THREE.Mesh(eg, mat); m.position.set(p.marg + l.x - p.t/2, p.marg, 0); grp.lam.add(m);
+  }
+  // bakskiva med slitsar (z = -tb … 0)
+  const bs = new THREE.Shape([[0,0],[r.BW,0],[r.BW,r.BH],[0,r.BH]].map(v => new THREE.Vector2(...v)));
+  for (const s of r.S) bs.holes.push(new THREE.Path([[s.x0,s.y0],[s.x1,s.y0],[s.x1,s.y1],[s.x0,s.y1]].map(v => new THREE.Vector2(...v))));
+  const bg = new THREE.ExtrudeGeometry(bs, { depth:p.tb, bevelEnabled:false });
+  const bm = new THREE.Mesh(bg, [new THREE.MeshStandardMaterial({ color:0xefe6d6, roughness:.9 }), new THREE.MeshStandardMaterial({ color:0x143c7d })]);
+  bm.position.z = -p.tb; grp.bak.add(bm);
+  S.mitt = new THREE.Vector3(r.BW/2, r.BH/2, r.D/3); S.dist = Math.max(r.BW, r.BH) * 1.9;
+  if (!S.kam) { S.view(-35, 22); S.kam = true; }
+}
+
+// ---------- DXF (R12, ASCII, mm) ----------
+function dxf(lager, ent){
+  const o = [];
+  const w = (c, v) => o.push(String(c), String(v));
+  w(0,'SECTION'); w(2,'HEADER'); w(9,'$ACADVER'); w(1,'AC1009'); w(9,'$INSUNITS'); w(70,4); w(0,'ENDSEC');
+  w(0,'SECTION'); w(2,'TABLES'); w(0,'TABLE'); w(2,'LAYER'); w(70,lager.length);
+  for (const [nm,col] of lager){ w(0,'LAYER'); w(2,nm); w(70,0); w(62,col); w(6,'CONTINUOUS'); }
+  w(0,'ENDTAB'); w(0,'ENDSEC');
+  w(0,'SECTION'); w(2,'ENTITIES');
+  for (const e of ent){
+    if (e.typ === 'poly'){ w(0,'POLYLINE'); w(8,e.lager); w(66,1); w(10,0); w(20,0); w(30,0); w(70,1);
+      for (const [x,y] of e.pts){ w(0,'VERTEX'); w(8,e.lager); w(10,x.toFixed(4)); w(20,y.toFixed(4)); w(30,0); }
+      w(0,'SEQEND'); w(8,e.lager); }
+    else if (e.typ === 'text'){ w(0,'TEXT'); w(8,e.lager); w(10,e.x.toFixed(3)); w(20,e.y.toFixed(3)); w(30,0); w(40,e.h); w(1,e.s);
+      if (e.rot) w(50,e.rot); if (e.just){ w(72,1); w(11,e.x.toFixed(3)); w(21,e.y.toFixed(3)); w(31,0); } }
+    else if (e.typ === 'line'){ w(0,'LINE'); w(8,e.lager); w(10,e.a[0]); w(20,e.a[1]); w(30,0); w(11,e.b[0]); w(21,e.b[1]); w(31,0); }
+  }
+  w(0,'ENDSEC'); w(0,'EOF');
+  return o.join('\r\n') + '\r\n';
+}
+function dxfLameller(){
+  const r = S.res, p = r.p, E = []; let oy = 0;
+  for (const l of r.L){
+    E.push({ typ:'poly', lager:'KONTUR', pts:l.kontur.map(([s,z]) => [s, z + p.tb + oy]) });
+    const sx = l.tc.length > 1 ? (l.tc[0]+l.tc[1])/2 : l.hl/2;
+    E.push({ typ:'text', lager:'GRAVYR', x:sx, y:p.tb + 4 + oy, h:Math.min(10, p.dmin*0.4), s:l.nr, just:1 });
+    E.push({ typ:'text', lager:'GRAVYR', x:l.hl - 45, y:p.tb + 4 + oy, h:Math.min(6, p.dmin*0.25), s:'UPP >' });
+    oy += p.tb + l.dmax + 15;
+  }
+  return dxf([['KONTUR',7],['GRAVYR',1]], E);
+}
+function dxfBakskiva(){
+  const r = S.res, p = r.p, E = [];
+  E.push({ typ:'poly', lager:'KONTUR', pts:[[0,0],[r.BW,0],[r.BW,r.BH],[0,r.BH]] });
+  for (const s of r.S){
+    E.push({ typ:'poly', lager:'SLITS', pts:dogbone(s, p.fras/2) });
+    if (s.k === 1) E.push({ typ:'text', lager:'GRAVYR', x:(s.x0+s.x1)/2 + 3, y:s.y0 - 6, h:8, rot:90, s:s.nr, just:1 });
+  }
+  E.push({ typ:'text', lager:'GRAVYR', x:r.BW - 90, y:r.BH - 25, h:12, s:'UPP ^' });
+  return dxf([['KONTUR',7],['SLITS',5],['GRAVYR',1]], E);
+}
+// dogbone: cirkel Ø fräs per hörn, centrum r/√2 in längs diagonalen så att cirkeln går genom hörnet.
+// Konturen följer kanten fram till 2·r/√2 från hörnet och går sedan runt hörnet på utsidan.
+function dogbone(s, r){
+  const H = [[s.x0,s.y0],[s.x1,s.y0],[s.x1,s.y1],[s.x0,s.y1]];
+  if (!(r > 0)) return H;
+  const d = r/Math.SQRT2, out = [], N = 12, norm = v => ((v % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI);
+  for (let i=0;i<4;i++){
+    const [x,y] = H[i], pr = H[(i+3)%4], nx = H[(i+1)%4];
+    const ux = Math.sign(x-pr[0]), uy = Math.sign(y-pr[1]), vx = Math.sign(nx[0]-x), vy = Math.sign(nx[1]-y);
+    const Cx = x + (vx-ux)*d, Cy = y + (vy-uy)*d;
+    const pIn = [x-ux*2*d, y-uy*2*d], pOut = [x+vx*2*d, y+vy*2*d];
+    const a0 = Math.atan2(pIn[1]-Cy, pIn[0]-Cx), a1 = Math.atan2(pOut[1]-Cy, pOut[0]-Cx), ah = Math.atan2(y-Cy, x-Cx);
+    const ccw = norm(a1-a0), da = norm(ah-a0) < ccw ? ccw : -(2*Math.PI-ccw);
+    for (let k=0;k<=N;k++){ const ang = a0 + da*k/N; out.push([Cx + r*Math.cos(ang), Cy + r*Math.sin(ang)]); }
+  }
+  return out;
+}
+function csv(){
+  const r = S.res, p = r.p, rad = [['nr','x_mm','langd_mm','djup_min','djup_max','tappar','material','t_mm'].join(';')];
+  for (const l of r.L) rad.push([l.nr, l.x.toFixed(1), l.hl.toFixed(0), l.dmin.toFixed(1), l.dmax.toFixed(1), l.tc.length, p.material, p.t].join(';'));
+  rad.push(['BAKSKIVA','', `${r.BW.toFixed(0)}x${r.BH.toFixed(0)}`, '', '', `${r.S.length} slitsar`, p.material, p.tb].join(';'));
+  return '\ufeff' + rad.join('\r\n') + '\r\n';
+}
+S.filer = () => ({ lam:dxfLameller(), bak:dxfBakskiva(), csv:csv() });
+function ladda(namn, text, typ){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:typ})); a.download = namn; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+const bas = () => (S.fil || 'vagg').replace(/\.(step|stp)$/i, '');
+$('dl_lam').onclick = () => ladda(bas() + '_lameller.dxf', dxfLameller(), 'application/dxf');
+$('dl_bak').onclick = () => ladda(bas() + '_bakskiva.dxf', dxfBakskiva(), 'application/dxf');
+$('dl_csv').onclick = () => ladda(bas() + '_stycklista.csv', csv(), 'text/csv');
+
+// ---------- indata ----------
+const drop = $('drop');
+drop.onclick = () => $('fil').click();
+$('fil').onchange = e => { const f = e.target.files[0]; if (f) f.arrayBuffer().then(b => lasStep(f.name, b)); };
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) f.arrayBuffer().then(b => lasStep(f.name, b)); });
+$('exempel').onclick = async () => { status('Hämtar exempel …'); const r = await fetch('./exempel/relief_1200x800.step'); lasStep('relief_1200x800.step', await r.arrayBuffer()); };
+$('rakna').onclick = () => { if (FIL && (+$('tol').value !== S.tolLast)) { S.tolLast = +$('tol').value; lasStep(FIL.namn, FIL.bytes.buffer); } else berakna(); };
+['fram','langs','kapa'].forEach(id => $(id).onchange = () => MESH && berakna());
+S.lasStep = lasStep;
+S.tolLast = +$('tol').value;
+</script>
+</body>
+</html>
