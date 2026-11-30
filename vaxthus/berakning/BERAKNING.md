@@ -62,3 +62,19 @@ Uppmätt/avläst: fläns 70 bred (tumstock), plywood ca 15 mm (skikt), fotkloss 
 Djup 100: 2x12/95 kl410 1,14 · kl300 0,92 · kl200 0,82 | 2x12/120 kl410 0,88 · kl300 0,72 | 3x12/95 kl410 0,70 | 3x12/120 0,53–0,55
 Djup 120: 2x12/95 kl410 1,02 · kl300 0,75 | 2x12/120 kl410 0,80 · kl300 0,59 | 3x12/95 kl410 0,53
 Snön styr nu (inte vinden). Tunnaste som håller: 100 djup, 2x12 lameller, bredd 120, klossar c/c 300 (0,72) eller 3x12/95 kl410 (0,70).
+
+## v26-bågen 1×12 omräknad (PLM kort #799, val a på #273, 2026-11-30) – svep_v26.py → svep_v26.json, diagram_v26.png
+Geometri ur Fusion v26: fläns 1×12×95, kloss 45×95×130 (radiellt 45 → djup 69), fotkloss 300, 5 + 7 mellanklossar (pitch 264/258 – samma som modellen), fackkloss 130, hanbjälke 45×120 på z 2433, c/c 1250, nock 3500, bredd 4000. Vind 20 m/s (q 0,25, beslut 2026-11-03). Snö sk 1,5 redovisas separat (beslut 2026-11-04: ingen snölast). Nockbalken 45×70 går längs huset och påverkar inte bågens plana modell (nocken räknas som led).
+Utnyttjande vind / lyft / snö osymm / snö jämn / vind+0,6 snö (≤ 1,0 = OK):
+- **V26 mellanbåge: 2,21 / 2,13 / 4,12 / 2,96 / 2,34 – håller inte** (Fables överslag 2,2 / 2,1 / 4,2 / 3,0 bekräftat)
+- V26 gavelbåge (halv lastbredd, utan hanbjälke, gavelstolparna ej medräknade): 1,42 / 1,10 / 1,42 / 1,31 / 1,09
+- Tätare klossar c/c 200: 2,09 / 2,07 / 3,02 – c/c 150: 2,10 / 2,08 / 2,55 → hjälper nästan inte
+- Större djup, 1×12: djup 94 → 1,60 / 2,50 snö; djup 119 → 1,37 / 2,09; djup 119 + c/c 200 → 1,16 / 1,45 → räcker inte
+- **a) 2×12-fläns, samma kloss 45 (djup 93): 0,90 / 0,88 / 0,99 / 0,52 / 0,83 ✓** (+ c/c 200: 0,89 / 0,96 – ger nästan inget)
+- 2×12, djup 118 (kloss 70): 0,66 / 0,72 · 2×12, djup 143 (kloss 95): 0,52 / 0,59
+- **b) 3×12-fläns, kloss 45 (djup 117, gamla båge B): 0,52 / 0,51 / 0,54 / 0,28 / 0,46 ✓**
+- a) gavelbåge 2×12: 0,59 / 0,45 / 0,51 ✓
+Slutsats: det är flänsens egen böjning mellan klossarna (Vierendeel) som brister – flänstjockleken avgör, inte djup eller klossavstånd. Minsta ändring som håller: en lamell till per fläns (limmad + presskruv), samma kloss, bågmall och syll (djup 93 ≤ syll 120). Skruv fläns→kloss 5×50 → 5×60 (b: 5×70).
+Kostnad (≈, Byggmax 429 kr/skiva): a) +7 skivor ≈ 3 000 kr + PU-lim ~4 kg + presskruv ~1 100 st ≈ +3 500 kr. b) +14 skivor ≈ 6 000 kr + lim/presskruv ≈ +7 000 kr.
+a) ligger på 0,99 om snön räknas – skruvglidning i klossarna är inte medräknad (verkligheten något vekare); vill man ha marginal även för snö är b) valet.
+Inte räknat: hanbjälkens förband (2 M10 i kloss 45×130 under EC5:s kant-/ändavstånd, Fable #273), provböjning 12 mm till R 3856, limklass EN 314-3.
