@@ -170,13 +170,6 @@
   "exported": "2026-11-30 07:09"
  },
  {
-  "slug": "15-kvm-forrad",
-  "name": "15 kvm förråd",
-  "doc": "15 kvm förråd",
-  "version": 51,
-  "exported": "2026-11-30 10:39"
- },
- {
   "slug": "triangelstuga",
   "name": "Triangelstuga",
   "doc": "Triangelstuga",
@@ -201,5 +194,12 @@
   "exported": "2026-11-30 12:39",
   "channel": "yamay-horno",
   "thread": "1568654411973263520"
+ },
+ {
+  "slug": "15-kvm-forrad",
+  "name": "15 kvm förråd",
+  "doc": "15 kvm förråd",
+  "version": 52,
+  "exported": "2026-11-30 13:09"
  }
 ]
