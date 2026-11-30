@@ -177,16 +177,6 @@
   "exported": "2026-11-30 12:04"
  },
  {
-  "slug": "fire-table",
-  "name": "Yamay Fire Table 1500",
-  "doc": "Yamay Fire Table 1500",
-  "version": 13,
-  "exported": "2026-11-30 12:32",
-  "channel": "yamay-fire-table",
-  "thread": "1568926239748526121",
-  "fusion_project": "yamay-fire-table"
- },
- {
   "slug": "horno",
   "name": "Yamay Horno",
   "doc": "Yamay Horno - ugn",
@@ -201,5 +191,15 @@
   "doc": "15 kvm förråd",
   "version": 52,
   "exported": "2026-11-30 13:09"
+ },
+ {
+  "slug": "fire-table",
+  "name": "Yamay Fire Table 1500",
+  "doc": "Yamay Fire Table 1500",
+  "version": 14,
+  "exported": "2026-11-30 13:18",
+  "channel": "yamay-fire-table",
+  "thread": "1568926239748526121",
+  "fusion_project": "yamay-fire-table"
  }
 ]
