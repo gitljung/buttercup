@@ -130,13 +130,6 @@
   "exported": "2026-11-22 11:28"
  },
  {
-  "slug": "triangelstuga",
-  "name": "Triangelstuga",
-  "doc": "Triangelstuga",
-  "version": 13,
-  "exported": "2026-11-22 11:37"
- },
- {
   "slug": "asado-1500",
   "name": "Yamay Asado 1500",
   "doc": "Yamay Asado 1500",
@@ -201,5 +194,12 @@
   "doc": "15 kvm förråd",
   "version": 51,
   "exported": "2026-11-30 10:39"
+ },
+ {
+  "slug": "triangelstuga",
+  "name": "Triangelstuga",
+  "doc": "Triangelstuga",
+  "version": 14,
+  "exported": "2026-11-30 12:04"
  }
 ]
