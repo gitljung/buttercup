@@ -203,17 +203,17 @@
   "exported": "2026-12-01 13:35"
  },
  {
-  "slug": "yakitori-42",
-  "name": "Yamay Yakitori 42",
-  "doc": "Yakitori 42",
-  "version": 3,
-  "exported": "2026-12-01 16:39"
- },
- {
   "slug": "plm-yakitori-5050",
   "name": "Yakitori 5050",
   "doc": "Yakitori 5050",
   "version": 19,
   "exported": "2026-12-01 16:16"
+ },
+ {
+  "slug": "yakitori-42",
+  "name": "Yakitori 42",
+  "doc": "Yakitori 42",
+  "version": 6,
+  "exported": "2026-12-01 17:04"
  }
 ]
