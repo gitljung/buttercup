@@ -203,17 +203,17 @@
   "fusion_project": "yamay-fire-table"
  },
  {
-  "slug": "plm-yakitori-5050",
-  "name": "Yakitori 5050",
-  "doc": "Yakitori 5050",
-  "version": 26,
-  "exported": "2026-12-01 18:57"
- },
- {
   "slug": "yakitori-42",
   "name": "Yakitori 42",
   "doc": "Yakitori 42",
   "version": 11,
   "exported": "2026-12-01 19:01"
+ },
+ {
+  "slug": "plm-yakitori-5050",
+  "name": "Yakitori 5050",
+  "doc": "Yakitori 5050",
+  "version": 27,
+  "exported": "2026-12-01 20:19"
  }
 ]
