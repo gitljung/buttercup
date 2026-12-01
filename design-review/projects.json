@@ -193,13 +193,6 @@
   "exported": "2026-12-01 13:35"
  },
  {
-  "slug": "yakitori-42",
-  "name": "Yakitori 42",
-  "doc": "Yakitori 42",
-  "version": 10,
-  "exported": "2026-12-01 17:43"
- },
- {
   "slug": "plm-yakitori-5050",
   "name": "Yakitori 5050",
   "doc": "Yakitori 5050",
@@ -215,5 +208,12 @@
   "channel": "yamay-fire-table",
   "thread": "1568926239748526121",
   "fusion_project": "yamay-fire-table"
+ },
+ {
+  "slug": "yakitori-42",
+  "name": "Yakitori 42",
+  "doc": "Yakitori 42",
+  "version": 10,
+  "exported": "2026-12-01 18:47"
  }
 ]
