@@ -2310,24 +2310,29 @@
    "sev": "Före prototyp",
    "sevemo": "🔴",
    "by": "Fable",
-   "desc": "Modellen: 2 st M12x150 per fäste med ISO 7089 12 (Ø24, 320 mm²) på z 52; fästets fläns z 5–83 mot syllens utsida (x 2060), hjulmitt x 2191.\nFörväntat: Kontakttryck under bricka i trä tvärs fibrerna ≤ ca 2,5–5 MPa.\nFörslag: Genomgående plattstål 50×6 på syllens insida (eller stor bricka/plåt per bult), alt. fäste som går in under syllen.\nVerifierat: M = F·131 mm = 197–262 Nm, hävarm 26–31 mm → 3,2–5,0 kN per bult → 10–16 MPa under brickan.",
+   "desc": "Modellen: 2 st M12x150 per fäste med ISO 7089 12 (Ø24, 320 mm²) på z 52; fästets fläns z 5–83 mot syllens utsida (x 2060), hjulmitt x 2191.\nFörväntat: Kontakttryck under bricka i trä tvärs fibrerna ≤ ca 2,5–5 MPa.\nFörslag: Genomgående plattstål 50×6 på syllens insida (eller stor bricka/plåt per bult), alt. fäste som går in under syllen.\nVerifierat: M = F·131 mm = 197–262 Nm, hävarm 26–31 mm → 3,2–5,0 kN per bult → 10–16 MPa under brickan.\nKommentar: v4 (PLM #801): M12x150 ersatt av M12x160 med plattbricka 60x60x8 mot syllen vid alla 12 lyfthjulsfästen (anliggning 3600 mm² mot ~110 för ISO 7089); svänghjulsvagnens 4×M12x160 oförändrade (≈2,8 MPa med motplåt 8 mm). 0 krockar.",
    "part": "ISO 4014 M12x150 8.8 FZV:1",
    "sel": "",
    "url": "?p=vaxthus-hjulsystem",
    "created": "2026-11-13T11:51:16+01:00",
-   "status": "oppen",
+   "status": "atgardad",
    "log": [
     [
      "2026-11-13T11:51:16+01:00",
      "oppen",
      "Vickan verifierade: M = F·131 mm = 197–262 Nm, hävarm 26–31 mm → 3,2–5,0 kN per bult → 10–16 MPa under brickan."
+    ],
+    [
+     "2026-12-03T13:10:41+01:00",
+     "atgardad",
+     "vickan: 4 · v4 (PLM #801): M12x150 ersatt av M12x160 med plattbricka 60x60x8 mot syllen vid alla 12 lyfthjulsfästen (anliggning 3600 mm² mot ~110 för ISO 7089); svänghjulsvagnens 4×M12x160 ofö"
     ]
    ],
    "replies": 0,
-   "last": "2026-11-13T11:51:16+01:00",
+   "last": "2026-12-03T13:10:41+01:00",
    "link": "https://discord.com/channels/1114447465203109918/1570057458125250643/1570750632711946287",
    "img": "avvikelser/VAX-4.jpg",
-   "ver": "hittad v1",
+   "ver": "hittad v1 · stängd 4",
    "pname": "Växthus – hjulsystem",
    "comments": [],
    "est_min": 20,
@@ -2482,24 +2487,29 @@
    "sev": "Bör åtgärdas",
    "sevemo": "🟡",
    "by": "Fable",
-   "desc": "Modellen: Långsyllen är en kropp 10,3 m i Växthus v26; MONTERINGSANALYS: skarvas 'mellan två bågfötter'. Mitthjulet vid båge 5.\nFörväntat: Skarvläge och skarvförband definierade så att syllen bär mellan hjulen vid upplyft.\nFörslag: Lägg skarven i modellen (läge + skarvlask/bult) och kontrollera den mot hjullägena.\nVerifierat: site/vaxthus/tree.json: 'Syll långsida höger' y −167…10167 i en kropp, ingen skarv modellerad.",
+   "desc": "Modellen: Långsyllen är en kropp 10,3 m i Växthus v26; MONTERINGSANALYS: skarvas 'mellan två bågfötter'. Mitthjulet vid båge 5.\nFörväntat: Skarvläge och skarvförband definierade så att syllen bär mellan hjulen vid upplyft.\nFörslag: Lägg skarven i modellen (läge + skarvlask/bult) och kontrollera den mot hjullägena.\nVerifierat: site/vaxthus/tree.json: 'Syll långsida höger' y −167…10167 i en kropp, ingen skarv modellerad.\nKommentar: v4 (PLM #801): långsyllarna i 3 längder, skarv y 3125/6875 (parameter SyllSkarvFack, flextest ok), lask 8x100x480 + 12×M12x160 med stor bricka ISO 7094 (Ø37) per skarv, 4 skarvar. Skarvarna ligger mellan hjulen (lyfthjul y≈1155/4905/8655).",
    "part": "",
    "sel": "",
    "url": "?p=vaxthus-hjulsystem",
    "created": "2026-11-13T11:51:16+01:00",
-   "status": "oppen",
+   "status": "atgardad",
    "log": [
     [
      "2026-11-13T11:51:16+01:00",
      "oppen",
      "Vickan verifierade: site/vaxthus/tree.json: 'Syll långsida höger' y −167…10167 i en kropp, ingen skarv modellerad."
+    ],
+    [
+     "2026-12-03T13:10:41+01:00",
+     "atgardad",
+     "vickan: 4 · v4 (PLM #801): långsyllarna i 3 längder, skarv y 3125/6875 (parameter SyllSkarvFack, flextest ok), lask 8x100x480 + 12×M12x160 med stor bricka ISO 7094 (Ø37) per skarv, 4 skarvar. "
     ]
    ],
    "replies": 0,
-   "last": "2026-11-13T11:51:16+01:00",
+   "last": "2026-12-03T13:10:41+01:00",
    "link": "https://discord.com/channels/1114447465203109918/1570057458125250643/1570750632711946287",
    "img": "",
-   "ver": "hittad v1",
+   "ver": "hittad v1 · stängd 4",
    "pname": "Växthus – hjulsystem",
    "comments": [],
    "est_min": 25,
@@ -2517,24 +2527,29 @@
    "sev": "Bör åtgärdas",
    "sevemo": "🟡",
    "by": "Fable",
-   "desc": "Modellen: Hjulsystemet saknar broms/förankring under flytt; 22 markskruvar på ny plats ej planerade.\nFörväntat: Huset ska inte kunna rulla iväg i vind under flytt.\nFörslag: Flytta bara i svag vind, bromskil/stoppklots vid hjulen, plan för markskruvar på ny plats.\nVerifierat: q(15 m/s) = 141 Pa × ca 10 m² × 1,2 ≈ 1,7 kN mot rullmotstånd 750 kg × (0,10–0,20) = 0,74–1,47 kN.",
+   "desc": "Modellen: Hjulsystemet saknar broms/förankring under flytt; 22 markskruvar på ny plats ej planerade.\nFörväntat: Huset ska inte kunna rulla iväg i vind under flytt.\nFörslag: Flytta bara i svag vind, bromskil/stoppklots vid hjulen, plan för markskruvar på ny plats.\nVerifierat: q(15 m/s) = 141 Pa × ca 10 m² × 1,2 ≈ 1,7 kN mot rullmotstånd 750 kg × (0,10–0,20) = 0,74–1,47 kN.\nKommentar: v4 (PLM #801): 4 stoppklossar 175x125x105 (köpdel) vid lyfthjulen på båda sidor, 2,3 mm luft till däcket i rullläge; flytt bara i svag vind (står i monteringsanvisningen steg 9).",
    "part": "",
    "sel": "",
    "url": "?p=vaxthus-hjulsystem",
    "created": "2026-11-13T11:51:16+01:00",
-   "status": "oppen",
+   "status": "atgardad",
    "log": [
     [
      "2026-11-13T11:51:16+01:00",
      "oppen",
      "Vickan verifierade: q(15 m/s) = 141 Pa × ca 10 m² × 1,2 ≈ 1,7 kN mot rullmotstånd 750 kg × (0,10–0,20) = 0,74–1,47 kN."
+    ],
+    [
+     "2026-12-03T13:10:41+01:00",
+     "atgardad",
+     "vickan: 4 · v4 (PLM #801): 4 stoppklossar 175x125x105 (köpdel) vid lyfthjulen på båda sidor, 2,3 mm luft till däcket i rullläge; flytt bara i svag vind (står i monteringsanvisningen steg 9)."
     ]
    ],
    "replies": 0,
-   "last": "2026-11-13T11:51:16+01:00",
+   "last": "2026-12-03T13:10:41+01:00",
    "link": "https://discord.com/channels/1114447465203109918/1570057458125250643/1570750632711946287",
    "img": "",
-   "ver": "hittad v1",
+   "ver": "hittad v1 · stängd 4",
    "pname": "Växthus – hjulsystem",
    "comments": [],
    "est_min": 10,
