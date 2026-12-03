@@ -1,0 +1,7 @@
+beef ERR No module named 'ruamel'
+yamay ERR No module named 'ruamel'
+corianderroot ERR No module named 'ruamel'
+pepper ERR No module named 'ruamel'
+oil ERR cannot import name '_read_codex_access_token' from 'agent.auxiliary_client' (/Users/hiro/.hermes/hermes-agent/agent/auxiliary_client.py)
+ginger ERR No module named 'ruamel'
+dish ERR No module named 'ruamel'
