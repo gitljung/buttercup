@@ -138,13 +138,6 @@
   "thread": "1568654411973263520"
  },
  {
-  "slug": "triangelstuga",
-  "name": "Triangelstuga",
-  "doc": "Triangelstuga",
-  "version": 16,
-  "exported": "2026-12-01 06:48"
- },
- {
   "slug": "fire-table",
   "name": "Yamay Fire Table 1500",
   "doc": "Yamay Fire Table 1500",
@@ -215,5 +208,12 @@
   "channel": "utekök-utveckling",
   "thread": "1566342329911218261",
   "fusion_project": "yamay-utekok"
+ },
+ {
+  "slug": "triangelstuga",
+  "name": "Triangelstuga",
+  "doc": "Triangelstuga",
+  "version": 17,
+  "exported": "2026-12-03 12:12"
  }
 ]
