@@ -165,13 +165,6 @@
   "exported": "2026-12-02 13:02"
  },
  {
-  "slug": "plm-yakitori-5050",
-  "name": "Yakitori 5050",
-  "doc": "Yakitori 5050",
-  "version": 33,
-  "exported": "2026-12-03 00:23"
- },
- {
   "slug": "15-kvm-forrad",
   "name": "15 kvm förråd",
   "doc": "15 kvm förråd",
@@ -215,5 +208,12 @@
   "doc": "Triangelstuga",
   "version": 17,
   "exported": "2026-12-03 12:12"
+ },
+ {
+  "slug": "plm-yakitori-5050",
+  "name": "Yakitori 5050",
+  "doc": "Yakitori 5050",
+  "version": 34,
+  "exported": "2026-12-03 12:50"
  }
 ]
