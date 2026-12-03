@@ -158,27 +158,6 @@
   "exported": "2026-12-03 02:01"
  },
  {
-  "slug": "yatai",
-  "name": "Yatai",
-  "doc": "Yatai",
-  "version": 30,
-  "exported": "2026-12-03 10:56"
- },
- {
-  "slug": "yatai-event",
-  "name": "Yatai – event",
-  "doc": "Yatai",
-  "version": 30,
-  "exported": "2026-12-03 11:03"
- },
- {
-  "slug": "yatai-transport",
-  "name": "Yatai – transport",
-  "doc": "Yatai",
-  "version": 30,
-  "exported": "2026-12-03 11:10"
- },
- {
   "slug": "utekok",
   "name": "Yamay Utekök",
   "doc": "Yamay Utekok - Kok K-0010",
@@ -215,5 +194,26 @@
   "doc": "Växthus",
   "version": 28,
   "exported": "2026-11-30 09:18"
+ },
+ {
+  "slug": "yatai",
+  "name": "Yatai",
+  "doc": "Yatai",
+  "version": 32,
+  "exported": "2026-12-03 13:33"
+ },
+ {
+  "slug": "yatai-event",
+  "name": "Yatai – event",
+  "doc": "Yatai",
+  "version": 32,
+  "exported": "2026-12-03 13:44"
+ },
+ {
+  "slug": "yatai-transport",
+  "name": "Yatai – transport",
+  "doc": "Yatai",
+  "version": 32,
+  "exported": "2026-12-03 13:53"
  }
 ]
