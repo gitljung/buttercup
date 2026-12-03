@@ -199,21 +199,21 @@
   "slug": "yatai",
   "name": "Yatai",
   "doc": "Yatai",
-  "version": 29,
-  "exported": "2026-12-03 07:36"
+  "version": 30,
+  "exported": "2026-12-03 10:56"
  },
  {
   "slug": "yatai-event",
   "name": "Yatai – event",
   "doc": "Yatai",
-  "version": 29,
-  "exported": "2026-12-03 07:43"
+  "version": 30,
+  "exported": "2026-12-03 11:03"
  },
  {
   "slug": "yatai-transport",
   "name": "Yatai – transport",
   "doc": "Yatai",
-  "version": 29,
-  "exported": "2026-12-03 07:50"
+  "version": 30,
+  "exported": "2026-12-03 11:10"
  }
 ]
