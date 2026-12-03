@@ -124,16 +124,6 @@
   "thread": "1568654411973263520"
  },
  {
-  "slug": "fire-table",
-  "name": "Yamay Fire Table 1500",
-  "doc": "Yamay Fire Table 1500",
-  "version": 17,
-  "exported": "2026-12-01 18:37",
-  "channel": "yamay-fire-table",
-  "thread": "1568926239748526121",
-  "fusion_project": "yamay-fire-table"
- },
- {
   "slug": "yakitori-50",
   "name": "Yamay Yakitori 50",
   "channel": "yamay-grill",
@@ -215,5 +205,15 @@
   "doc": "Yatai",
   "version": 32,
   "exported": "2026-12-03 13:53"
+ },
+ {
+  "slug": "fire-table",
+  "name": "Yamay Fire Table 1500",
+  "doc": "Yamay Fire Table 1500",
+  "version": 18,
+  "exported": "2026-12-03 18:38",
+  "channel": "yamay-fire-table",
+  "thread": "1568926239748526121",
+  "fusion_project": "yamay-fire-table"
  }
 ]
