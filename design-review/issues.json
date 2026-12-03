@@ -1606,7 +1606,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "",
    "ver": "hittad v2 · stängd Hornbank H v9 / V v8 (Blindpanel 600 v5)",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [
     [
      "2026-11-14T22:24:16+01:00",
@@ -1667,7 +1667,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "avvikelser/UTE-2.jpg",
    "ver": "hittad v2 · stängd K-0010 v11 2026-11-15 07:27",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [
     [
      "2026-11-14T22:26:15+01:00",
@@ -1728,7 +1728,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "avvikelser/UTE-3.jpg",
    "ver": "hittad v2 · stängd K-0010 v11 2026-11-15 07:27",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [
     [
      "2026-11-14T22:26:32+01:00",
@@ -1789,7 +1789,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "",
    "ver": "hittad v2 · K-0010 v13 2026-11-16 00:06",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [
     [
      "2026-11-14T22:26:51+01:00",
@@ -1855,7 +1855,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "avvikelser/UTE-5.jpg",
    "ver": "hittad v2 · stängd K-0010 v11 2026-11-15 07:27",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [
     [
      "2026-11-14T22:26:59+01:00",
@@ -1911,7 +1911,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "avvikelser/UTE-6.jpg",
    "ver": "hittad v2 · master Asado v8",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [
     [
      "2026-11-14T22:27:18+01:00",
@@ -1967,7 +1967,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "",
    "ver": "hittad v2 · stängd K-0010 v12 2026-11-15 09:50",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [
     [
      "2026-11-14T22:29:15+01:00",
@@ -2028,7 +2028,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "",
    "ver": "hittad v2",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [
     [
      "2026-11-14T22:29:29+01:00",
@@ -2089,7 +2089,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "",
    "ver": "hittad v2 · stängd konfigurator a9d4fc0",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [
     [
      "2026-11-14T22:29:45+01:00",
@@ -2145,7 +2145,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "",
    "ver": "hittad v2 · stängd K-0010 v12 2026-11-15 09:50",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [
     [
      "2026-11-14T22:30:00+01:00",
@@ -3308,7 +3308,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "avvikelser/UTE-11.jpg",
    "ver": "hittad v2",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [],
    "est_min": 15,
    "est": "≈ 15 min",
@@ -3327,8 +3327,8 @@
    "by": "Fable",
    "desc": "Modellen: Spalt 6 mm mellan sidopanel 2 (y 1253–1256, z 697–900) och bänkens skiva/gavel (y 1262), öppen uppifrån\nFörväntat: Ingen öppen spalt i bänkytan bredvid grillen, eller en spalt som går att rengöra\nFörslag: Täcklist över fogen, eller bänkskivan dragen över fogen (avgörs före skivbeställning)\nVerifierat: DR K-0010 v13: Sidopanel 2 rostfri 3 bb y 1253–1256; Skiva 2 rostfri 6 bb y 1262–2251, z 894–900; inget däremellan i z 700–900",
    "part": "Sidopanel 2 slut 620x203 overdel:1",
-   "sel": "o3522",
-   "url": "?p=utekok&sel=o3522",
+   "sel": "o3526",
+   "url": "?p=utekok&sel=o3526",
    "created": "2026-11-16T11:44:20+01:00",
    "status": "oppen",
    "log": [
@@ -3343,7 +3343,7 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "avvikelser/UTE-12.jpg",
    "ver": "hittad v2",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [],
    "est_min": 25,
    "est": "≈ 25 min",
@@ -3378,12 +3378,12 @@
    "link": "https://discord.com/channels/1114447465203109918/1566342329911218261/1570455012721688728",
    "img": "",
    "ver": "hittad v2",
-   "pname": "Yamay Utekok",
+   "pname": "Yamay Utekök",
    "comments": [],
    "est_min": 0,
    "est": "inget CAD-arbete",
    "est_txt": "Beslut; ändring bara om Vicke vill byta grannmodul/skorsten"
   }
  ],
- "updated": "2026-11-25 20:01"
+ "updated": "2026-12-03 12:07"
 }
