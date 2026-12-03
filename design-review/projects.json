@@ -202,16 +202,6 @@
   "exported": "2026-12-03 19:49"
  },
  {
-  "slug": "utekok",
-  "name": "Yamay Utekök",
-  "doc": "Yamay Utekok - Kok K-0010",
-  "version": 21,
-  "exported": "2026-12-03 19:48",
-  "channel": "utekök-utveckling",
-  "thread": "1566342329911218261",
-  "fusion_project": "yamay-utekok"
- },
- {
   "slug": "fire-table",
   "name": "Yamay Fire Table 1500",
   "doc": "Yamay Fire Table 1500",
@@ -229,5 +219,15 @@
   "exported": "2026-12-04 00:03",
   "channel": "yamay-horno",
   "thread": "1568654411973263520"
+ },
+ {
+  "slug": "utekok",
+  "name": "Yamay Utekök",
+  "doc": "Yamay Utekok - Kok K-0010",
+  "version": 21,
+  "exported": "2026-12-04 00:22",
+  "channel": "utekök-utveckling",
+  "thread": "1566342329911218261",
+  "fusion_project": "yamay-utekok"
  }
 ]
