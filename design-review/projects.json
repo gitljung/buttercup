@@ -106,20 +106,6 @@
   "fusion_project": "rat-stop"
  },
  {
-  "slug": "vaxthus",
-  "name": "Växthus",
-  "doc": "Växthus",
-  "version": 27,
-  "exported": "2026-11-22 11:24"
- },
- {
-  "slug": "vaxthus-hjulsystem",
-  "name": "Växthus – hjulsystem",
-  "doc": "Växthus - hjulsystem",
-  "version": 3,
-  "exported": "2026-11-22 11:28"
- },
- {
   "slug": "asado-1500",
   "name": "Yamay Asado 1500",
   "doc": "Yamay Asado 1500",
@@ -215,5 +201,19 @@
   "doc": "Yakitori 5050",
   "version": 34,
   "exported": "2026-12-03 12:50"
+ },
+ {
+  "slug": "vaxthus-hjulsystem",
+  "name": "Växthus – hjulsystem",
+  "doc": "Växthus - hjulsystem",
+  "version": 4,
+  "exported": "2026-11-30 09:17"
+ },
+ {
+  "slug": "vaxthus",
+  "name": "Växthus",
+  "doc": "Växthus",
+  "version": 28,
+  "exported": "2026-11-30 09:18"
  }
 ]
