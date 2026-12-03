@@ -115,16 +115,6 @@
   "thread": "1568653342975074445"
  },
  {
-  "slug": "yakitori-50",
-  "name": "Yamay Yakitori 50",
-  "channel": "yamay-grill",
-  "thread": "1565091505507410073",
-  "fusion_project": "yamay-yakitori50",
-  "doc": "Yakitori 50",
-  "version": 29,
-  "exported": "2026-12-01 20:35"
- },
- {
   "slug": "yakitori-42",
   "name": "Yakitori 42",
   "doc": "Yakitori 42",
@@ -229,5 +219,15 @@
   "channel": "utekök-utveckling",
   "thread": "1566342329911218261",
   "fusion_project": "yamay-utekok"
+ },
+ {
+  "slug": "yakitori-50",
+  "name": "Yamay Yakitori 50",
+  "channel": "yamay-grill",
+  "thread": "1565091505507410073",
+  "fusion_project": "yamay-yakitori50",
+  "doc": "Yakitori 50",
+  "version": 30,
+  "exported": "2026-12-04 00:44"
  }
 ]
