@@ -178,20 +178,6 @@
   "exported": "2026-12-03 19:29"
  },
  {
-  "slug": "snickeristomme",
-  "name": "Snickeristomme – bänk",
-  "doc": "Ramfog bank",
-  "version": 3,
-  "exported": "2026-12-03 19:49"
- },
- {
-  "slug": "snickeristomme-soffbord",
-  "name": "Snickeristomme – soffbord",
-  "doc": "Ramfog soffbord",
-  "version": 3,
-  "exported": "2026-12-03 19:49"
- },
- {
   "slug": "fire-table",
   "name": "Yamay Fire Table 1500",
   "doc": "Yamay Fire Table 1500",
@@ -236,5 +222,19 @@
   "channel": "utekök-utveckling",
   "thread": "1566342329911218261",
   "fusion_project": "yamay-utekok"
+ },
+ {
+  "slug": "snickeristomme",
+  "name": "Snickeristomme – bänk",
+  "doc": "Ramfog bank",
+  "version": 4,
+  "exported": "2026-12-04 12:33"
+ },
+ {
+  "slug": "snickeristomme-soffbord",
+  "name": "Snickeristomme – soffbord",
+  "doc": "Ramfog soffbord",
+  "version": 4,
+  "exported": "2026-12-04 12:34"
  }
 ]
