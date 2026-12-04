@@ -157,27 +157,6 @@
   "exported": "2026-11-30 09:18"
  },
  {
-  "slug": "yatai",
-  "name": "Yatai",
-  "doc": "Yatai",
-  "version": 33,
-  "exported": "2026-12-03 19:15"
- },
- {
-  "slug": "yatai-event",
-  "name": "Yatai – event",
-  "doc": "Yatai",
-  "version": 33,
-  "exported": "2026-12-03 19:22"
- },
- {
-  "slug": "yatai-transport",
-  "name": "Yatai – transport",
-  "doc": "Yatai",
-  "version": 33,
-  "exported": "2026-12-03 19:29"
- },
- {
   "slug": "fire-table",
   "name": "Yamay Fire Table 1500",
   "doc": "Yamay Fire Table 1500",
@@ -236,5 +215,26 @@
   "doc": "Ramfog soffbord",
   "version": 4,
   "exported": "2026-12-04 12:34"
+ },
+ {
+  "slug": "yatai",
+  "name": "Yatai",
+  "doc": "Yatai",
+  "version": 34,
+  "exported": "2026-12-04 19:56"
+ },
+ {
+  "slug": "yatai-event",
+  "name": "Yatai – event",
+  "doc": "Yatai",
+  "version": 34,
+  "exported": "2026-12-04 20:05"
+ },
+ {
+  "slug": "yatai-transport",
+  "name": "Yatai – transport",
+  "doc": "Yatai",
+  "version": 34,
+  "exported": "2026-12-04 20:14"
  }
 ]
