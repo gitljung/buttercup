@@ -167,15 +167,6 @@
   "fusion_project": "yamay-fire-table"
  },
  {
-  "slug": "horno",
-  "name": "Yamay Horno",
-  "doc": "Yamay Horno - ugn",
-  "version": 76,
-  "exported": "2026-12-04 00:03",
-  "channel": "yamay-horno",
-  "thread": "1568654411973263520"
- },
- {
   "slug": "yakitori-50",
   "name": "Yamay Yakitori 50",
   "channel": "yamay-grill",
@@ -236,5 +227,14 @@
   "doc": "Yatai",
   "version": 34,
   "exported": "2026-12-04 20:14"
+ },
+ {
+  "slug": "horno",
+  "name": "Yamay Horno",
+  "doc": "Yamay Horno - ugn",
+  "version": 76,
+  "exported": "2026-12-04 20:47",
+  "channel": "yamay-horno",
+  "thread": "1568654411973263520"
  }
 ]
