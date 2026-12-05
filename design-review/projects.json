@@ -243,5 +243,12 @@
   "doc": "Naturepod",
   "version": 18,
   "exported": "2026-12-05 20:56"
+ },
+ {
+  "slug": "ultima-askkopp",
+  "name": "Ultima askkopp",
+  "doc": "ultima",
+  "version": 1,
+  "exported": "2026-12-05 22:00"
  }
 ]
