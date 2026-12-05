@@ -143,16 +143,6 @@
   "exported": "2026-11-30 09:18"
  },
  {
-  "slug": "yakitori-50",
-  "name": "Yamay Yakitori 50",
-  "channel": "yamay-grill",
-  "thread": "1565091505507410073",
-  "fusion_project": "yamay-yakitori50",
-  "doc": "Yakitori 50",
-  "version": 31,
-  "exported": "2026-12-04 08:33"
- },
- {
   "slug": "utekok-tizon500",
   "name": "Yamay Utekök – Tizón-modul 500",
   "doc": "Yamay Utekok - Tizon-modul 500",
@@ -236,5 +226,15 @@
   "doc": "Yakitori 42",
   "version": 14,
   "exported": "2026-12-05 16:30"
+ },
+ {
+  "slug": "yakitori-50",
+  "name": "Yamay Yakitori 50",
+  "channel": "yamay-grill",
+  "thread": "1565091505507410073",
+  "fusion_project": "yamay-yakitori50",
+  "doc": "Yakitori 50",
+  "version": 31,
+  "exported": "2026-12-05 16:56"
  }
 ]
