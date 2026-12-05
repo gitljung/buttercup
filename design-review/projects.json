@@ -122,13 +122,6 @@
   "exported": "2026-12-02 13:02"
  },
  {
-  "slug": "15-kvm-forrad",
-  "name": "15 kvm förråd",
-  "doc": "15 kvm förråd",
-  "version": 53,
-  "exported": "2026-12-03 02:01"
- },
- {
   "slug": "triangelstuga",
   "name": "Triangelstuga",
   "doc": "Triangelstuga",
@@ -236,5 +229,12 @@
   "channel": "yamay-fire-table",
   "thread": "1568926239748526121",
   "fusion_project": "yamay-fire-table"
+ },
+ {
+  "slug": "15-kvm-forrad",
+  "name": "15 kvm förråd",
+  "doc": "15 kvm förråd",
+  "version": 54,
+  "exported": "2026-12-05 12:36"
  }
 ]
