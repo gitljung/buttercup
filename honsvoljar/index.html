@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hönsvoljär Blommeröd – 3D-konceptmodell</title>
+<style>
+  html,body{margin:0;height:100%;background:#e9e4d6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1a16;overflow:hidden}
+  #c{position:fixed;inset:0;display:block}
+  #panel{position:fixed;top:12px;left:12px;width:270px;background:rgba(255,250,238,.94);border:2px solid #1d1a16;border-radius:2px;padding:12px 14px;font-size:13px;box-sizing:border-box;max-height:calc(100% - 24px);overflow:auto}
+  #panel h1{font-size:15px;margin:0 0 2px;letter-spacing:.02em}
+  #panel .sub{color:#5a5347;font-size:12px;margin-bottom:10px}
+  .r{margin:8px 0}
+  .r label{display:flex;justify-content:space-between;font-weight:600}
+  .r label span{font-variant-numeric:tabular-nums;font-weight:500}
+  input[type=range]{width:100%;accent-color:#c8321a}
+  #fakta{border-top:2px solid #1d1a16;margin-top:10px;padding-top:8px;line-height:1.55;font-variant-numeric:tabular-nums}
+  #fakta b{font-weight:600}
+  .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .btns button{flex:1;font:inherit;font-size:12px;padding:6px 4px;border:2px solid #1d1a16;background:#fff;border-radius:2px;cursor:pointer}
+  .btns button:hover{background:#1d1a16;color:#fff}
+  .chk{display:flex;gap:6px;align-items:center;margin:4px 0}
+  #not{position:fixed;right:12px;bottom:10px;font-size:12px;color:#5a5347;background:rgba(255,250,238,.85);padding:4px 8px;border-radius:2px;max-width:60%}
+  #panel.min .body{display:none}
+  #tog{position:absolute;top:8px;right:8px;border:0;background:none;font-size:16px;cursor:pointer}
+  @media (max-width:700px){#panel{width:calc(100% - 24px);max-height:42%}#not{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+  <button id="tog" title="Fäll ihop">▾</button>
+  <h1>Hönsvoljär Blommeröd</h1>
+  <div class="sub">Konceptmodell · preliminära mått (BESLUT #549 Ø14) · inte Fusion</div>
+  <div class="body">
+    <div class="r"><label>Diameter <span id="vD"></span></label><input id="D" type="range" min="8" max="20" step="0.5" value="14"></div>
+    <div class="r"><label>Vägghöjd <span id="vH"></span></label><input id="H" type="range" min="1.6" max="2.8" step="0.1" value="2.0"></div>
+    <div class="r"><label>Masthöjd <span id="vM"></span></label><input id="M" type="range" min="2.6" max="6.0" step="0.1" value="4.0"></div>
+    <div class="r"><label>Antal stolpar (= sparrar) <span id="vN"></span></label><input id="N" type="range" min="8" max="36" step="1" value="24"></div>
+    <div class="chk"><input type="checkbox" id="natt" checked><label for="natt">Visa nät</label></div>
+    <div class="chk"><input type="checkbox" id="stall" checked><label for="stall">Visa stall</label></div>
+    <div id="fakta"></div>
+    <div class="btns"><button data-v="iso">Iso</button><button data-v="top">Ovanifrån</button><button data-v="in">Inifrån</button><button data-v="gang">Gången</button></div>
+  </div>
+</div>
+<div id="not">Dra = vrid · scroll/nyp = zooma · högerdrag = panorera. Stall och ring ur flygbild (±1 m). Mittpunkt = befintliga ringens centrum.</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ---- platsdata (PROJEKT.md, kort #549): Fusion-koordinater x=öst, y=norr; three: x=öst, z=-norr, y=upp
+const SITE = { nordTakfot: 14.0, ostTakfot: 13.6, ringD: 20.3, nordL: 48, ostL: 45, djup: 10, vaggH: 3.0, nockH: 6.2, takfotUt: 0.5 };
+const P = { D:14, H:2.0, M:4.0, N:24, natt:true, stall:true };
+const GB = 0.6, GH = 0.6, KJ = 0.5, DORR = 0.9;
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdfe6ea);
+scene.fog = new THREE.Fog(0xdfe6ea, 70, 160);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI*0.495;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7d60, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+sun.position.set(-25, 40, 30); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera, { left:-30, right:30, top:30, bottom:-30, near:1, far:120 });
+scene.add(sun);
+
+// mark + befintlig ring
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(260,260), new THREE.MeshLambertMaterial({ color:0x8fa66a }));
+ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+const ring = new THREE.Mesh(new THREE.CircleGeometry(SITE.ringD/2, 96), new THREE.MeshLambertMaterial({ color:0xc9b48a }));
+ring.rotation.x = -Math.PI/2; ring.position.y = 0.005; ring.receiveShadow = true; scene.add(ring);
+
+// nättextur (rutnät med alfa)
+function netTex(cell, line, col){
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'); g.strokeStyle = col; g.lineWidth = line;
+  g.strokeRect(0,0,64,64);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace;
+  t.userData.cell = cell; return t;
+}
+const texHex = netTex(0.10, 5, 'rgba(70,70,70,1)');     // övre nät/tak, ritad maska ~10 cm (verklig finare)
+const texFin = netTex(0.06, 6, 'rgba(60,60,60,1)');     // 19 mm rovdjursnät, ritad grövre för synlighet
+function netMat(tex, rx, ry, op){
+  const t = tex.clone(); t.needsUpdate = true; t.repeat.set(rx, ry);
+  return new THREE.MeshLambertMaterial({ map:t, transparent:true, opacity:op, side:THREE.DoubleSide, depthWrite:false, alphaTest:0.02 });
+}
+const wood = new THREE.MeshLambertMaterial({ color:0xa8865a });
+const woodD = new THREE.MeshLambertMaterial({ color:0x8a6a42 });
+const steel = new THREE.LineBasicMaterial({ color:0x555555 });
+const red = new THREE.MeshLambertMaterial({ color:0xc8321a, transparent:true, opacity:0.55, side:THREE.DoubleSide });
+
+let G = new THREE.Group(); scene.add(G);
+let S = new THREE.Group(); scene.add(S);
+
+function box(w,h,d,mat,x,y,z){ const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat); m.position.set(x,y,z); m.castShadow = m.receiveShadow = true; return m; }
+function beam(a, b, w, h, mat){ // rektangulär balk mellan två punkter
+  const d = new THREE.Vector3().subVectors(b,a); const L = d.length();
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, L), mat);
+  m.position.copy(a).add(b).multiplyScalar(0.5); m.lookAt(b); m.castShadow = true; return m;
+}
+
+function bygg(){
+  scene.remove(G); G.traverse(o=>{ o.geometry?.dispose(); }); G = new THREE.Group(); scene.add(G);
+  const R = P.D/2, H = P.H, M = P.M, N = P.N;
+  const ang = i => 2*Math.PI*i/N;
+  // stolpar 120x120 + nedgrävt syns ej
+  for (let i=0;i<N;i++){ const a = ang(i); G.add(box(0.12, H, 0.12, wood, R*Math.cos(a), H/2, R*Math.sin(a))); }
+  // över- och bottenregel som polygon av reglar 45x120
+  for (let i=0;i<N;i++){
+    const a=ang(i), b=ang(i+1);
+    for (const [y,h] of [[H-0.06,0.12],[0.06,0.12]]){
+      G.add(beam(new THREE.Vector3(R*Math.cos(a),y,R*Math.sin(a)), new THREE.Vector3(R*Math.cos(b),y,R*Math.sin(b)), 0.045, h, woodD));
+    }
+  }
+  // mittmast 190x190 + sparrar 90x225 från stolptopp till mast
+  G.add(box(0.19, M, 0.19, wood, 0, M/2, 0));
+  const top = new THREE.Vector3(0, M-0.1, 0);
+  for (let i=0;i<N;i++){ const a=ang(i); G.add(beam(new THREE.Vector3(R*Math.cos(a), H, R*Math.sin(a)), top, 0.09, 0.225, wood)); }
+  // ringvajrar c/c 0,5 m längs sparren
+  const nR = Math.max(1, Math.floor(R/0.5)-1);
+  for (let k=1;k<=nR;k++){
+    const r = R - k*0.5; if (r < 0.4) break;
+    const y = H + (M-0.1-H)*(1 - r/R);
+    const pts = []; for (let j=0;j<=96;j++){ const a = 2*Math.PI*j/96; pts.push(new THREE.Vector3(r*Math.cos(a), y+0.12, r*Math.sin(a))); }
+    G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), steel));
+  }
+  if (P.natt){
+    const omk = Math.PI*P.D;
+    // vägg: nedre 1,0 m 19 mm-nät (rödaktig markering) + övre nät
+    const nedre = new THREE.Mesh(new THREE.CylinderGeometry(R+0.07,R+0.07,1.0,128,1,true), netMat(texFin, omk/0.15, 1/0.15, 0.85));
+    nedre.position.y = 0.5; G.add(nedre);
+    const ovre = new THREE.Mesh(new THREE.CylinderGeometry(R+0.075,R+0.075,H-0.9,128,1,true), netMat(texHex, omk/0.25, (H-0.9)/0.25, 0.7));
+    ovre.position.y = 0.9 + (H-0.9)/2; G.add(ovre);
+    // tak: kon
+    const slant = Math.hypot(R, M-H);
+    const tak = new THREE.Mesh(new THREE.ConeGeometry(R+0.05, M-H, 128, 1, true), netMat(texHex, omk/0.3, slant/0.3, 0.6));
+    tak.position.y = H + (M-H)/2 + 0.13; G.add(tak);
+    // nätkjol 0,5 m utåt
+    const kj = new THREE.Mesh(new THREE.RingGeometry(R, R+KJ, 128), red);
+    kj.rotation.x = -Math.PI/2; kj.position.y = 0.012; G.add(kj);
+  }
+  // dörr 0,9 m mot sydväst
+  { const a = ang(0) + Math.PI*0.75; const x=(R+0.09)*Math.cos(a), z=(R+0.09)*Math.sin(a);
+    const d = box(DORR, 1.9, 0.05, new THREE.MeshLambertMaterial({ color:0x6b4f2e }), x, 0.95, z);
+    d.lookAt(0,0.95,0); G.add(d); }
+  // nätgång norrut till lucka i norra längans vägg
+  const vaggZ = -(SITE.nordTakfot - SITE.takfotUt);     // vägglinje (takfot sticker ut 0,5 m)
+  const gStart = -R, gL = Math.max(0, gStart - vaggZ);
+  P.gangL = gL;
+  if (gL > 0.05){
+    const zc = (gStart + vaggZ)/2;
+    for (const sx of [-GB/2, GB/2]) for (const y of [0.03, GH]) G.add(box(0.045, 0.045, gL, woodD, sx, y, zc));
+    for (let z = gStart; z >= vaggZ - 0.01; z -= Math.max(gL/Math.ceil(gL/1.2), 0.3)){
+      for (const sx of [-GB/2, GB/2]) G.add(box(0.045, GH, 0.045, woodD, sx, GH/2, z));
+    }
+    if (P.natt){
+      const m = netMat(texFin, gL/0.15, GH/0.15, 0.85);
+      for (const sx of [-GB/2, GB/2]){ const s = new THREE.Mesh(new THREE.PlaneGeometry(gL, GH), m); s.rotation.y = Math.PI/2; s.position.set(sx, GH/2, zc); G.add(s); }
+      const t = new THREE.Mesh(new THREE.PlaneGeometry(GB, gL), netMat(texFin, GB/0.15, gL/0.15, 0.85)); t.rotation.x = -Math.PI/2; t.position.set(0, GH, zc); G.add(t);
+      for (const sx of [-1, 1]){ const k = new THREE.Mesh(new THREE.PlaneGeometry(KJ, gL), red); k.rotation.x = -Math.PI/2; k.position.set(sx*(GB/2+KJ/2), 0.012, zc); G.add(k); }
+    }
+  }
+  // lucka i stallväggen
+  G.add(box(0.5, 0.45, 0.06, new THREE.MeshLambertMaterial({ color:0x2b2620 }), 0, 0.3, vaggZ+0.02));
+  fakta();
+}
+
+function byggStall(){
+  scene.remove(S); S = new THREE.Group(); scene.add(S);
+  if (!P.stall) return;
+  const grey = new THREE.MeshLambertMaterial({ color:0xb9b6ae });
+  const roof = new THREE.MeshLambertMaterial({ color:0x6f6d68, side:THREE.DoubleSide });
+  const ut = SITE.takfotUt, d = SITE.djup, h = SITE.vaggH, n = SITE.nockH;
+  // norra längan: vägglinje z = -(14.0-0.5), sträcker sig västerut från östra längans ytterkant
+  const zN = -(SITE.nordTakfot - ut), xO = SITE.ostTakfot - ut;
+  const xE = xO + d, xW = xE - SITE.nordL;
+  const lenN = xE - xW, cxN = (xE + xW)/2, czN = zN - d/2;
+  S.add(box(lenN, h, d, grey, cxN, h/2, czN));
+  const zS = -(SITE.nordTakfot - ut) - d, zE = zS + SITE.ostL; // östra längan söderut
+  const lenO = zE - zN, czO = (zN + zE)/2, cxO = xO + d/2;
+  S.add(box(d, h, lenO, grey, cxO, h/2, czO));
+  // sadeltak
+  function sadel(cx, cz, L, along){
+    const w = d/2 + ut, rise = n - h, sl = Math.hypot(w, rise), a = Math.atan2(rise, w);
+    const g = new THREE.Group(); g.position.set(cx, 0, cz); if (along==='z') g.rotation.y = Math.PI/2;
+    for (const s of [-1,1]){
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(L+2*ut, sl), roof);
+      p.rotation.x = -Math.PI/2 + s*a; p.position.set(0, h+rise/2, s*w/2);
+      p.castShadow = true; g.add(p);
+    }
+    S.add(g);
+  }
+  sadel(cxN, czN, lenN, 'x');
+  sadel(cxO, (zN+d+zE)/2 + 0, zE - (zN+d), 'z');
+}
+
+function fakta(){
+  const R = P.D/2, A = Math.PI*R*R, O = Math.PI*P.D, cc = O/P.N;
+  const lut = Math.atan2(P.M-P.H, R)*180/Math.PI;
+  const fri = SITE.nordTakfot - R;
+  const el = id => document.getElementById(id);
+  el('vD').textContent = P.D.toFixed(1).replace('.',',')+' m';
+  el('vH').textContent = P.H.toFixed(1).replace('.',',')+' m';
+  el('vM').textContent = P.M.toFixed(1).replace('.',',')+' m';
+  el('vN').textContent = P.N;
+  const f = (x,n=1) => x.toFixed(n).replace('.',',');
+  el('fakta').innerHTML =
+    `<b>Yta</b> ${f(A,0)} m² · <b>omkrets</b> ${f(O)} m<br>`+
+    `<b>Stolpar</b> ${P.N} st c/c ${f(cc,2)} m<br>`+
+    `<b>Taklutning</b> ${f(lut)}° · ringvajrar c/c 0,5 m<br>`+
+    `<b>Nätgång</b> ${f(P.gangL)} m till luckan<br>`+
+    `<b>Fritt till takfot</b> ${f(fri)} m (norr) · ${f(SITE.ostTakfot-R)} m (öst)<br>`+
+    `<b>Höns</b> ≈${Math.floor(A/4)} vid 4 m²/höna · ≈${Math.floor(A/10)} vid 10 m²<br>`+
+    (cc > 2.0 ? `<span style="color:#c8321a">⚠ c/c över 2,0 m – sparren är räknad för 1,83 m</span><br>` : '')+
+    (P.D > 16 ? `<span style="color:#c8321a">⚠ Ø över 16 m – sparre/mast inte omräknade</span>` : '');
+}
+
+function view(v){
+  const R = P.D/2;
+  const V = { iso:[[-R*2.2, R*1.5, R*2.3],[0,1,-2]], top:[[0.01, R*4.2, 0.01],[0,0,-3]], in:[[R*0.6,1.6,R*0.55],[-R,1.4,-R*0.6]], gang:[[4.5,2.6,-R-1.5],[0,0.4,-R-3]] }[v];
+  camera.position.set(...V[0]); controls.target.set(...V[1]); controls.update();
+}
+
+for (const k of ['D','H','M','N']){
+  const i = document.getElementById(k);
+  i.addEventListener('input', () => { P[k] = parseFloat(i.value); if (P.M < P.H+0.3){ P.M = P.H+0.3; document.getElementById('M').value = P.M; } bygg(); });
+}
+document.getElementById('natt').onchange = e => { P.natt = e.target.checked; bygg(); };
+document.getElementById('stall').onchange = e => { P.stall = e.target.checked; byggStall(); };
+document.querySelectorAll('.btns button').forEach(b => b.onclick = () => view(b.dataset.v));
+document.getElementById('tog').onclick = () => { const p = document.getElementById('panel'); p.classList.toggle('min'); document.getElementById('tog').textContent = p.classList.contains('min') ? '▸' : '▾'; };
+
+// URL-parametrar: ?D=14&H=2&M=4&N=24&v=iso&ui=0
+const q = new URLSearchParams(location.search);
+for (const k of ['D','H','M','N']) if (q.has(k)){ P[k] = parseFloat(q.get(k)); document.getElementById(k).value = P[k]; }
+if (q.get('ui') === '0'){ document.getElementById('panel').style.display = 'none'; document.getElementById('not').style.display = 'none'; }
+
+function resize(){ const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+bygg(); byggStall(); view(q.get('v') || 'iso');
+(function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+window.__app = { P, bygg, view, setP:(o)=>{ Object.assign(P,o); for (const k of ['D','H','M','N']) document.getElementById(k).value = P[k]; bygg(); } };
+window.__ready = true;
+</script>
+</body>
+</html>
