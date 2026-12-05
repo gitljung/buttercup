@@ -236,5 +236,12 @@
   "doc": "Yakitori 50",
   "version": 31,
   "exported": "2026-12-05 16:56"
+ },
+ {
+  "slug": "naturepod",
+  "name": "Naturepod",
+  "doc": "Naturepod",
+  "version": 18,
+  "exported": "2026-12-05 20:56"
  }
 ]
