@@ -115,13 +115,6 @@
   "thread": "1568653342975074445"
  },
  {
-  "slug": "yakitori-42",
-  "name": "Yakitori 42",
-  "doc": "Yakitori 42",
-  "version": 13,
-  "exported": "2026-12-02 13:02"
- },
- {
   "slug": "triangelstuga",
   "name": "Triangelstuga",
   "doc": "Triangelstuga",
@@ -236,5 +229,12 @@
   "doc": "15 kvm förråd",
   "version": 55,
   "exported": "2026-12-05 13:48"
+ },
+ {
+  "slug": "yakitori-42",
+  "name": "Yakitori 42",
+  "doc": "Yakitori 42",
+  "version": 14,
+  "exported": "2026-12-05 16:30"
  }
 ]
