@@ -67,9 +67,9 @@ input[type=range]{width:100%;accent-color:var(--rod);margin:2px 0}
 <canvas id="c"></canvas>
 <div id="load">Laddar modell…</div>
 <div id="head" class="box">
-  <div class="et">Odnuor · WebGL-prototyp · kort #1020 · #1021 · #1027</div>
+  <div class="et">Odnuor · WebGL-prototyp · kort #1020 · #1021 · #1027 · #1029 · #1030</div>
   <h1>Gatupratare · lätt plywoodram</h1>
-  <p>Frästa plywooddelar med tappar jäms med gaveln och rostfria vinkelbeslag (M6 i islagsmutter), vanliga glasspeglar 4 mm, opal akryl i fräst fals med silikon på displaysidorna och över hela gavlarna (gavlarna lyser av spilljuset – skylten blir en lykta), speglar utan ram limmade på tunna reglar, laminatfilm på ytorna och ballastfack i foten. Alla frästa delar är riktiga kroppar ur ramberäkningen.</p>
+  <p>Frästa plywooddelar som sticker ner i frästa spår i gavlarna, en rostfri skruv per fog (Fog: Spår), vanliga glasspeglar 4 mm, opal akryl i fräst fals med silikon på displaysidorna och över hela gavlarna (gavlarna lyser av spilljuset – skylten blir en lykta), speglar utan ram limmade på tunna reglar, laminatfilm på ytorna och ballastfack i foten. Alla frästa delar är riktiga kroppar ur ramberäkningen.</p>
   <div id="kpi"></div>
 </div>
 <div id="info" class="box"></div>
@@ -82,7 +82,7 @@ input[type=range]{width:100%;accent-color:var(--rod);margin:2px 0}
   <div class="rad"><span class="et">Optik</span><div class="seg" data-k="opt"><button data-v="A">★ A 22°</button><button data-v="B">B 26°</button></div></div>
   <div class="rad"><span class="et">Plywood</span><div class="seg" data-k="T"><button data-v="12">12</button><button data-v="15">15</button><button data-v="18">18</button></div></div>
   <div class="rad"><span class="et">Spegel</span><div class="seg" data-k="sp"><button data-v="glas4" title="Glasspegel 4 mm limmad på reglar">★ Glas 4</button><button data-v="glas3" title="Glasspegel 3 mm limmad på reglar">Glas 3</button><button data-v="akryl" title="Akrylspegel 3 mm på plywood 6 mm, limmad på reglar">Akryl</button></div></div>
-  <div class="rad"><span class="et">Fog</span><div class="seg" data-k="fog"><button data-v="vinkel" title="Tappar jäms med gaveln, rostfritt vinkelbeslag + M6 i islagsmutter">★ Beslag</button><button data-v="kil" title="Tappar genom gaveln med kil 1:8 (#1020)">Kil</button></div></div>
+  <div class="rad"><span class="et">Fog</span><div class="seg" data-k="fog"><button data-v="spar" title="Frästa spår ½T i gaveln + en rostfri träskruv per fog (#1030)">★ Spår</button><button data-v="vinkel" title="Tappar jäms med gaveln, rostfritt vinkelbeslag + M6 i islagsmutter (#1027)">Beslag</button><button data-v="kil" title="Tappar genom gaveln med kil 1:8 (#1020)">Kil</button></div></div>
   <div class="rad"><span class="et">Ljus</span><div class="seg" data-k="ljus"><button data-v="dag">Dag</button><button data-v="skymning">Skymning</button></div></div>
   <div class="rad"><span class="et">Yta</span><div class="seg" data-k="yta"><button data-v="film">Laminat</button><button data-v="bjork">Björk</button></div></div>
   <div class="rad"><span class="et">Ljusväg</span><div class="seg" data-k="stralar"><button data-v="1">Strålar</button><button data-v="0">Dölj</button></div></div>
@@ -116,6 +116,19 @@ const STEG = ['',
   'Sidoramar: tapparna genom gaveln',
   'Gavel 2 trycks på alla tappar, skylten reses',
   '18 rostfria vinkelbeslag inuti, 36 × M6 A4 i islagsmuttrar – inget sticker ut (Fog: Kil = 18 kilar 1:8)',
+  'Akryl i fräst fals, neutral lågmodulär silikon (testperiod: alu-list)',
+  'Fläkt i gaveln + nockhuv i plåt',
+  'Ballast i facket: 25 kg sand/vatten, tas ur när skylten bärs'];
+
+const STEG_S = ['',   // #1030: spår + skruv – allt läggs i gavel 1 som ligger ned, gavel 2 läggs på, en skruvdragare
+  'Gavel 1 läggs ned med spåren uppåt (opal akryl 4 mm i falsen, silikon)',
+  'Tråg + ballastfackets långväggar ner i spåren, tvärväggarna i sina slitsar',
+  'Spegelreglar ner i spåren (spåret ger spegelns vinkel), glasspeglar 4 mm limmas med MS-polymer',
+  'Projektorhylla i spåret, vagga och HY450',
+  'Nockbräda på högkant i spåret',
+  'Sidoramar: hela långkanten ner i spåret',
+  'Gavel 2 läggs på – alla brädor går in i dess spår',
+  'En rostfri träskruv per fog genom spårbotten (4×30 A4, förborrat) – vänd skylten och skruva gavel 1, res den',
   'Akryl i fräst fals, neutral lågmodulär silikon (testperiod: alu-list)',
   'Fläkt i gaveln + nockhuv i plåt',
   'Ballast i facket: 25 kg sand/vatten, tas ur när skylten bärs'];
@@ -344,7 +357,8 @@ function add(obj, info, ex = [0, 0, 0], st = 0) {
 function build(key) {
   while (root.children.length) { const o = root.children.pop(); o.traverse(c => c.geometry && c.geometry.dispose()); }
   parts = []; pick.length = 0;
-  { const [o_, t_, sp_] = key.split('_').slice(0, 3), R = DATA.modeller[o_ + '_' + t_]; MOD = Object.assign({}, R, {delar: R.delar[sp_], vikt: R.vikt[sp_]}); }
+  { const [o_, t_, sp_, fg_] = key.split('_'), R0 = DATA.modeller[o_ + '_' + t_], R = (fg_ === 'spar' && R0.spar) ? Object.assign({}, R0, R0.spar) : R0;   // #1030: spår-modellen har egen geometri (smalare kantlist)
+    MOD = Object.assign({}, R, {delar: R.delar[sp_], vikt: R.vikt[sp_]}); }
   if (false) { const [o_, t_, sp_] = key.split('_'), R = DATA.modeller[o_ + '_' + t_]; MOD = Object.assign({}, R, {delar: R.delar[sp_], vikt: R.vikt[sp_]}); }
   P = MOD.P;
   const S_ = MOD.shapes, T = P.T, a = P.PanelVinkel*Math.PI/180;
@@ -360,7 +374,7 @@ function build(key) {
       const flip = isG && d.M[7] > 0 ? (g => { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, -uv.getX(i)); }) : null;
       const g = extrude(polys, d.t, d.M, -d.t/2, flip);
       const mesh = new THREE.Mesh(g, d.m === 'kil' ? M.kil : [isG ? M.gavelFilm : M.yta, M.kant]);
-      add(mesh, Object.assign(info, {film: d.m === 'ply', gavel: isG}), d.ex, d.st);
+      add(mesh, Object.assign(info, {film: d.m === 'ply', gavel: isG}, d.not ? {not: d.not} : {}), d.ex, d.st);
     } else if (d.m === 'akryl') {
       const b = boundsOf(polys[0].o), sx = d.M[3] > 0 ? 1 : -1;
       const uvf = g => { const p = g.attributes.position, uv = g.attributes.uv;
@@ -375,7 +389,7 @@ function build(key) {
       add(grp, Object.assign(info, {not: 'opal akryl i fräst fals 20×9, 4 mm distanstejp, neutral lågmodulär silikon, kantspel 4 (rörelse ±1,6 mm)'}), d.ex, d.st);
       if (!IMG.set) setImg(b, opt);
     } else if (d.m === 'stal') {
-      add(new THREE.Mesh(extrude(polys, d.t, d.M), M.stal), Object.assign(info, {not: 'ersätter kilen: tappen går jäms med gavelns utsida. 2 × ISO 7380 M6×12 A4 i islagsmutter M6 A2 (försänkt under filmen) – inget sticker ut, går att ta isär'}), d.ex, d.st);
+      add(new THREE.Mesh(extrude(polys, d.t, d.M), M.stal), Object.assign(info, {not: d.not || 'ersätter kilen: tappen går jäms med gavelns utsida. 2 × ISO 7380 M6×12 A4 i islagsmutter M6 A2 (försänkt under filmen) – inget sticker ut, går att ta isär'}), d.ex, d.st);
     } else if (d.m === 'trispegel') {
       const G = MOD.gavel || {};
       add(new THREE.Mesh(extrude(polys, d.t, d.M), M.trispegel), Object.assign(info, {not: `hörnet av huvudspegeln, nedvikt ${G.psi}° kring snittlinjen – skickar bildens yttre remsa till gaveln: ≈ ${G.area_cm2} cm² per triangel, ${G.z0}–${G.z1} mm över mark, infall ≈ ${G.inc_med}°, ljus ≈ ${Math.round((G.ljus_rel||0)*100)} % av sidorna. Ytspegel, limmas på reglarnas sänkta överkant`}), d.ex, d.st);
@@ -528,7 +542,7 @@ function fyllVikt(key) {
   h += `<tr><td>Akryl ${V.akryl_t} mm, fält ${K.akryl.falt}</td><td></td><td class="n">${K.akryl.sig_MPa} MPa</td></tr>`;
   h += `<tr><td>Sidoram som skivvägg</td><td></td><td class="n">${K.ram_y.d_mm} mm</td></tr>`;
   h += `<tr><td>Mittstöd ${V.mittstod|0} mm brett</td><td></td><td class="n">${K.mittstod.d_mm}/${K.mittstod.grans_d} mm</td></tr>`;
-  h += S.fog === 'vinkel' ? `<tr><td>Fogar: 18 vinkelbeslag, 36 × M6 A4 i islagsmutter</td><td></td><td class="n">jäms</td></tr>` : `<tr><td>Kilskjuvning (gods ${V.TappEnd|0} mm)</td><td></td><td class="n">${K.tapp.tau_kil_MPa} MPa</td></tr>`;
+  h += S.fog === 'spar' ? `<tr><td colspan="3"><b>Fogar: frästa spår ${K.spar.bredd} × ${K.spar.djup} + ${V.n_skruv} skruvar 4×${V.SkruvL} A4</b></td></tr><tr><td>Skruv, utdrag ur plywoodkant (sug 250 Pa × 1,5)</td><td></td><td class="n">${K.skruv.F_N}/${K.skruv.R_N} N</td></tr><tr><td>Kantlist utanför fönstret</td><td></td><td class="n">${V.Kant|0} mm</td></tr>` : S.fog === 'vinkel' ? `<tr><td>Fogar: 18 vinkelbeslag, 36 × M6 A4 i islagsmutter</td><td></td><td class="n">jäms</td></tr>` : `<tr><td>Kilskjuvning (gods ${V.TappEnd|0} mm)</td><td></td><td class="n">${K.tapp.tau_kil_MPa} MPa</td></tr>`;
   if (MOD.opal) { const O = MOD.opal, Gl = O.glod || {}, Ka = K.gavelakryl || {}; h += `<tr><td colspan="3"><b>Gavlar: hel opal akryl 4 mm</b> (fals + silikon)</td></tr><tr><td>Opal per gavel · ram runt om</td><td></td><td class="n">${O.area_cm2} cm² · ${O.band} mm</td></tr><tr><td>Vind 250 Pa (fält r ${Ka.radie}) · nedböjning</td><td></td><td class="n">${Ka.sig_MPa}/${Ka.sig_till} MPa · ${Ka.d_mm} mm</td></tr><tr><td>Värmerörelse −15…+50 °C (falsspel 4)</td><td></td><td class="n">${Ka.rorelse_mm} mm</td></tr><tr><td>Glöd i skymning: gavel / sidornas bild</td><td></td><td class="n">≈ ${Gl.L_gavel} / ${Gl.L_sida_bild} cd/m²</td></tr>`; }
   h += `<tr><td>Knäck gavelben</td><td></td><td class="n">${K.knack.sakerhet}×</td></tr>`;
   const Sp = K.spegel;
@@ -537,7 +551,7 @@ function fyllVikt(key) {
   h += `<tr><td>Nedböjning egenvikt (spegel ${Sp.d_spegel_mm} + regel ${Sp.d_regel_mm})</td><td></td><td class="n">${Sp.d_tot_mm}/${Sp.grans_d} mm</td></tr>`;
   h += `<tr><td>Bildfel vid kanten (kast ${Sp.kast_mm} mm)</td><td></td><td class="n">≈ ${Sp.bildfel_mm}/${Sp.grans_bildfel} mm</td></tr>`;
   document.getElementById('vtab').innerHTML = h;
-  document.getElementById('vnot').textContent = `Basdjup ${V.Basdjup} · bredd ${V.Bredd} (gavel–gavel${S.fog === 'vinkel' ? ', inget sticker ut' : ', plus kilar 2×55'}). Plywood ${V.ply_kg} kg mot ${V.ply_kg_hel_gavel} kg med hela gavlar. Uppskattning, inte ritning.`;
+  document.getElementById('vnot').textContent = `Basdjup ${V.Basdjup} · bredd ${V.Bredd} (gavel–gavel${S.fog === 'kil' ? ', plus kilar 2×55' : ', inget sticker ut'}). Plywood ${V.ply_kg} kg mot ${V.ply_kg_hel_gavel} kg med hela gavlar. Uppskattning, inte ritning.`;
 }
 const sv = x => String(x).replace('.', ',');
 function fyllKpi(key) {
@@ -553,7 +567,7 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.0, 0.45, 0.9);
 composer.addPass(bloom); composer.addPass(new OutputPass());
 
 // ===== Läge =====
-const S = {opt: 'A', T: '12', sp: 'glas4', fog: 'vinkel', gb: '1', ljus: 'skymning', yta: 'film', stralar: '1', ballast: '1', vy: 'iso', spr: 0, steg: 11, snitt: false, key: 'A_12'};
+const S = {opt: 'A', T: '12', sp: 'glas4', fog: 'spar', gb: '1', ljus: 'skymning', yta: 'film', stralar: '1', ballast: '1', vy: 'iso', spr: 0, steg: 11, snitt: false, key: 'A_12'};
 const VY = {
   iso: {p: [2700, 1500, 3100], t: [0, 650, 0], spr: 0, snitt: false},
   sprangd: {p: [3300, 2000, 3900], t: [0, 760, 0], spr: 1, snitt: false},
@@ -592,7 +606,7 @@ function applyState() {
   CLIPPED.forEach(k => { M[k].clippingPlanes = S.snitt ? clip : []; M[k].needsUpdate = true; });
   document.getElementById('sprv').textContent = Math.round(S.spr*100) + ' %';
   document.getElementById('stegv').textContent = S.steg + '/11';
-  document.getElementById('stegtxt').textContent = STEG[S.steg];
+  document.getElementById('stegtxt').textContent = (S.fog === 'spar' ? STEG_S : STEG)[S.steg];
   document.querySelectorAll('.seg').forEach(sg => sg.querySelectorAll('button').forEach(b =>
     b.setAttribute('aria-pressed', String(sg.dataset.k === 'vy' ? (S.vy === b.dataset.v) : S[sg.dataset.k] === b.dataset.v))));
 }
@@ -659,7 +673,7 @@ window.__app = {
 };
 
 Promise.all([
-  fetch('modell.json?v=3').then(r => r.json()),
+  fetch('modell.json?v=4').then(r => r.json()),
   document.fonts.load('600 40px "Barlow Condensed"').then(() => document.fonts.load('500 40px "Barlow Condensed"')).catch(() => {})
 ]).then(([d]) => {
   DATA = d; S.opt = 'A'; S.T = String(parseInt(d.val.A.split('_')[1])); S.key = '';
