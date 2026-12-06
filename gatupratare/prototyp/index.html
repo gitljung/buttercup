@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gatupratare · lätt plywoodram · WebGL-prototyp · BAGL</title>
+<meta name="description" content="WebGL-prototyp: gatupratare med projektor i fräst plywood med ramfog, kilar 1:8, akryl i silikonfals, ballastfack och ljusväg.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Odnuor">
+<meta property="og:title" content="Gatupratare · lätt plywoodram · WebGL-prototyp">
+<meta property="og:description" content="Frästa plywooddelar med tappar och kilar, sprängvy i montageordning, ljusväg, A/B-optik, vikt och tippvind.">
+<meta property="og:url" content="https://www.buttercup.nu/gatupratare/prototyp/">
+<meta property="og:image" content="https://www.buttercup.nu/gatupratare/prototyp/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--vit:#fff;--svart:#151514;--rod:#ba1917;--mut:#5a5347;--zon:2px solid #151514;--f-sans:"Space Grotesk",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b2433;font-family:var(--f-sans);color:var(--svart)}
+#c{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.et{font:500 11px/1.2 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.box{background:var(--vit);border:var(--zon);border-radius:2px}
+#head{position:fixed;left:12px;top:12px;padding:10px 12px;max-width:min(380px,calc(100vw - 24px));box-shadow:inset 0 4px var(--rod)}
+#head h1{margin:4px 0 2px;font:700 18px/1.15 var(--f-sans)}
+#head p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+#kpi{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+#kpi span{font:500 12px/1 var(--f-mono);border:1px solid var(--svart);border-radius:2px;padding:5px 6px;white-space:nowrap}
+#kpi span b{font-weight:500;color:var(--rod)}
+#panel{position:fixed;right:12px;bottom:12px;padding:10px 12px 12px;width:350px;display:flex;flex-direction:column;gap:8px}
+.rad{display:flex;flex-direction:column;gap:4px}
+.seg{display:flex;border:1px solid var(--svart);border-radius:2px;overflow:hidden}
+.seg button{flex:1 1 0;min-width:0;font:500 13px/1 var(--f-sans);background:var(--vit);color:var(--svart);border:0;border-left:1px solid var(--svart);padding:9px 6px;cursor:pointer;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--svart);color:var(--vit);box-shadow:inset 0 -4px var(--rod)}
+.seg button:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--rod);outline-offset:-3px}
+input[type=range]{width:100%;accent-color:var(--rod);margin:2px 0}
+.sl{display:flex;justify-content:space-between;gap:8px}
+.sl output{font:500 12px/1.2 var(--f-mono);color:var(--svart);text-align:right}
+#stegtxt{font-size:13px;min-height:2.5em;color:var(--svart)}
+#vikt{position:fixed;left:12px;bottom:12px;max-width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 200px);overflow:auto}
+#vikt summary{cursor:pointer;padding:9px 12px;list-style:none;font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;position:sticky;top:0;background:var(--vit)}
+#vikt summary::before{content:"＋ "}#vikt[open] summary::before{content:"－ "}
+#vikt table{border-collapse:collapse;margin:0 12px 6px;font-size:13px;width:calc(100% - 24px)}
+#vikt td{padding:3px 6px 3px 0;border-top:1px solid #e3ddd0;vertical-align:top}
+#vikt td.n{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+#vikt tr.sum td{font-weight:700;border-top:2px solid var(--svart)}
+#vikt p{margin:4px 12px 10px;font-size:12px;color:var(--mut)}
+#info{position:fixed;left:50%;top:12px;transform:translateX(-50%);padding:8px 12px;font-size:13px;display:none;max-width:calc(100vw - 24px)}
+#info b{font-weight:700}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:500 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+@media (max-width:700px){
+  #head{left:8px;top:8px;right:8px;max-width:none;padding:8px 10px}
+  #head h1{font-size:15px}#head p{display:none}
+  #kpi span{font-size:11px;padding:4px 5px}
+  #panel{left:8px;right:8px;bottom:8px;width:auto;padding:8px;gap:6px;display:grid;grid-template-columns:1fr 1fr;max-height:52vh;overflow:auto}
+  #panel .full{grid-column:1/-1}
+  .seg button{font-size:12px;padding:9px 3px}
+  #stegtxt{min-height:0;font-size:12px}
+  #vikt{left:auto;right:8px;bottom:calc(8px + var(--ph,260px) + 8px);max-height:40vh}
+  #info{top:auto;bottom:calc(8px + var(--ph,260px) + 54px)}
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load">Laddar modell…</div>
+<div id="head" class="box">
+  <div class="et">Odnuor · WebGL-prototyp · kort #1020</div>
+  <h1>Gatupratare · lätt plywoodram</h1>
+  <p>Frästa plywooddelar med genomgående tappar och kilar 1:8 (ramfog), akryl i fräst fals med silikon, laminatfilm på ytorna och ballastfack i foten. Alla frästa delar är riktiga kroppar ur ramberäkningen.</p>
+  <div id="kpi"></div>
+</div>
+<div id="info" class="box"></div>
+<details id="vikt" class="box">
+  <summary>Dellista & vikt</summary>
+  <table id="vtab"></table>
+  <p id="vnot"></p>
+</details>
+<div id="panel" class="box">
+  <div class="rad"><span class="et">Optik</span><div class="seg" data-k="opt"><button data-v="A">★ A 22°</button><button data-v="B">B 26°</button></div></div>
+  <div class="rad"><span class="et">Plywood</span><div class="seg" data-k="T"><button data-v="12">12</button><button data-v="15">15</button><button data-v="18">18</button></div></div>
+  <div class="rad"><span class="et">Ljus</span><div class="seg" data-k="ljus"><button data-v="dag">Dag</button><button data-v="skymning">Skymning</button></div></div>
+  <div class="rad"><span class="et">Yta</span><div class="seg" data-k="yta"><button data-v="film">Laminat</button><button data-v="bjork">Björk</button></div></div>
+  <div class="rad"><span class="et">Ljusväg</span><div class="seg" data-k="stralar"><button data-v="1">Strålar</button><button data-v="0">Dölj</button></div></div>
+  <div class="rad"><span class="et">Ballast</span><div class="seg" data-k="ballast"><button data-v="1">25 kg</button><button data-v="0">Utan</button></div></div>
+  <div class="rad full"><div class="sl"><span class="et">Spräng</span><output id="sprv">0 %</output></div><input id="spr" type="range" min="0" max="1" step="0.01" value="0" aria-label="Sprängvy"></div>
+  <div class="rad full"><div class="sl"><span class="et">Montage</span><output id="stegv">11/11</output></div><input id="steg" type="range" min="1" max="11" step="1" value="11" aria-label="Montagesteg"><div id="stegtxt"></div></div>
+  <div class="rad full"><span class="et">Vy</span><div class="seg" data-k="vy"><button data-v="iso">Iso</button><button data-v="sprangd">Sprängd</button><button data-v="snitt">Snitt</button><button data-v="gavel">Gavel</button></div></div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+
+window.__err = null;
+window.addEventListener('error', e => { window.__err = String(e.message || e); });
+
+const STEG = ['',
+  'Gavel 1 läggs ned (med svart fyllning i falsen)',
+  'Tråg + ballastfack (långväggar, tvärväggar) i slitsarna',
+  'Spegelbrädor med ytspeglar; yttre slitsen ±3° = justerkil',
+  'Projektorhylla med vagga och HY450',
+  'Nockbräda på högkant',
+  'Sidoramar: tapparna genom gaveln',
+  'Gavel 2 trycks på alla tappar, skylten reses',
+  '18 kilar 1:8 slås i med gummiklubba – inget lim, inga skruvar',
+  'Akryl i fräst fals, neutral lågmodulär silikon (testperiod: alu-list)',
+  'Fläkt i gaveln + nockhuv i plåt',
+  'Ballast i facket: 25 kg sand/vatten, tas ur när skylten bärs'];
+
+// ===== Renderer / scen =====
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(35, 1, 10, 60000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.minDistance = 600; controls.maxDistance = 12000;
+controls.maxPolarAngle = Math.PI/2 - 0.02;
+const hemi = new THREE.HemisphereLight(0xe8f0ff, 0x8a8478, 1.2); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff2dd, 2.4);
+sun.position.set(2500, 4200, 3000); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left: -2200, right: 2200, top: 2200, bottom: -2200, near: 100, far: 12000});
+sun.shadow.bias = -0.0004; scene.add(sun);
+const gata = new THREE.PointLight(0xffb070, 0, 9000, 1.6); gata.position.set(-2600, 3200, -1800); scene.add(gata);
+const glow = [new THREE.PointLight(0xfff3df, 0, 2600, 1.4), new THREE.PointLight(0xfff3df, 0, 2600, 1.4)];
+glow.forEach(l => scene.add(l));
+
+// ===== Texturer =====
+function sten() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+  const g = c.getContext('2d'); g.fillStyle = '#6f6c66'; g.fillRect(0, 0, 1024, 1024);
+  const s = 128;
+  for (let y = 0; y < 1024; y += s/2) for (let x = 0; x < 1024; x += s) {
+    const o = (y/(s/2)) % 2 ? s/2 : 0, v = 128 + Math.random()*40 | 0;
+    g.fillStyle = `rgb(${v},${v-3},${v-8})`; g.fillRect(x + o + 3, y + 3, s - 6, s/2 - 6); g.fillRect(x + o + 3 - 1024, y + 3, s - 6, s/2 - 6);
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(14, 14);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function bjorkTex() {   // fanér: björk med svag ådring, mm-skala via repeat
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d'); g.fillStyle = '#dcc39a'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 220; i++) {
+    const y = Math.random()*512; g.strokeStyle = `rgba(${150 + Math.random()*40|0},${110 + Math.random()*30|0},70,${0.05 + Math.random()*0.12})`;
+    g.lineWidth = 0.6 + Math.random()*2.2; g.beginPath(); g.moveTo(0, y);
+    for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x/70 + i)*3 + (Math.random() - .5)*2); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1/600, 1/600);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function kantTex() {    // plywoodkant: skikt
+  const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+  const g = c.getContext('2d');
+  for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? '#b98f58' : '#cfa86f'; g.fillRect(0, i*4, 64, 4); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1/40, 1/14); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function filmLogo() {   // svart laminatfilm med BAGL-tryck på gavlarna
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+  const g = c.getContext('2d'); g.fillStyle = '#18181a'; g.fillRect(0, 0, 1024, 1024);
+  g.fillStyle = '#f5f1e8'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.font = '600 190px "Barlow Condensed"'; spaced(g, 'BAGL', 512 + 20, 600, 42, 'center');
+  g.font = '500 64px "Barlow Condensed"'; spaced(g, 'NYC', 512 + 12, 700, 26, 'center');
+  g.fillStyle = '#ba1917'; g.fillRect(380, 740, 264, 8);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function spaced(g, txt, x, y, ls, align) {
+  const ws = [...txt].map(ch => g.measureText(ch).width);
+  const tot = ws.reduce((a, b) => a + b, 0) + ls*(txt.length - 1);
+  let cx = align === 'center' ? x - tot/2 : x; g.textAlign = 'left';
+  [...txt].forEach((ch, i) => { g.fillText(ch, cx, y); cx += ws[i] + ls; });
+}
+
+// ===== BAGL split-flap (från koncept3d) på akrylens bildyta =====
+const BW = 1024; let BH = 1024; const bcan = document.createElement('canvas'); const bg = bcan.getContext('2d');
+const CHARS = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:-→·';
+const COLS = 9, ROWS = 2, MSGS = [['WELCOME', 'TO BAGL'], ['NYC STYLE', 'BAGELS'], ['BOILED', 'BAKED'], ['OPEN FROM', '08:00']];
+const TW = 96, TH = 132, GAP = 6;
+const tiles = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) tiles.push({r, c, cur: ' ', nxt: ' ', tgt: ' ', p: 0, delay: 0});
+let msgI = -1, msgT = 0; const tileCache = {};
+function tileImg(ch) {
+  if (tileCache[ch]) return tileCache[ch];
+  const c = document.createElement('canvas'); c.width = TW; c.height = TH; const g = c.getContext('2d');
+  g.fillStyle = '#151514'; g.beginPath(); g.roundRect(0, 0, TW, TH, 6); g.fill();
+  g.fillStyle = '#fffaf0'; g.font = `600 ${TH*0.78}px "Barlow Condensed"`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (ch !== ' ') g.fillText(ch, TW/2, TH/2 + 4);
+  return (tileCache[ch] = c);
+}
+function setMsg(i) {
+  MSGS[i % MSGS.length].forEach((row, r) => {
+    const off = Math.floor((COLS - row.trim().length)/2), cen = (' '.repeat(off) + row.trim()).padEnd(COLS).slice(0, COLS);
+    for (let c = 0; c < COLS; c++) { const t = tiles[r*COLS + c]; t.tgt = cen[c]; t.delay = c*0.05 + r*0.12 + Math.random()*0.08; }
+  });
+}
+function stepTile(t, dt) {
+  if (t.delay > 0) { t.delay -= dt; return; }
+  if (t.cur === t.tgt && t.p === 0) return;
+  if (t.p === 0) { const i = CHARS.indexOf(t.cur); t.nxt = CHARS[(i + 1) % CHARS.length]; }
+  t.p += dt/0.075; if (t.p >= 1) { t.cur = t.nxt; t.p = 0; }
+}
+let IMG = {x: 0, y: 0, w: 1, h: 1};   // bildytans rektangel i canvasen (px)
+function drawTile(t, ox, oy) {
+  const x = ox + t.c*(TW + GAP), y = oy + t.r*(TH + 26), h2 = TH/2;
+  const A = tileImg(t.cur), B = tileImg(t.nxt);
+  bg.drawImage(t.p > 0 ? B : A, 0, 0, TW, h2, x, y, TW, h2); bg.drawImage(A, 0, h2, TW, h2, x, y + h2, TW, h2);
+  if (t.p > 0) {
+    if (t.p < 0.5) { const s = 1 - t.p*2; bg.drawImage(A, 0, 0, TW, h2, x, y + h2*(1 - s), TW, h2*s); }
+    else { const s = (t.p - 0.5)*2; bg.drawImage(B, 0, h2, TW, h2, x, y + h2, TW, h2*s); }
+  }
+}
+function drawBoard() {
+  bg.setTransform(1, 0, 0, 1, 0, 0);
+  bg.fillStyle = '#000'; bg.fillRect(0, 0, bcan.width, bcan.height);
+  const s = IMG.w/1024; bg.setTransform(s, 0, 0, s, IMG.x, IMG.y);
+  const H = IMG.h/s;
+  bg.fillStyle = '#f5f4f1'; bg.fillRect(0, 0, 1024, H);
+  bg.fillStyle = '#151514'; bg.textBaseline = 'alphabetic';
+  bg.font = '500 168px "Barlow Condensed"'; spaced(bg, 'BAGL', 512 + 28, 0.2*H, 57, 'center');
+  bg.font = '500 40px "Barlow Condensed"'; spaced(bg, 'NYC', 512 + 10, 0.2*H + 60, 20, 'center');
+  const ox = (1024 - (COLS*TW + (COLS - 1)*GAP))/2, oy = 0.2*H + 110;
+  tiles.forEach(t => drawTile(t, ox, oy));
+  bg.fillStyle = '#151514'; bg.fillRect(70, H - 128, 884, 2);
+  bg.font = '600 34px "Barlow Condensed"'; spaced(bg, 'GOOD BAGELS → GOOD DAYS', 512, H - 78, 8, 'center');
+  bg.fillStyle = '#55524d'; bg.font = '500 24px "Barlow Condensed"'; spaced(bg, 'KRANKAJEN 2 · OPEN FROM 08:00', 512, H - 40, 6, 'center');
+  bg.setTransform(1, 0, 0, 1, 0, 0);
+}
+const boardTex = new THREE.CanvasTexture(bcan); boardTex.colorSpace = THREE.SRGBColorSpace; boardTex.anisotropy = 8;
+
+// ===== Material =====
+const TX = {bjork: bjorkTex(), kant: kantTex(), logo: null};
+const clip = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)];   // snitt: behåll fusion y ≥ 0
+const MS = (o) => new THREE.MeshStandardMaterial(o);
+const M = {
+  yta: MS({color: 0xffffff, map: TX.bjork, roughness: 0.72}),
+  ytaFilm: MS({color: 0x1d1d20, roughness: 0.35, metalness: 0.0}),
+  gavelFilm: MS({color: 0x1d1d20, roughness: 0.35}),
+  kant: MS({color: 0xffffff, map: TX.kant, roughness: 0.8}),
+  kantOlja: MS({color: 0xc9a273, map: TX.kant, roughness: 0.55}),
+  kil: MS({color: 0xc8321a, roughness: 0.6}),
+  dibond: MS({color: 0x141416, roughness: 0.4, metalness: 0.3}),
+  dibondLogo: MS({color: 0xffffff, roughness: 0.45, metalness: 0.0, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2}),
+  akryl: MS({color: 0xf1eee8, roughness: 0.85, transparent: true, opacity: 0.93, emissive: 0xffffff, emissiveMap: boardTex, emissiveIntensity: 0.2}),
+  silikon: MS({color: 0x55595e, roughness: 0.9}),
+  spegel: MS({color: 0xffffff, metalness: 1, roughness: 0.04, envMapIntensity: 1.4}),
+  proj: MS({color: 0xe9e7e2, roughness: 0.55}),
+  lins: MS({color: 0x111111, roughness: 0.1, metalness: 0.4, emissive: 0xfff4d6, emissiveIntensity: 0}),
+  plat: MS({color: 0x9da1a6, metalness: 0.9, roughness: 0.4}),
+  flakt: MS({color: 0x222222, roughness: 0.6}),
+  sand: MS({color: 0xb59a68, roughness: 1}),
+  ground: MS({map: sten(), roughness: 0.92}),
+  person: MS({color: 0xb9b3a8, roughness: 0.8}),
+  beam: new THREE.MeshBasicMaterial({color: 0xffe9b8, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide}),
+  rayY: new THREE.LineBasicMaterial({color: 0xffb030, transparent: true, opacity: 0.85, depthWrite: false}),
+  rayR: new THREE.LineBasicMaterial({color: 0xe0402a, transparent: true, opacity: 0.95, depthWrite: false})
+};
+const CLIPPED = ['yta', 'ytaFilm', 'gavelFilm', 'kant', 'kantOlja', 'kil', 'dibond', 'dibondLogo', 'akryl', 'silikon', 'spegel', 'proj', 'lins', 'plat', 'flakt', 'sand'];
+const pick = [];
+
+// ===== Mark + människa =====
+const ground = new THREE.Mesh(new THREE.CircleGeometry(16000, 64), M.ground);
+ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+const person = new THREE.Group();
+{
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(180, 760, 6, 16), M.person); body.position.y = 930; body.scale.z = 0.6;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(110, 24, 16), M.person); head.position.y = 1640;
+  const legL = new THREE.Mesh(new THREE.CapsuleGeometry(70, 560, 4, 10), M.person); legL.position.set(-90, 350, 0);
+  const legR = legL.clone(); legR.position.x = 90;
+  [body, head, legL, legR].forEach(m => { m.castShadow = true; person.add(m); });
+  person.position.set(-1400, 0, 1300); person.rotation.y = 0.4; scene.add(person);
+}
+
+// ===== Modell =====
+let DATA = null, MOD = null, P = null;
+const root = new THREE.Group(); root.rotation.x = -Math.PI/2; scene.add(root);   // fusion (x, y, z-upp) → three
+let parts = [], beams = null, ballastG = null;
+
+function shapeOf(poly) {
+  const sh = new THREE.Shape(poly.o.map(([x, y]) => new THREE.Vector2(x, y)));
+  poly.h.forEach(h => sh.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y)))));
+  return sh;
+}
+function flipWinding(g) {
+  for (const k of ['position', 'normal', 'uv']) {
+    const a = g.attributes[k]; if (!a) continue; const n = a.itemSize, arr = a.array;
+    for (let i = 0; i < arr.length; i += 3*n) for (let j = 0; j < n; j++) { const t = arr[i + n + j]; arr[i + n + j] = arr[i + 2*n + j]; arr[i + 2*n + j] = t; }
+    a.needsUpdate = true;
+  }
+}
+function mat4(M12) { const m = new THREE.Matrix4(); const a = M12; m.set(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], a[11], 0, 0, 0, 1); return m; }
+function extrude(polys, t, M12, z0 = -t/2, uvf = null) {
+  const geos = polys.map(p => {
+    const g = new THREE.ExtrudeGeometry(shapeOf(p), {depth: t, bevelEnabled: false, curveSegments: 4});
+    g.translate(0, 0, z0);
+    if (uvf) uvf(g);
+    return g;
+  });
+  const g = geos.length === 1 ? geos[0] : mergeGeos(geos);
+  const m = mat4(M12); g.applyMatrix4(m);
+  if (m.determinant() < 0) flipWinding(g);
+  g.computeBoundingSphere();
+  return g;
+}
+function mergeGeos(gs) {   // enkel sammanslagning med grupper (caps=0, sidor=1) för icke-indexerade
+  const out = new THREE.BufferGeometry(); const attrs = ['position', 'normal', 'uv']; const data = {};
+  attrs.forEach(k => data[k] = []); const groups = []; let off = 0;
+  for (const g of gs) {
+    g.groups.forEach(gr => groups.push({start: off + gr.start, count: gr.count, materialIndex: gr.materialIndex}));
+    attrs.forEach(k => data[k].push(...g.attributes[k].array)); off += g.attributes.position.count;
+  }
+  out.setAttribute('position', new THREE.Float32BufferAttribute(data.position, 3));
+  out.setAttribute('normal', new THREE.Float32BufferAttribute(data.normal, 3));
+  out.setAttribute('uv', new THREE.Float32BufferAttribute(data.uv, 2));
+  groups.forEach(g => out.addGroup(g.start, g.count, g.materialIndex)); return out;
+}
+function add(obj, info, ex = [0, 0, 0], st = 0) {
+  obj.userData = Object.assign({ex: new THREE.Vector3(...ex), st}, info);
+  obj.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.userData.part = obj; pick.push(o); } });
+  root.add(obj); parts.push(obj); return obj;
+}
+
+function build(key) {
+  while (root.children.length) { const o = root.children.pop(); o.traverse(c => c.geometry && c.geometry.dispose()); }
+  parts = []; pick.length = 0;
+  MOD = DATA.modeller[key]; P = MOD.P;
+  const S_ = MOD.shapes, T = P.T, a = P.PanelVinkel*Math.PI/180;
+  const opt = DATA.optik[P.v];
+  // ---- frästa delar + akryl + speglar ----
+  for (const d of MOD.delar) {
+    const polys = S_[d.s];
+    const info = {namn: d.n, kg: d.kg, t: d.t, m: d.m};
+    if (d.m === 'ply' || d.m === 'kil') {
+      const isG = d.n === 'Gavel';
+      const flip = isG && d.M[7] > 0 ? (g => { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, -uv.getX(i)); }) : null;
+      const g = extrude(polys, d.t, d.M, -d.t/2, flip);
+      const mesh = new THREE.Mesh(g, d.m === 'kil' ? M.kil : [isG ? M.gavelFilm : M.yta, M.kant]);
+      add(mesh, Object.assign(info, {film: d.m === 'ply', gavel: isG}), d.ex, d.st);
+    } else if (d.m === 'akryl') {
+      const b = boundsOf(polys[0].o), sx = d.M[3] > 0 ? 1 : -1;
+      const uvf = g => { const p = g.attributes.position, uv = g.attributes.uv;
+        for (let i = 0; i < p.count; i++) { const u = p.getX(i), v = p.getY(i);
+          uv.setXY(i, sx > 0 ? (v - b.y0)/(b.y1 - b.y0) : (b.y1 - v)/(b.y1 - b.y0), (u - b.x0)/(b.x1 - b.x0)); } };
+      const g = extrude(polys, d.t, d.M, -d.t/2, uvf);
+      const grp = new THREE.Group();
+      grp.add(new THREE.Mesh(g, M.akryl));
+      // silikonfog: 6 mm ring runt skivan på utsidan
+      const ring = {o: polys[0].o, h: [[[b.x0 + 6, b.y0 + 6], [b.x0 + 6, b.y1 - 6], [b.x1 - 6, b.y1 - 6], [b.x1 - 6, b.y0 + 6]]]};
+      grp.add(new THREE.Mesh(extrude([ring], 1.6, d.M, d.t/2), M.silikon));
+      add(grp, Object.assign(info, {not: 'opal akryl i fräst fals 20×9, 4 mm distanstejp, neutral lågmodulär silikon, kantspel 4 (rörelse ±1,6 mm)'}), d.ex, d.st);
+      if (!IMG.set) setImg(b, opt);
+    } else if (d.m === 'spegel') {
+      add(new THREE.Mesh(extrude(polys, d.t, d.M), M.spegel), info, d.ex, d.st);
+    } else if (d.m === 'dibond') {
+      const sy = d.M[7] > 0 ? 1 : -1, grp = new THREE.Group();
+      grp.add(new THREE.Mesh(extrude(polys, d.t, d.M), M.dibond));
+      // tryckt film bara på utsidan (insidan mattsvart som i v5)
+      polys.forEach(p => {
+        const lg = new THREE.ShapeGeometry(shapeOf(p)); lg.translate(0, 0, sy*(d.t/2 + 0.4));
+        if (sy > 0) { const uv = lg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, -uv.getX(i)); }
+        const ln = lg.toNonIndexed(), mm = mat4(d.M); ln.applyMatrix4(mm); if (mm.determinant() < 0) flipWinding(ln);
+        grp.add(new THREE.Mesh(ln, M.dibondLogo));
+      });
+      add(grp, Object.assign(info, {not: 'svart aluminiumkomposit 3 mm i fals 15×4 på gavelns insida'}), d.ex, d.st);
+    }
+  }
+  IMG.set = false;
+  // ---- köpdelar ----
+  const LZ = opt.LinsZ, BZ = P.BalkZ;
+  const pj = new THREE.Group();
+  const kropp = new THREE.Mesh(new THREE.BoxGeometry(147, 145, 295), M.proj); kropp.position.set(0, 0, LZ + 10 + 147.5);
+  const lins = new THREE.Mesh(new THREE.CylinderGeometry(34, 32, 16, 32), M.lins); lins.rotation.x = Math.PI/2; lins.position.set(0, 0, LZ + 8);
+  pj.add(kropp, lins);
+  for (const s of [1, -1]) { const hp = new THREE.Mesh(new THREE.BoxGeometry(80, 3, BZ - LZ - 40), M.plat); hp.position.set(0, s*(74 + 2), LZ + 40 + (BZ - LZ - 40)/2); pj.add(hp); }
+  add(pj, {namn: 'HY450 + vagga (hängplåtar M8)', kg: 3.1, m: 'kop', not: 'hängplåtar skruvas med 4 × M6 i inslagsmuttrar i projektorhyllan'}, [0, 0, 380], 4);
+  const fan = new THREE.Mesh(new THREE.CylinderGeometry(60, 60, 25, 32), M.flakt); fan.position.set(0, P.Wi/2 - 13, MOD.flaktZ);
+  add(fan, {namn: 'Fläkt 120 mm 12 V + termostat', kg: 0.3, m: 'kop', not: '4 × M4 i gaveln, utloppsgaller i andra gaveln'}, [0, 500, 0], 10);
+  // nockhuv
+  const huv = new THREE.Group(), Zt = P.Htopp + 25, L = 190;
+  for (const sx of [1, -1]) {
+    const pl = new THREE.Mesh(new THREE.BoxGeometry(L, P.Bredd + 70, 1.5), M.plat);
+    const phi = Math.atan2(Math.cos(a), sx*Math.sin(a));
+    pl.rotation.y = phi;
+    const d = new THREE.Vector3(sx*Math.sin(a), 0, -Math.cos(a)), n = new THREE.Vector3(sx*Math.cos(a), 0, Math.sin(a));
+    pl.position.set(0, 0, Zt + 34).addScaledVector(d, L/2).addScaledVector(n, 2);
+    huv.add(pl);
+  }
+  add(huv, {namn: 'Nockhuv aluminium 1 mm', kg: 1.2, m: 'kop', not: 'skruvas i nockbrädan, luftspalt 30 mm, droppkant'}, [0, 0, 600], 10);
+  // ballast
+  const B = MOD.ballast;
+  const sand = new THREE.Group();
+  for (const s of [1, -1]) {
+    const bag = new THREE.Mesh(new THREE.CapsuleGeometry(36, 2*B.xi - 110, 6, 12), M.sand);
+    bag.rotation.z = Math.PI/2; bag.position.set(0, s*(B.yt - P.T/2)/2, B.z0 + 38); bag.scale.set(1, 1, (B.yt - P.T)/90);
+    sand.add(bag);
+  }
+  ballastG = add(sand, {namn: 'Ballast 2 × 12,5 kg sandsäck (eller 20 l vattensäck)', kg: 25, m: 'ballast', not: `facket rymmer ${B.vol_l} l ≈ ${Math.round(B.vol_l*1.5)} kg torr sand`}, [0, 0, 300], 11);
+  // ---- ljusväg ----
+  beams = buildRays(opt);
+  root.add(beams);
+  fyllVikt(key); fyllKpi(key);
+  applyState();
+}
+function boundsOf(o) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; o.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); return {x0, y0, x1, y1}; }
+function setImg(b, opt) {
+  // canvas = hela akrylskivan (bredd = v, höjd = u); bildytan U0..U1 och medelbredd
+  const Wp = b.y1 - b.y0, Hp = b.x1 - b.x0, sc = 1024/Wp;
+  bcan.width = 1024; bcan.height = Math.round(Hp*sc); BH = bcan.height;
+  const w = Math.min((opt.w_top + opt.w_bot)/2, P.OppB);
+  IMG = {x: (Wp - w)/2*sc, y: (b.x1 - opt.U1)*sc, w: w*sc, h: (opt.U1 - opt.U0)*sc, set: true};
+  boardTex.dispose(); boardTex.image = bcan; boardTex.needsUpdate = true;
+}
+function buildRays(opt) {
+  const g = new THREE.Group(); g.name = 'beams';
+  const TXr = 1/(2*0.6), TYr = TXr*9/16;
+  const L = new THREE.Vector3(0, 0, opt.LinsZ), a = opt.SpegelVinkel*Math.PI/180, p = P.PanelVinkel*Math.PI/180;
+  const ak = (DATA.modeller[S.key].delar.find(d => d.m === 'akryl') || {t: 4}).t;
+  for (const sx of [1, -1]) {
+    const n = new THREE.Vector3(sx*Math.sin(a), 0, Math.cos(a)), N = new THREE.Vector3(0, 0, opt.NockZ + (P.T/2 + 2 + 3)/Math.cos(a) - P.T/2/Math.cos(a));
+    const np = new THREE.Vector3(sx*Math.cos(p), 0, Math.sin(p)), P0 = new THREE.Vector3(sx*P.Xb, 0, 0).addScaledVector(np, -P.FalsD + 4 + ak);
+    const hit = (tx, ty) => {
+      const d = new THREE.Vector3(sx*tx, ty, -1).normalize();
+      const t = N.clone().sub(L).dot(n)/d.dot(n), Pm = L.clone().addScaledVector(d, t);
+      const r = d.clone().addScaledVector(n, -2*d.dot(n));
+      const t2 = P0.clone().sub(Pm).dot(np)/r.dot(np), Q = Pm.clone().addScaledVector(r, t2);
+      const yg = P.Wi/2;   // strålar utanför fönstrets bredd tar stopp i gavelns insida (svart)
+      if (Math.abs(Q.y) > yg) { const k = (Math.sign(Q.y)*yg - Pm.y)/(Q.y - Pm.y); Q.lerpVectors(Pm, Q, k); }
+      return {Pm, Q};
+    };
+    const K = 8, ring = [];
+    for (let i = 0; i <= K; i++) ring.push(hit(0.004, -TYr + 2*TYr*i/K));
+    for (let i = 1; i <= K; i++) ring.push(hit(0.004 + (TXr - 0.004)*i/K, TYr));
+    for (let i = K - 1; i >= 0; i--) ring.push(hit(TXr, -TYr + 2*TYr*i/K));
+    for (let i = K - 1; i >= 1; i--) ring.push(hit(0.004 + (TXr - 0.004)*i/K, -TYr));
+    const pos = [];
+    for (let i = 0; i < ring.length; i++) { const A = ring[i], B = ring[(i + 1) % ring.length];
+      pos.push(...L.toArray(), ...A.Pm.toArray(), ...B.Pm.toArray(), ...A.Pm.toArray(), ...A.Q.toArray(), ...B.Q.toArray(), ...A.Pm.toArray(), ...B.Q.toArray(), ...B.Pm.toArray()); }
+    const bgm = new THREE.BufferGeometry(); bgm.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.add(new THREE.Mesh(bgm, M.beam));
+    const ly = [], lr = [];
+    for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j += 2) {
+      const h = hit(0.004 + (TXr - 0.004)*i/4, -TYr + 2*TYr*j/4), e = i === 0 || i === 4;
+      (e ? lr : ly).push(...L.toArray(), ...h.Pm.toArray(), ...h.Pm.toArray(), ...h.Q.toArray());
+    }
+    const gy = new THREE.BufferGeometry(); gy.setAttribute('position', new THREE.Float32BufferAttribute(ly, 3));
+    const gr = new THREE.BufferGeometry(); gr.setAttribute('position', new THREE.Float32BufferAttribute(lr, 3));
+    g.add(new THREE.LineSegments(gy, M.rayY), new THREE.LineSegments(gr, M.rayR));
+    // glöd utanför skivan (skymning)
+    const c = ring.reduce((s, o) => s.add(o.Q), new THREE.Vector3()).multiplyScalar(1/ring.length).addScaledVector(np, 250);
+    glow[sx > 0 ? 0 : 1].position.set(c.x, c.z, -c.y);
+  }
+  g.traverse(o => { o.renderOrder = 10; });
+  return g;
+}
+
+function fyllVikt(key) {
+  const V = MOD.vikt, rows = V.dellista;
+  const kop = new Set(['HY450 projektor', 'Vagga + hängplåtar', 'Fläkt 120 mm + galler', 'Nockhuv alu 1 mm', 'Kabel, förskruvning, termostat']);
+  let h = `<tr><td><b>Del</b></td><td class="n"><b>st</b></td><td class="n"><b>kg</b></td></tr>`;
+  rows.forEach(r => { h += `<tr><td>${r.del_}${kop.has(r.del_) ? ' <span class="et">köp</span>' : ''}</td><td class="n">${r.antal}</td><td class="n">${r.kg.toFixed(1)}</td></tr>`; });
+  h += `<tr class="sum"><td>Plywood ${V.T|0} mm</td><td></td><td class="n">${V.ply_kg.toFixed(1)}</td></tr>`;
+  h += `<tr class="sum"><td>Hela skylten utan ballast</td><td></td><td class="n">${V.totalt_kg.toFixed(1)}</td></tr>`;
+  h += `<tr><td>Med ballast ${V.ballast_rek_kg} kg</td><td></td><td class="n">${(V.totalt_kg + V.ballast_rek_kg).toFixed(1)}</td></tr>`;
+  h += `<tr><td colspan="3"><b>Tippvind</b> (byvind, cf 1,8)</td></tr>`;
+  h += `<tr><td>Utan ballast · mot sidan / gaveln</td><td></td><td class="n">${V.tipp_utan.sida} / ${V.tipp_utan.gavel} m/s</td></tr>`;
+  h += `<tr><td>Med ${V.ballast_rek_kg} kg</td><td></td><td class="n">${V.tipp_med.sida} / ${V.tipp_med.gavel} m/s</td></tr>`;
+  h += `<tr><td>Fullt fack ${V.ballast_max_kg} kg sand</td><td></td><td class="n">${V.tipp_max.sida} / ${V.tipp_max.gavel} m/s</td></tr>`;
+  const K = V.kontroller;
+  h += `<tr><td colspan="3"><b>Kontroller ${V.T|0} mm</b> (250 Pa)</td></tr>`;
+  h += `<tr><td>Akryl ${V.akryl_t} mm, fält ${K.akryl.falt}</td><td></td><td class="n">${K.akryl.sig_MPa} MPa</td></tr>`;
+  h += `<tr><td>Sidoram som skivvägg</td><td></td><td class="n">${K.ram_y.d_mm} mm</td></tr>`;
+  h += `<tr><td>Mittstöd ${V.mittstod|0} mm brett</td><td></td><td class="n">${K.mittstod.d_mm}/${K.mittstod.grans_d} mm</td></tr>`;
+  h += `<tr><td>Kilskjuvning (gods ${V.TappEnd|0} mm)</td><td></td><td class="n">${K.tapp.tau_kil_MPa} MPa</td></tr>`;
+  h += `<tr><td>Knäck gavelben</td><td></td><td class="n">${K.knack.sakerhet}×</td></tr>`;
+  document.getElementById('vtab').innerHTML = h;
+  document.getElementById('vnot').textContent = `Basdjup ${V.Basdjup} · bredd ${V.Bredd} (gavel–gavel, plus kilar 2×55). Plywood ${V.ply_kg} kg mot ${V.ply_kg_hel_gavel} kg med hela gavlar. Uppskattning, inte ritning.`;
+}
+const sv = x => String(x).replace('.', ',');
+function fyllKpi(key) {
+  const V = MOD.vikt, o = DATA.optik[P.v];
+  document.getElementById('kpi').innerHTML =
+    `<span>${V.totalt_kg.toFixed(0)} kg utan ballast</span><span>tippar ${sv(V.tipp_utan.sida)} m/s · <b>${sv(V.tipp_med.sida)}</b> med ${V.ballast_rek_kg} kg</span><span>plywood ${V.T|0} mm · ${sv(V.ply_kg)} kg</span><span>bild ${o.area_cm2} cm²</span>`;
+}
+
+// ===== Efterbehandling =====
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.0, 0.45, 0.9);
+composer.addPass(bloom); composer.addPass(new OutputPass());
+
+// ===== Läge =====
+const S = {opt: 'A', T: '12', ljus: 'skymning', yta: 'film', stralar: '1', ballast: '1', vy: 'iso', spr: 0, steg: 11, snitt: false, key: 'A_12'};
+const VY = {
+  iso: {p: [2700, 1500, 3100], t: [0, 650, 0], spr: 0, snitt: false},
+  sprangd: {p: [3300, 2000, 3900], t: [0, 760, 0], spr: 1, snitt: false},
+  snitt: {p: [520, 760, 3300], t: [0, 640, 0], spr: 0, snitt: true},
+  gavel: {p: [0, 820, 3800], t: [0, 680, 0], spr: 0, snitt: false}
+};
+function setView(k) {
+  const v = VY[k]; if (!v) return;
+  S.vy = k; S.spr = v.spr; S.snitt = v.snitt;
+  document.getElementById('spr').value = S.spr;
+  const asp = innerWidth/innerHeight, f = asp < 0.8 ? 1.9 : asp < 1.2 ? 1.3 : 1;
+  const t = new THREE.Vector3(...v.t), p = new THREE.Vector3(...v.p);
+  p.sub(t).multiplyScalar(f).add(t); if (asp < 0.8) { t.y -= 420; p.y -= 160; }
+  camera.position.copy(p); controls.target.copy(t); controls.update();
+  person.position.set(k === 'gavel' ? -1300 : -1500, 0, k === 'gavel' ? -400 : 1300);
+}
+function applyState() {
+  const dusk = S.ljus === 'skymning', film = S.yta === 'film';
+  scene.background = new THREE.Color(dusk ? 0x1a2232 : 0xd9e2e8);
+  scene.fog = new THREE.Fog(dusk ? 0x1a2232 : 0xd9e2e8, 7000, 22000);
+  hemi.intensity = dusk ? 0.16 : 1.2; hemi.color.set(dusk ? 0x6b7fa8 : 0xe8f0ff);
+  sun.intensity = dusk ? 0 : 2.4; gata.intensity = dusk ? 5e5 : 0; scene.environmentIntensity = dusk ? 0.08 : 1.0;
+  M.akryl.emissiveIntensity = dusk ? 0.85 : 0.22; M.akryl.color.set(dusk ? 0x2a2a2a : 0xf1eee8);
+  M.lins.emissiveIntensity = dusk ? 2 : 0.4; bloom.strength = dusk ? 0.32 : 0;
+  glow.forEach(l => { l.intensity = dusk ? 6e4 : 0; });
+  M.beam.opacity = dusk ? 0.09 : 0.14;
+  parts.forEach(o => {
+    if (o.isMesh && o.userData.film) o.material = [film ? (o.userData.gavel ? M.gavelFilm : M.ytaFilm) : M.yta, film ? M.kantOlja : M.kant];
+    o.position.copy(o.userData.ex).multiplyScalar(S.spr);
+    o.visible = o.userData.st <= S.steg && (o !== ballastG || S.ballast === '1');
+  });
+  if (TX.logo && M.dibondLogo.map !== TX.logo) { M.dibondLogo.map = TX.logo; M.dibondLogo.needsUpdate = true; }
+  if (beams) beams.visible = S.stralar === '1' && S.steg >= 9 && S.spr < 0.05;
+  CLIPPED.forEach(k => { M[k].clippingPlanes = S.snitt ? clip : []; M[k].needsUpdate = true; });
+  document.getElementById('sprv').textContent = Math.round(S.spr*100) + ' %';
+  document.getElementById('stegv').textContent = S.steg + '/11';
+  document.getElementById('stegtxt').textContent = STEG[S.steg];
+  document.querySelectorAll('.seg').forEach(sg => sg.querySelectorAll('button').forEach(b =>
+    b.setAttribute('aria-pressed', String(sg.dataset.k === 'vy' ? (S.vy === b.dataset.v) : S[sg.dataset.k] === b.dataset.v))));
+}
+function setKey() {
+  const k = S.opt + '_' + S.T;
+  if (k !== S.key || !MOD) { S.key = k; build(k); gavelUV(); }
+}
+function gavelUV() {   // BAGL-trycket på gavelns film: UV = gavelns (x, z) i mm → logotyp centrerad
+  const F = MOD.shapes.Fyll || MOD.shapes.Gavel, b = F.map(p => boundsOf(p.o)).reduce((A, B) => ({x0: Math.min(A.x0, B.x0), x1: Math.max(A.x1, B.x1), y0: Math.min(A.y0, B.y0), y1: Math.max(A.y1, B.y1)}));
+  if (!TX.logo) TX.logo = filmLogo();
+  const s = 1000, zc = b.y0 + (b.y1 - b.y0)*0.38;
+  TX.logo.repeat.set(1/s, 1/s); TX.logo.offset.set(0.5, 0.5 - zc/s);
+  TX.logo.wrapS = TX.logo.wrapT = THREE.ClampToEdgeWrapping;
+  applyState();
+}
+document.querySelectorAll('.seg').forEach(sg => sg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = sg.dataset.k;
+  if (k === 'vy') setView(b.dataset.v); else S[k] = b.dataset.v;
+  if (k === 'opt' || k === 'T') setKey();
+  applyState();
+}));
+document.getElementById('spr').addEventListener('input', e => { S.spr = +e.target.value; applyState(); });
+document.getElementById('steg').addEventListener('input', e => { S.steg = +e.target.value; applyState(); });
+
+// klick på del → info
+const ray = new THREE.Raycaster(), mp = new THREE.Vector2(); let down = null;
+canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  mp.set(e.clientX/innerWidth*2 - 1, -e.clientY/innerHeight*2 + 1); ray.setFromCamera(mp, camera);
+  const hit = ray.intersectObjects(pick.filter(o => o.visible && o.userData.part.visible), false)[0];
+  const el = document.getElementById('info');
+  if (!hit) { el.style.display = 'none'; return; }
+  const u = hit.object.userData.part.userData;
+  el.innerHTML = `<b>${u.namn}</b> · ${u.kg ? u.kg.toFixed(2) + ' kg/st' : ''}${u.t && u.m !== 'kop' ? ' · ' + u.t + ' mm' : ''}${u.not ? '<br>' + u.not : ''}`;
+  el.style.display = 'block';
+});
+
+// ===== Loop =====
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix();
+  document.documentElement.style.setProperty('--ph', document.getElementById('panel').offsetHeight + 'px');
+}
+addEventListener('resize', resize);
+function update(dt) {
+  msgT -= dt; if (msgT <= 0) { msgI++; setMsg(msgI); msgT = 5.5; }
+  tiles.forEach(t => stepTile(t, dt)); drawBoard(); boardTex.needsUpdate = true;
+}
+function render() { controls.update(); composer.render(); }
+let last = performance.now();
+function loop(now) { const dt = Math.min(0.1, (now - last)/1000); last = now; update(dt); render(); requestAnimationFrame(loop); }
+
+window.__app = {
+  S, setView, applyState, render,
+  set: (k, v) => { if (k === 'vy') setView(v); else S[k] = v; if (k === 'opt' || k === 'T') setKey(); applyState(); render(); },
+  spr: x => { S.spr = x; document.getElementById('spr').value = x; applyState(); render(); },
+  steg: n => { S.steg = n; document.getElementById('steg').value = n; applyState(); render(); },
+  adv: sec => { for (let t = 0; t < sec; t += 0.05) update(0.05); render(); },
+  cam: (p, t) => { camera.position.set(...p); controls.target.set(...t); controls.update(); render(); },
+  info: () => ({key: S.key, delar: MOD.delar.length, kg: MOD.vikt.totalt_kg, parts: parts.length})
+};
+
+Promise.all([
+  fetch('modell.json?v=1').then(r => r.json()),
+  document.fonts.load('600 40px "Barlow Condensed"').then(() => document.fonts.load('500 40px "Barlow Condensed"')).catch(() => {})
+]).then(([d]) => {
+  DATA = d; S.opt = 'A'; S.T = String(parseInt(d.val.A.split('_')[1])); S.key = '';
+  setKey(); resize(); setView('iso'); applyState();
+  document.getElementById('load').remove();
+  window.__ready = true; requestAnimationFrame(loop);
+}).catch(e => { window.__err = String(e); document.getElementById('load').textContent = 'Kunde inte ladda modellen: ' + e; });
+</script>
+</body>
+</html>
