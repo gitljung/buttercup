@@ -40,7 +40,7 @@
 <div id="panel">
   <button id="tog" title="Fäll ihop">▾</button>
   <h1>Hönsvoljär Blommeröd</h1>
-  <div class="sub">Konceptmodell · preliminära mått (BESLUT #549 Ø14) · inte Fusion</div>
+  <div class="sub">Konceptmodell · preliminära mått (BESLUT #549 Ø14) · hönshus utanför nätväggen (BESLUT #1008 a) · inte Fusion</div>
   <div class="body">
     <div class="r"><label>Diameter <span id="vD"></span></label><input id="D" type="range" min="8" max="20" step="0.5" value="14"></div>
     <div class="r"><label>Vägghöjd <span id="vH"></span></label><input id="H" type="range" min="1.6" max="2.8" step="0.1" value="2.0"></div>
@@ -48,7 +48,7 @@
     <div class="r"><label>Antal stolpar (= sparrar) <span id="vN"></span></label><input id="N" type="range" min="8" max="36" step="1" value="24"></div>
     <div class="chk"><input type="checkbox" id="natt" checked><label for="natt">Visa nät</label></div>
     <div class="chk"><input type="checkbox" id="stall" checked><label for="stall">Visa stall</label></div>
-    <div class="chk"><input type="checkbox" id="gang" checked><label for="gang">Visa nätgång till stallet</label></div>
+    <div class="chk"><input type="checkbox" id="gang"><label for="gang">Visa nätgång till stallet (behövs inte – hönsen sover i huset)</label></div>
     <div id="husbox">
       <h2>Hönshus <a href="https://www.buttercup.nu/honshus/" target="_blank" rel="noopener">↗ egen modell</a></h2>
       <div class="r"><label>Variant</label>
@@ -69,7 +69,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // ---- platsdata (PROJEKT.md, kort #549): Fusion-koordinater x=öst, y=norr; three: x=öst, z=-norr, y=upp
 const SITE = { nordTakfot: 14.0, ostTakfot: 13.6, ringD: 20.3, nordL: 48, ostL: 45, djup: 10, vaggH: 3.0, nockH: 6.2, takfotUt: 0.5 };
-const P = { D:14, H:2.0, M:4.0, N:24, natt:true, stall:true, gang:true, hus:'mini', HB:270, HR:9.0, HV:0 };
+const P = { D:14, H:2.0, M:4.0, N:24, natt:true, stall:true, gang:false, hus:'mini', HB:270, HR:9.0, HV:0 };
 // hönshus (buttercup.nu/honshus, Bearded Builder) – GLB exporterade ur den sidan, kort #1008
 const HUS = { mikro:{n:'Mikro 5×8 ft',W:1.52,L:2.44,H:1.85,oh:0.20,h:15}, mini:{n:'Mini 6×12 ft',W:1.83,L:3.66,H:2.05,oh:0.22,h:25}, original:{n:'Original 8×16 ft',W:2.44,L:4.88,H:2.30,oh:0.25,h:50} };
 const GB = 0.6, GH = 0.6, KJ = 0.5, DORR = 0.9;
@@ -152,12 +152,16 @@ function bygg(){
     const pts = []; for (let j=0;j<=96;j++){ const a = 2*Math.PI*j/96; pts.push(new THREE.Vector3(r*Math.cos(a), y+0.12, r*Math.sin(a))); }
     G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), steel));
   }
+  // öppning i nätväggen vid hönshusets pardörrar (BESLUT #1008 a: huset utanför, dörrarna mot voljären)
+  const op = oppning(); P.opW = op ? op.w : 0;
+  const t0 = op ? op.tc + op.g/2 : 0, tL = op ? 2*Math.PI - op.g : 2*Math.PI;
+  if (op){ for (const s of [-1,1]){ const t = op.tc + s*op.g/2; G.add(box(0.12, H, 0.12, wood, (R+0.02)*Math.sin(t), H/2, (R+0.02)*Math.cos(t))); } }
   if (P.natt){
     const omk = Math.PI*P.D;
     // vägg: nedre 1,0 m 19 mm-nät (rödaktig markering) + övre nät
-    const nedre = new THREE.Mesh(new THREE.CylinderGeometry(R+0.07,R+0.07,1.0,128,1,true), netMat(texFin, omk/0.15, 1/0.15, 0.85));
+    const nedre = new THREE.Mesh(new THREE.CylinderGeometry(R+0.07,R+0.07,1.0,128,1,true,t0,tL), netMat(texFin, omk/0.15, 1/0.15, 0.85));
     nedre.position.y = 0.5; G.add(nedre);
-    const ovre = new THREE.Mesh(new THREE.CylinderGeometry(R+0.075,R+0.075,H-0.9,128,1,true), netMat(texHex, omk/0.25, (H-0.9)/0.25, 0.7));
+    const ovre = new THREE.Mesh(new THREE.CylinderGeometry(R+0.075,R+0.075,H-0.9,128,1,true,t0,tL), netMat(texHex, omk/0.25, (H-0.9)/0.25, 0.7));
     ovre.position.y = 0.9 + (H-0.9)/2; G.add(ovre);
     // tak: kon
     const slant = Math.hypot(R, M-H);
@@ -256,6 +260,12 @@ function husTakluft(){ // minsta luft mellan hönshusets tak (nock, takfot, lant
   for (const sx of [-1,1]) for (const sz of [-1,1]) pkt.push([sx*(h.W/2+h.oh), sz*(h.L/2+h.oh), h.H]);
   return Math.min(...pkt.map(([x,z,y]) => tak(w(x,z)) - 0.225 - y));
 }
+function oppning(){ // pardörrarnas gavel nära nätväggen utifrån → öppning (bredd, vinkel)
+  const h = HUS[P.hus]; if (!h || Math.abs(P.HV) > 15) return null;
+  const R = P.D/2, gav = P.HR - h.L/2;
+  if (gav < R - 0.05 || gav - R > 0.5) return null;
+  const w = h.W - 0.4; return { w, g: w/R, tc: Math.PI - P.HB*Math.PI/180 };
+}
 function placeraHus(){
   const b = P.HB*Math.PI/180;
   Hgrp.position.set(P.HR*Math.sin(b), 0, -P.HR*Math.cos(b));
@@ -281,7 +291,7 @@ function fakta(){
     `<b>Yta</b> ${f(A,0)} m² · <b>omkrets</b> ${f(O)} m<br>`+
     `<b>Stolpar</b> ${P.N} st c/c ${f(cc,2)} m<br>`+
     `<b>Taklutning</b> ${f(lut)}° · ringvajrar c/c 0,5 m<br>`+
-    `<b>Nätgång</b> ${f(P.gangL)} m till luckan<br>`+
+    (P.gang ? `<b>Nätgång</b> ${f(P.gangL)} m till luckan<br>` : '')+
     `<b>Fritt till takfot</b> ${f(fri)} m (norr) · ${f(SITE.ostTakfot-R)} m (öst)<br>`+
     `<b>Höns</b> ≈${Math.floor(A/4)} vid 4 m²/höna · ≈${Math.floor(A/10)} vid 10 m²<br>`+
     husRad(f, R, A)+
@@ -302,8 +312,8 @@ function husRad(f, R, A){
   if (nar >= R - 0.05){   // utanför voljären
     const mot = Math.abs(P.HV) <= 15 ? 'pardörrarna mot voljären' : (Math.abs(Math.abs(P.HV)-180) <= 15 ? 'baksidan mot voljären' : 'vridet '+P.HV+'°');
     return kopf + `<b>Läge</b> utanför nätväggen, ${f(nar - R, 2)} m från den · ${mot}<br>`+
-      (Math.abs(P.HV) <= 15 && nar - R < 0.5 ? `Öppning i nätväggen vid pardörrarna (≈${f(h.W - 0.4,1)} m)<br>` : '')+
-      (P.gang ? `<span style="color:#5a5347">Sover hönsen i huset behövs inte nätgången till stallet</span><br>` : '')+
+      (P.opW ? `<b>Öppning</b> i nätväggen vid pardörrarna ≈${f(P.opW,1)} m (karm 2 st 120×120)<br>` : `<span style="color:#c8321a">⚠ Ingen öppning – vrid pardörrarna mot voljären och ställ gaveln ≤0,5 m från nätet</span><br>`)+
+      `<span style="color:#5a5347">Beslut #1008 a (Vicke 2026-12-06): huset utanför · nätgången till stallet behövs inte</span><br>`+
       (h.h < Math.floor(A/4) ? `<span style="color:#5a5347">Voljären rymmer fler (≈${Math.floor(A/4)}) än huset (≈${h.h})</span><br>` : '');
   }
   if (ut > R - 0.1 && nar < R - 0.05 && !(segMin(fot) >= R - 0.05))
@@ -334,8 +344,8 @@ for (const k of ['D','H','M','N']){
 document.getElementById('natt').onchange = e => { P.natt = e.target.checked; bygg(); };
 document.getElementById('stall').onchange = e => { P.stall = e.target.checked; byggStall(); };
 document.getElementById('gang').onchange = e => { P.gang = e.target.checked; bygg(); };
-for (const k of ['HB','HR','HV']){ const i = document.getElementById(k); i.addEventListener('input', () => { P[k] = parseFloat(i.value); placeraHus(); fakta(); }); }
-document.querySelectorAll('#husvar button').forEach(b => b.onclick = () => { P.hus = b.dataset.h; laddaHus(); });
+for (const k of ['HB','HR','HV']){ const i = document.getElementById(k); i.addEventListener('input', () => { P[k] = parseFloat(i.value); placeraHus(); bygg(); fakta(); }); }
+document.querySelectorAll('#husvar button').forEach(b => b.onclick = () => { P.hus = b.dataset.h; bygg(); laddaHus(); });
 document.querySelectorAll('.btns button').forEach(b => b.onclick = () => view(b.dataset.v));
 document.getElementById('tog').onclick = () => { const p = document.getElementById('panel'); p.classList.toggle('min'); document.getElementById('tog').textContent = p.classList.contains('min') ? '▸' : '▾'; };
 
@@ -343,7 +353,7 @@ document.getElementById('tog').onclick = () => { const p = document.getElementBy
 const q = new URLSearchParams(location.search);
 for (const k of ['D','H','M','N','HB','HR','HV']) if (q.has(k)){ P[k] = parseFloat(q.get(k)); document.getElementById(k).value = P[k]; }
 if (q.has('hus')) P.hus = q.get('hus');
-if (q.get('gang') === '0'){ P.gang = false; document.getElementById('gang').checked = false; }
+if (q.get('gang') === '1'){ P.gang = true; document.getElementById('gang').checked = true; }
 if (q.get('ui') === '0'){ document.getElementById('panel').style.display = 'none'; document.getElementById('not').style.display = 'none'; }
 
 function resize(){ const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
