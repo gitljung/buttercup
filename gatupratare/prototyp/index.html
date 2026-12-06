@@ -69,7 +69,7 @@ input[type=range]{width:100%;accent-color:var(--rod);margin:2px 0}
 <div id="head" class="box">
   <div class="et">Odnuor · WebGL-prototyp · kort #1020 · #1021 · #1027</div>
   <h1>Gatupratare · lätt plywoodram</h1>
-  <p>Frästa plywooddelar med tappar jäms med gaveln och rostfria vinkelbeslag (M6 i islagsmutter), ytspeglar i glas med triangelspeglar som ger bild även på gavlarna, akryl i fräst fals med silikon, speglar utan ram limmade på tunna reglar, laminatfilm på ytorna och ballastfack i foten. Alla frästa delar är riktiga kroppar ur ramberäkningen.</p>
+  <p>Frästa plywooddelar med tappar jäms med gaveln och rostfria vinkelbeslag (M6 i islagsmutter), vanliga glasspeglar 4 mm, opal akryl i fräst fals med silikon på displaysidorna och över hela gavlarna (gavlarna lyser av spilljuset – skylten blir en lykta), speglar utan ram limmade på tunna reglar, laminatfilm på ytorna och ballastfack i foten. Alla frästa delar är riktiga kroppar ur ramberäkningen.</p>
   <div id="kpi"></div>
 </div>
 <div id="info" class="box"></div>
@@ -83,7 +83,6 @@ input[type=range]{width:100%;accent-color:var(--rod);margin:2px 0}
   <div class="rad"><span class="et">Plywood</span><div class="seg" data-k="T"><button data-v="12">12</button><button data-v="15">15</button><button data-v="18">18</button></div></div>
   <div class="rad"><span class="et">Spegel</span><div class="seg" data-k="sp"><button data-v="glas4" title="Glasspegel 4 mm limmad på reglar">★ Glas 4</button><button data-v="glas3" title="Glasspegel 3 mm limmad på reglar">Glas 3</button><button data-v="akryl" title="Akrylspegel 3 mm på plywood 6 mm, limmad på reglar">Akryl</button></div></div>
   <div class="rad"><span class="et">Fog</span><div class="seg" data-k="fog"><button data-v="vinkel" title="Tappar jäms med gaveln, rostfritt vinkelbeslag + M6 i islagsmutter">★ Beslag</button><button data-v="kil" title="Tappar genom gaveln med kil 1:8 (#1020)">Kil</button></div></div>
-  <div class="rad"><span class="et">Gavelbild</span><div class="seg" data-k="gb"><button data-v="1" title="Triangelspeglar i huvudspeglarnas hörn skickar bildens yttre remsor till gavlarna">På</button><button data-v="0">Av</button></div></div>
   <div class="rad"><span class="et">Ljus</span><div class="seg" data-k="ljus"><button data-v="dag">Dag</button><button data-v="skymning">Skymning</button></div></div>
   <div class="rad"><span class="et">Yta</span><div class="seg" data-k="yta"><button data-v="film">Laminat</button><button data-v="bjork">Björk</button></div></div>
   <div class="rad"><span class="et">Ljusväg</span><div class="seg" data-k="stralar"><button data-v="1">Strålar</button><button data-v="0">Dölj</button></div></div>
@@ -109,9 +108,9 @@ window.__err = null;
 window.addEventListener('error', e => { window.__err = String(e.message || e); });
 
 const STEG = ['',
-  'Gavel 1 läggs ned (med svart fyllning i falsen)',
+  'Gavel 1 läggs ned (opal akryl 4 mm i falsen, silikon)',
   'Tråg + ballastfack (långväggar, tvärväggar) i slitsarna',
-  'Ytspeglar i glas limmade (MS-polymer) på tunna reglar, triangelspeglarna i hörnen på reglarnas sänkta överkant; yttre slitsar ±3° = justerkil',
+  'Glasspeglar 4 mm limmade (MS-polymer) på tunna reglar; yttre slitsar ±3° = justerkil',
   'Projektorhylla med vagga och HY450',
   'Nockbräda på högkant',
   'Sidoramar: tapparna genom gaveln',
@@ -274,9 +273,10 @@ const M = {
   beamG: new THREE.MeshBasicMaterial({color: 0x9fe6ff, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide}),
   stal: MS({color: 0xc9ccd0, metalness: 0.85, roughness: 0.32}),
   trispegel: MS({color: 0xdff4ff, metalness: 1, roughness: 0.04, envMapIntensity: 1.5}),
-  gakryl: MS({color: 0xf1eee8, roughness: 0.85, transparent: true, opacity: 0.95, emissive: 0xbfe8ff, emissiveIntensity: 0.15, side: THREE.DoubleSide})
+  gakryl: MS({color: 0xf1eee8, roughness: 0.85, transparent: true, opacity: 0.95, emissive: 0xbfe8ff, emissiveIntensity: 0.15, side: THREE.DoubleSide}),
+  gopal: MS({color: 0xf1eee8, roughness: 0.85, transparent: true, opacity: 0.94, emissive: 0xffe9c8, emissiveIntensity: 0.06, side: THREE.DoubleSide})
 };
-const CLIPPED = ['yta', 'ytaFilm', 'gavelFilm', 'kant', 'kantOlja', 'kil', 'dibond', 'dibondLogo', 'akryl', 'silikon', 'lim', 'spegel', 'proj', 'lins', 'plat', 'flakt', 'sand', 'stal', 'trispegel', 'gakryl'];
+const CLIPPED = ['yta', 'ytaFilm', 'gavelFilm', 'kant', 'kantOlja', 'kil', 'dibond', 'dibondLogo', 'akryl', 'silikon', 'lim', 'spegel', 'proj', 'lins', 'plat', 'flakt', 'sand', 'stal', 'trispegel', 'gakryl', 'gopal'];
 const pick = [];
 
 // ===== Mark + människa =====
@@ -379,6 +379,9 @@ function build(key) {
     } else if (d.m === 'trispegel') {
       const G = MOD.gavel || {};
       add(new THREE.Mesh(extrude(polys, d.t, d.M), M.trispegel), Object.assign(info, {not: `hörnet av huvudspegeln, nedvikt ${G.psi}° kring snittlinjen – skickar bildens yttre remsa till gaveln: ≈ ${G.area_cm2} cm² per triangel, ${G.z0}–${G.z1} mm över mark, infall ≈ ${G.inc_med}°, ljus ≈ ${Math.round((G.ljus_rel||0)*100)} % av sidorna. Ytspegel, limmas på reglarnas sänkta överkant`}), d.ex, d.st);
+    } else if (d.m === 'gopal') {
+      const O = MOD.opal || {}, Gl = O.glod || {}, Ka = (MOD.vikt.kontroller || {}).gavelakryl || {};
+      add(new THREE.Mesh(extrude(polys, d.t, d.M), M.gopal), Object.assign(info, {not: `hel opal akryl 4 mm i fräst fals ${14}×4,5 från insidan + neutral silikon, plywoodram ${O.band} mm runt om (styrs av vinkelbeslagen). Lyser av spilljuset: ≈ ${Gl.L_gavel} cd/m² mot sidornas ≈ ${Gl.L_sida_bild} (≈ ${Math.round((Gl.rel||0)*100)} %). Vind 250 Pa: ${Ka.sig_MPa} MPa, nedböjning ≈ ${Ka.d_mm} mm`}), d.ex, d.st);
     } else if (d.m === 'gakryl') {
       add(new THREE.Mesh(extrude(polys, d.t, d.M), M.gakryl), Object.assign(info, {not: 'opal akryl 3 mm limmad bakom aluminiumkompositen – visar gavelbilden (två trianglar per gavel)'}), d.ex, d.st);
     } else if (d.m === 'spegel') {
@@ -435,8 +438,7 @@ function build(key) {
   // ---- ljusväg ----
   beams = buildRays(opt);
   root.add(beams);
-  beamsG = buildGavelRays(opt);
-  if (beamsG) root.add(beamsG);
+  beamsG = null;   // #1029: ingen gavelbild (triangelspeglarna borttagna)
   fyllVikt(key); fyllKpi(key);
   applyState();
 }
@@ -527,7 +529,7 @@ function fyllVikt(key) {
   h += `<tr><td>Sidoram som skivvägg</td><td></td><td class="n">${K.ram_y.d_mm} mm</td></tr>`;
   h += `<tr><td>Mittstöd ${V.mittstod|0} mm brett</td><td></td><td class="n">${K.mittstod.d_mm}/${K.mittstod.grans_d} mm</td></tr>`;
   h += S.fog === 'vinkel' ? `<tr><td>Fogar: 18 vinkelbeslag, 36 × M6 A4 i islagsmutter</td><td></td><td class="n">jäms</td></tr>` : `<tr><td>Kilskjuvning (gods ${V.TappEnd|0} mm)</td><td></td><td class="n">${K.tapp.tau_kil_MPa} MPa</td></tr>`;
-  if (MOD.gavel) { const G = MOD.gavel; h += `<tr><td colspan="3"><b>Gavelbild</b> (triangelspeglar, nedvikta ${G.psi}°)</td></tr><tr><td>Bild per gavel (2 trianglar) · höjd över mark</td><td></td><td class="n">${2*G.area_cm2} cm² · ${G.z0}–${G.z1}</td></tr><tr><td>Infall mot gaveln · ljus jämfört med sidorna</td><td></td><td class="n">${G.inc_med}° · ${Math.round(G.ljus_rel*100)} %</td></tr><tr><td>Sidornas bild förlorar</td><td></td><td class="n">0 cm²</td></tr>`; }
+  if (MOD.opal) { const O = MOD.opal, Gl = O.glod || {}, Ka = K.gavelakryl || {}; h += `<tr><td colspan="3"><b>Gavlar: hel opal akryl 4 mm</b> (fals + silikon)</td></tr><tr><td>Opal per gavel · ram runt om</td><td></td><td class="n">${O.area_cm2} cm² · ${O.band} mm</td></tr><tr><td>Vind 250 Pa (fält r ${Ka.radie}) · nedböjning</td><td></td><td class="n">${Ka.sig_MPa}/${Ka.sig_till} MPa · ${Ka.d_mm} mm</td></tr><tr><td>Värmerörelse −15…+50 °C (falsspel 4)</td><td></td><td class="n">${Ka.rorelse_mm} mm</td></tr><tr><td>Glöd i skymning: gavel / sidornas bild</td><td></td><td class="n">≈ ${Gl.L_gavel} / ${Gl.L_sida_bild} cd/m²</td></tr>`; }
   h += `<tr><td>Knäck gavelben</td><td></td><td class="n">${K.knack.sakerhet}×</td></tr>`;
   const Sp = K.spegel;
   h += `<tr><td colspan="3"><b>Spegel: ${Sp.namn}</b> på ${Sp.reglar} reglar ${V.T|0}×45</td></tr>`;
@@ -541,7 +543,7 @@ const sv = x => String(x).replace('.', ',');
 function fyllKpi(key) {
   const V0 = MOD.vikt, V = (S.fog === 'vinkel' && V0.vinkel) ? Object.assign({}, V0, V0.vinkel) : V0, o = DATA.optik[P.v];
   document.getElementById('kpi').innerHTML =
-    `<span>${V.totalt_kg.toFixed(0)} kg utan ballast</span><span>tippar ${sv(V.tipp_utan.sida)} m/s · <b>${sv(V.tipp_med.sida)}</b> med ${V.ballast_rek_kg} kg</span><span>plywood ${V.T|0} mm · ${sv(V.ply_kg)} kg</span><span>spegel ${sv(V.spegel_kg_per_st.toFixed(1))} kg/st · ${V.kontroller.spegel.reglar} reglar</span><span>bild ${o.area_cm2} cm²${MOD.gavel && S.gb === '1' ? ` + gavel ${2*MOD.gavel.area_cm2} cm²` : ''}</span>`;
+    `<span>${V.totalt_kg.toFixed(0)} kg utan ballast</span><span>tippar ${sv(V.tipp_utan.sida)} m/s · <b>${sv(V.tipp_med.sida)}</b> med ${V.ballast_rek_kg} kg</span><span>plywood ${V.T|0} mm · ${sv(V.ply_kg)} kg</span><span>spegel ${sv(V.spegel_kg_per_st.toFixed(1))} kg/st · ${V.kontroller.spegel.reglar} reglar</span><span>bild ${o.area_cm2} cm²${MOD.opal ? ` · gavlar lyser ≈ ${Math.round((MOD.opal.glod||{}).rel*100)} %` : ''}</span>`;
 }
 
 // ===== Efterbehandling =====
@@ -575,6 +577,8 @@ function applyState() {
   hemi.intensity = dusk ? 0.16 : 1.2; hemi.color.set(dusk ? 0x6b7fa8 : 0xe8f0ff);
   sun.intensity = dusk ? 0 : 2.4; gata.intensity = dusk ? 5e5 : 0; scene.environmentIntensity = dusk ? 0.08 : 1.0;
   M.akryl.emissiveIntensity = dusk ? 0.85 : 0.22; M.akryl.color.set(dusk ? 0x2a2a2a : 0xf1eee8);
+  { const r = ((MOD && MOD.opal && MOD.opal.glod) || {}).rel || 0.13;   // #1029: gavlarnas glöd ≈ r av sidornas luminans (visas lite starkare än linjärt – ögat ser ungefär logaritmiskt)
+    M.gopal.emissiveIntensity = dusk ? 0.85 * Math.pow(r, 0.6) : 0.06; M.gopal.color.set(dusk ? 0x2a2a2a : 0xf1eee8); }
   M.lins.emissiveIntensity = dusk ? 2 : 0.4; bloom.strength = dusk ? 0.32 : 0;
   glow.forEach(l => { l.intensity = dusk ? 6e4 : 0; });
   M.beam.opacity = dusk ? 0.09 : 0.14;
@@ -583,7 +587,6 @@ function applyState() {
     o.position.copy(o.userData.ex).multiplyScalar(S.spr);
     o.visible = o.userData.st <= S.steg && (o !== ballastG || S.ballast === '1') && (o.userData.gb === undefined || o.userData.gb === (S.gb === '1' ? 1 : 0));
   });
-  if (beamsG) beamsG.visible = S.gb === '1' && S.stralar === '1' && S.steg >= 9 && S.spr < 0.05;
   if (TX.logo && M.dibondLogo.map !== TX.logo) { M.dibondLogo.map = TX.logo; M.dibondLogo.needsUpdate = true; }
   if (beams) beams.visible = S.stralar === '1' && S.steg >= 9 && S.spr < 0.05;
   CLIPPED.forEach(k => { M[k].clippingPlanes = S.snitt ? clip : []; M[k].needsUpdate = true; });
