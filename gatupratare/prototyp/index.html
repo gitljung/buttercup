@@ -5,14 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Gatupratare · lätt plywoodram · WebGL-prototyp · BAGL</title>
-<meta name="description" content="WebGL-prototyp: gatupratare med projektor i fräst plywood med ramfog, kilar 1:8, akryl i silikonfals, ballastfack och ljusväg.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Odnuor">
-<meta property="og:title" content="Gatupratare · lätt plywoodram · WebGL-prototyp">
-<meta property="og:description" content="Frästa plywooddelar med tappar och kilar, sprängvy i montageordning, ljusväg, A/B-optik, vikt och tippvind.">
-<meta property="og:url" content="https://www.buttercup.nu/gatupratare/prototyp/">
-<meta property="og:image" content="https://www.buttercup.nu/gatupratare/prototyp/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-
+<!--OG-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
 <style>
@@ -67,9 +60,9 @@ input[type=range]{width:100%;accent-color:var(--rod);margin:2px 0}
 <canvas id="c"></canvas>
 <div id="load">Laddar modell…</div>
 <div id="head" class="box">
-  <div class="et">Odnuor · WebGL-prototyp · kort #1020 · #1021 · #1027 · #1029 · #1030</div>
+  <div class="et">Odnuor · WebGL-prototyp · kort #1020 · #1021 · #1027 · #1029 · #1030 · #1031</div>
   <h1>Gatupratare · lätt plywoodram</h1>
-  <p>Frästa plywooddelar som sticker ner i frästa spår i gavlarna, en rostfri skruv per fog (Fog: Spår), vanliga glasspeglar 4 mm, opal akryl i fräst fals med silikon på displaysidorna och över hela gavlarna (gavlarna lyser av spilljuset – skylten blir en lykta), speglar utan ram limmade på tunna reglar, laminatfilm på ytorna och ballastfack i foten. Alla frästa delar är riktiga kroppar ur ramberäkningen.</p>
+  <p>Frästa plywooddelar som sticker ner i frästa spår i gavlarna, en rostfri skruv per fog (Fog: Spår), vanliga glasspeglar 4 mm, opal akryl i fräst fals med silikon på displaysidorna och över hela gavlarna (gavlarna lyser av spilljuset – skylten blir en lykta), en LED-ljuslåda bakom övre fönstret med BAGL.SE i svart vinyl (syns på dagen, lyser i skymning), speglar utan ram limmade på tunna reglar, laminatfilm på ytorna och ballastfack i foten. Alla frästa delar är riktiga kroppar ur ramberäkningen.</p>
   <div id="kpi"></div>
 </div>
 <div id="info" class="box"></div>
@@ -126,10 +119,10 @@ const STEG_S = ['',   // #1030: spår + skruv – allt läggs i gavel 1 som ligg
   'Spegelreglar ner i spåren (spåret ger spegelns vinkel), glasspeglar 4 mm limmas med MS-polymer',
   'Projektorhylla i spåret, vagga och HY450',
   'Nockbräda på högkant i spåret',
-  'Sidoramar: hela långkanten ner i spåret',
+  'Sidoramar: hela långkanten ner i spåret + ljuslådan (baffel, topplist, vit bakskiva med 5 LED-rader) i sina spår',
   'Gavel 2 läggs på – alla brädor går in i dess spår',
   'En rostfri träskruv per fog genom spårbotten (4×30 A4, förborrat) – vänd skylten och skruva gavel 1, res den',
-  'Akryl i fräst fals, neutral lågmodulär silikon (testperiod: alu-list)',
+  'Akryl i fräst fals, neutral lågmodulär silikon – BAGL-vinylen appliceras på akrylen före montering',
   'Fläkt i gaveln + nockhuv i plåt',
   'Ballast i facket: 25 kg sand/vatten, tas ur när skylten bärs'];
 
@@ -228,6 +221,7 @@ function stepTile(t, dt) {
   t.p += dt/0.075; if (t.p >= 1) { t.cur = t.nxt; t.p = 0; }
 }
 let IMG = {x: 0, y: 0, w: 1, h: 1};   // bildytans rektangel i canvasen (px)
+let LJ = null;   // #1031: ljuslådans fönster i canvasen (px)
 function drawTile(t, ox, oy) {
   const x = ox + t.c*(TW + GAP), y = oy + t.r*(TH + 26), h2 = TH/2;
   const A = tileImg(t.cur), B = tileImg(t.nxt);
@@ -240,6 +234,7 @@ function drawTile(t, ox, oy) {
 function drawBoard() {
   bg.setTransform(1, 0, 0, 1, 0, 0);
   bg.fillStyle = '#000'; bg.fillRect(0, 0, bcan.width, bcan.height);
+  if (LJ) { bg.fillStyle = '#fff3e0'; bg.fillRect(LJ.x, LJ.y, LJ.w, LJ.h); }   // #1031: LED-lådan lyser upp övre fönstret
   const s = IMG.w/1024; bg.setTransform(s, 0, 0, s, IMG.x, IMG.y);
   const H = IMG.h/s;
   bg.fillStyle = '#f5f4f1'; bg.fillRect(0, 0, 1024, H);
@@ -287,9 +282,13 @@ const M = {
   stal: MS({color: 0xc9ccd0, metalness: 0.85, roughness: 0.32}),
   trispegel: MS({color: 0xdff4ff, metalness: 1, roughness: 0.04, envMapIntensity: 1.5}),
   gakryl: MS({color: 0xf1eee8, roughness: 0.85, transparent: true, opacity: 0.95, emissive: 0xbfe8ff, emissiveIntensity: 0.15, side: THREE.DoubleSide}),
-  gopal: MS({color: 0xf1eee8, roughness: 0.85, transparent: true, opacity: 0.94, emissive: 0xffe9c8, emissiveIntensity: 0.06, side: THREE.DoubleSide})
+  gopal: MS({color: 0xf1eee8, roughness: 0.85, transparent: true, opacity: 0.94, emissive: 0xffe9c8, emissiveIntensity: 0.06, side: THREE.DoubleSide}),
+  forex: MS({color: 0xf4f4f2, roughness: 0.8}),   // #1031 ljuslådans bakskiva (vit PVC)
+  led: MS({color: 0xfff6e6, roughness: 0.4, emissive: 0xfff1dc, emissiveIntensity: 0.3}),
+  driver: MS({color: 0x2b2d30, roughness: 0.5, metalness: 0.2}),
+  vinyl: MS({color: 0x151514, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: -2})
 };
-const CLIPPED = ['yta', 'ytaFilm', 'gavelFilm', 'kant', 'kantOlja', 'kil', 'dibond', 'dibondLogo', 'akryl', 'silikon', 'lim', 'spegel', 'proj', 'lins', 'plat', 'flakt', 'sand', 'stal', 'trispegel', 'gakryl', 'gopal'];
+const CLIPPED = ['yta', 'ytaFilm', 'gavelFilm', 'kant', 'kantOlja', 'kil', 'dibond', 'dibondLogo', 'akryl', 'silikon', 'lim', 'spegel', 'proj', 'lins', 'plat', 'flakt', 'sand', 'stal', 'trispegel', 'gakryl', 'gopal', 'forex', 'led', 'driver', 'vinyl'];
 const pick = [];
 
 // ===== Mark + människa =====
@@ -396,6 +395,8 @@ function build(key) {
     } else if (d.m === 'gopal') {
       const O = MOD.opal || {}, Gl = O.glod || {}, Ka = (MOD.vikt.kontroller || {}).gavelakryl || {};
       add(new THREE.Mesh(extrude(polys, d.t, d.M), M.gopal), Object.assign(info, {not: `hel opal akryl 4 mm i fräst fals ${14}×4,5 från insidan + neutral silikon, plywoodram ${O.band} mm runt om (styrs av vinkelbeslagen). Lyser av spilljuset: ≈ ${Gl.L_gavel} cd/m² mot sidornas ≈ ${Gl.L_sida_bild} (≈ ${Math.round((Gl.rel||0)*100)} %). Vind 250 Pa: ${Ka.sig_MPa} MPa, nedböjning ≈ ${Ka.d_mm} mm`}), d.ex, d.st);
+    } else if (d.m === 'forex' || d.m === 'led' || d.m === 'driver' || d.m === 'vinyl') {   // #1031 ljuslåda + BAGL-vinyl
+      add(new THREE.Mesh(extrude(polys, d.t, d.M), M[d.m]), Object.assign(info, {not: d.not || ''}), d.ex, d.st);
     } else if (d.m === 'gakryl') {
       add(new THREE.Mesh(extrude(polys, d.t, d.M), M.gakryl), Object.assign(info, {not: 'opal akryl 3 mm limmad bakom aluminiumkompositen – visar gavelbilden (två trianglar per gavel)'}), d.ex, d.st);
     } else if (d.m === 'spegel') {
@@ -463,6 +464,7 @@ function setImg(b, opt) {
   bcan.width = 1024; bcan.height = Math.round(Hp*sc); BH = bcan.height;
   const w = Math.min((opt.w_top + opt.w_bot)/2, P.OppB);
   IMG = {x: (Wp - w)/2*sc, y: (b.x1 - opt.U1)*sc, w: w*sc, h: (opt.U1 - opt.U0)*sc, set: true};
+  const Lj = MOD.ljuslada; LJ = Lj ? {x: (Wp - Lj.fonster_mm[0])/2*sc, y: (b.x1 - Lj.fonster_u[1])*sc, w: Lj.fonster_mm[0]*sc, h: (Lj.fonster_u[1] - Lj.fonster_u[0])*sc} : null;
   boardTex.dispose(); boardTex.image = bcan; boardTex.needsUpdate = true;
 }
 function buildRays(opt) {
@@ -543,6 +545,7 @@ function fyllVikt(key) {
   h += `<tr><td>Sidoram som skivvägg</td><td></td><td class="n">${K.ram_y.d_mm} mm</td></tr>`;
   h += `<tr><td>Mittstöd ${V.mittstod|0} mm brett</td><td></td><td class="n">${K.mittstod.d_mm}/${K.mittstod.grans_d} mm</td></tr>`;
   h += S.fog === 'spar' ? `<tr><td colspan="3"><b>Fogar: frästa spår ${K.spar.bredd} × ${K.spar.djup} + ${V.n_skruv} skruvar 4×${V.SkruvL} A4</b></td></tr><tr><td>Skruv, utdrag ur plywoodkant (sug 250 Pa × 1,5)</td><td></td><td class="n">${K.skruv.F_N}/${K.skruv.R_N} N</td></tr><tr><td>Kantlist utanför fönstret</td><td></td><td class="n">${V.Kant|0} mm</td></tr>` : S.fog === 'vinkel' ? `<tr><td>Fogar: 18 vinkelbeslag, 36 × M6 A4 i islagsmutter</td><td></td><td class="n">jäms</td></tr>` : `<tr><td>Kilskjuvning (gods ${V.TappEnd|0} mm)</td><td></td><td class="n">${K.tapp.tau_kil_MPa} MPa</td></tr>`;
+  if (MOD.ljuslada) { const Lj = MOD.ljuslada; h += `<tr><td colspan="3"><b>Ljuslåda upptill: BAGL.SE i vinyl</b> (#1031)</td></tr><tr><td>Fönster · djup · LED</td><td></td><td class="n">${Lj.fonster_mm[0]}×${Lj.fonster_mm[1]} · ${Lj.djup_mm} · ${Lj.rader} rader c/c ${Lj.pitch_mm}</td></tr><tr><td>Effekt rek / max (24 V)</td><td></td><td class="n">≈ ${Lj.W_rek} / ${Lj.W_max} W</td></tr><tr><td>Luminans i skymning (bilden ≈ ${Lj.L_bild})</td><td></td><td class="n">≈ ${Lj.L_mal} cd/m²</td></tr><tr><td>Vikt ljuslåda + vinyl + nätdel</td><td></td><td class="n">${Lj.kg.toFixed(1)} kg</td></tr>`; }
   if (MOD.opal) { const O = MOD.opal, Gl = O.glod || {}, Ka = K.gavelakryl || {}; h += `<tr><td colspan="3"><b>Gavlar: hel opal akryl 4 mm</b> (fals + silikon)</td></tr><tr><td>Opal per gavel · ram runt om</td><td></td><td class="n">${O.area_cm2} cm² · ${O.band} mm</td></tr><tr><td>Vind 250 Pa (fält r ${Ka.radie}) · nedböjning</td><td></td><td class="n">${Ka.sig_MPa}/${Ka.sig_till} MPa · ${Ka.d_mm} mm</td></tr><tr><td>Värmerörelse −15…+50 °C (falsspel 4)</td><td></td><td class="n">${Ka.rorelse_mm} mm</td></tr><tr><td>Glöd i skymning: gavel / sidornas bild</td><td></td><td class="n">≈ ${Gl.L_gavel} / ${Gl.L_sida_bild} cd/m²</td></tr>`; }
   h += `<tr><td>Knäck gavelben</td><td></td><td class="n">${K.knack.sakerhet}×</td></tr>`;
   const Sp = K.spegel;
@@ -594,6 +597,7 @@ function applyState() {
   { const r = ((MOD && MOD.opal && MOD.opal.glod) || {}).rel || 0.13;   // #1029: gavlarnas glöd ≈ r av sidornas luminans (visas lite starkare än linjärt – ögat ser ungefär logaritmiskt)
     M.gopal.emissiveIntensity = dusk ? 0.85 * Math.pow(r, 0.6) : 0.06; M.gopal.color.set(dusk ? 0x2a2a2a : 0xf1eee8); }
   M.lins.emissiveIntensity = dusk ? 2 : 0.4; bloom.strength = dusk ? 0.32 : 0;
+  M.led.emissiveIntensity = dusk ? 2.2 : 0.3;   // #1031
   glow.forEach(l => { l.intensity = dusk ? 6e4 : 0; });
   M.beam.opacity = dusk ? 0.09 : 0.14;
   parts.forEach(o => {
