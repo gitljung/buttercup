@@ -148,6 +148,7 @@ Object.assign(NAMN, {atw:'AROUND THE WORLD', rdlrow:'MARKLYFT + ROW', pushmc:'AR
 let PASS_B = ['swing', 'atw', 'rdlrow', 'pushmc', 'sqcurl'], ARB = 30, VILAB = 30, VARV = 3;
 // ---------- kort #1159: pass-fabriken – pass B läses som data (fabrik/pass/b.json + övningsbibliotek med färdiga 24 fps-ark).
 // ?motor=gammal visar den gamla vägen (pixel-3D renderad i telefonen ur GLB, kort #740) för jämförelse.
+// Kort #1161 (Vicke val a): färdiga ark är enda vägen i normalläget – även 3D-swingen i pass A. Utan ?motor=gammal laddas aldrig three.js/GLB.
 const FAB_PA = Q.get('motor') !== 'gammal';
 let FAB = null;
 const FAB_LADDAR = FAB_PA ? import('./fabrik/fabrik.js').then(m => m.ladda('b')).then(f => {
@@ -406,7 +407,17 @@ function hasse(t) {
     X.drawImage(r, x, y);
     return;
   }
-  if (H3 && id === 'swing' && PX3D) {                 // kort #739: pixel-3D-Hasse (förrenderade rutor, ~12 fps)
+  if (H3 && id === 'swing' && FAB && FAB.ovn.swing) {  // kort #1161 (val a): swingen i pass A ur samma färdiga 24 fps-ark – ingen 3D i telefonen
+    let p = 0;
+    if (s.typ === 'jobb') p = (EL / EX.swing.t) % 1;
+    else if (!START_KLAR) p = (t / 1760) % 1;
+    else if (s.typ === 'nasta' || s.typ === 'redo') p = (t / 2560) % 1;
+    const o = FAB.ovn.swing, a = o.ark, x = (W - a.RW) / 2 | 0, y = gy - a.RH + 3 + yb;
+    rect('rgba(0,0,0,.45)', W / 2 - 22, gy, 44, 2);
+    FAB.rita(X, o, p, x, y, {bana: true, skylt: false});
+    return;
+  }
+  if (H3 && id === 'swing' && PX3D) {                 // kort #739: gamla vägen (bara ?motor=gammal) – pixel-3D renderad i telefonen ur GLB
     let p = 0;
     if (s.typ === 'jobb') p = (EL / EX.swing.t) % 1;
     else if (!START_KLAR) p = (t / 1760) % 1;
@@ -429,13 +440,14 @@ let START_KLAR = false, T0 = 0;
 // ---------- kort #739: val 2D-pixel / 3D-pixel-Hasse (bara swing; övriga övningar har 2D-arken) ----------
 let H3 = Q.has('hasse') ? Q.get('hasse') === '3d' : localStorage.getItem('hr_retro_h3') === '1', PX3D = null, PX3D_LADDAR = null;
 function laddaPx3d() {
+  if (FAB_PA) return FAB_LADDAR;                     // kort #1161 (val a): färdiga ark – three.js/GLB laddas aldrig i telefonen
   if (PX3D || PX3D_LADDAR) return PX3D_LADDAR;
   PX3D_LADDAR = laddat.then(() => import('./px3d.js')).then(mod => mod.bygg(META.palett, ['atw', 'rdlrow', 'pushmc', 'sqcurl'])).then(r => { PX3D = r; window.__px3d = r; })
     .catch(e => { console.error(e); window.__err = 'px3d: ' + e; H3 = false; hTxt(); });
   return PX3D_LADDAR;
 }
 function hTxt() {
-  $('#bHasse').textContent = 'HASSE: ' + (H3 ? (PX3D ? '3D-PIXEL' : '3D LADDAR…') : '2D-PIXEL');
+  $('#bHasse').textContent = 'HASSE: ' + (H3 ? ((FAB_PA ? FAB : PX3D) ? '3D-PIXEL' : '3D LADDAR…') : '2D-PIXEL');
   $('#bH3').textContent = H3 ? '3D' : '2D';
 }
 function satH3(v) { H3 = v; localStorage.setItem('hr_retro_h3', v ? '1' : '0'); if (v) laddaPx3d().then(hTxt); hTxt(); }
@@ -475,7 +487,7 @@ $('#hi').textContent = pad(HI, 6);
 storlek();
 Promise.all([laddat, document.fonts.load('8px P2P'), document.fonts.load('20px VT')]).then(() => {
   storlek(); ST = plan(); requestAnimationFrame(ram); window.__ready = true;
-  if (PASSID === 'b') laddaPx3d();
+  if (PASSID === 'b' && !FAB_PA) laddaPx3d();        // kort #1161: bara gamla jämförelsevägen laddar 3D
   if (Q.has('auto')) startaPass();
 });
 window.__retro = {get I(){return I}, get ST(){return ST}, get EL(){return EL}, hopp(i){ I = i; EL = 0; uiStep(); }, startaPass,
