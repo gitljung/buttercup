@@ -1,0 +1,57 @@
+{
+ "id": "sqcurl",
+ "namn": "KNÄBÖJ-CURL + PULLOVER",
+ "rubrik": [
+  "KNÄBÖJ-CURL +",
+  "PULLOVER!"
+ ],
+ "t": 5.2,
+ "skyltar": [
+  [
+   0,
+   "▼ BÖJ"
+  ],
+  [
+   0.3,
+   "CURL ▲"
+  ],
+  [
+   0.6,
+   "PULLOVER ●"
+  ]
+ ],
+ "hall": [
+  [
+   0.25,
+   0.3
+  ]
+ ],
+ "kamera": {
+  "vy": "sida",
+  "RW": 84,
+  "RH": 108,
+  "zc": 0.05
+ },
+ "kalla": {
+  "rorelse": "Squat – FitnessScape CC BY 3.0; CURL BÍCEPS – MariaMilagrosPérez CC BY-SA 4.0 (kort #740)"
+ },
+ "vand": false,
+ "tips": "",
+ "klotbana": true,
+ "_om": "Övningsrecept (pass-fabriken, kort #1159). t = sekunder per rep. skyltar = [fas 0-1, text]. hall = [fas, sekunder att hålla läget]. kamera.vy sida|fram.",
+ "kontroll": {
+  "ok": true,
+  "max": {
+   "arm_mm": 8.0,
+   "kb_mm": 0.0,
+   "lar_mage_mm": 6.1,
+   "golv_mm": 1.0,
+   "kb_golv_mm": -0.0,
+   "grepp_mm": 11.7,
+   "handtag_mm": 9.3,
+   "hopp_arm_grad": 11.7,
+   "hopp_kropp_grad": 3.9
+  },
+  "undantag": {}
+ }
+}

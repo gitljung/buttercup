@@ -1,0 +1,65 @@
+{
+ "id": "rdlrow",
+ "namn": "MARKLYFT + ROW",
+ "rubrik": [
+  "MARKLYFT +",
+  "UPRIGHT ROW!"
+ ],
+ "t": 4.4,
+ "skyltar": [
+  [
+   0,
+   "▼ FÄLL FRAM"
+  ],
+  [
+   0.35,
+   "RES DIG ▲"
+  ],
+  [
+   0.6,
+   "DRA UPP ▲"
+  ],
+  [
+   0.85,
+   "SÄNK ▼"
+  ]
+ ],
+ "hall": [
+  [
+   0.3,
+   0.3
+  ],
+  [
+   0.72,
+   0.3
+  ]
+ ],
+ "kamera": {
+  "vy": "sida",
+  "RW": 84,
+  "RH": 96,
+  "zc": 0.1
+ },
+ "kalla": {
+  "rorelse": "Deadlift – FitnessScape, CC BY 3.0 (kort #740)"
+ },
+ "vand": false,
+ "tips": "",
+ "klotbana": true,
+ "_om": "Övningsrecept (pass-fabriken, kort #1159). t = sekunder per rep. skyltar = [fas 0-1, text]. hall = [fas, sekunder att hålla läget]. kamera.vy sida|fram.",
+ "kontroll": {
+  "ok": true,
+  "max": {
+   "arm_mm": 7.1,
+   "kb_mm": 4.3,
+   "lar_mage_mm": 5.5,
+   "golv_mm": 0.2,
+   "kb_golv_mm": -0.0,
+   "grepp_mm": 10.4,
+   "handtag_mm": 6.4,
+   "hopp_arm_grad": 8.5,
+   "hopp_kropp_grad": 5.1
+  },
+  "undantag": {}
+ }
+}

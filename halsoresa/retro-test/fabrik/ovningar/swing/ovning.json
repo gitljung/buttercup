@@ -1,0 +1,59 @@
+{
+ "id": "swing",
+ "namn": "SWING",
+ "rubrik": [
+  "KETTLEBELL",
+  "SWING!"
+ ],
+ "t": 1.6,
+ "tips": "Höften fram – klockan flyter",
+ "skyltar": [
+  [
+   0,
+   "▼ HÖFT BAK"
+  ],
+  [
+   0.5,
+   "HÖFT FRAM ▲"
+  ]
+ ],
+ "hall": [
+  [
+   0.5,
+   0.2
+  ]
+ ],
+ "kamera": {
+  "vy": "sida",
+  "RW": 84,
+  "RH": 96,
+  "zc": 0.12
+ },
+ "kalla": {
+  "rorelse": "MediaPipe på fri film (kort #581), knäkorrigering #739",
+  "licens": "se rig581/KALLOR"
+ },
+ "vand": false,
+ "klotbana": true,
+ "_om": "Övningsrecept (pass-fabriken, kort #1159). t = sekunder per rep. skyltar = [fas 0-1, text]. hall = [fas, sekunder att hålla läget]. kamera.vy sida|fram.",
+ "kontroll": {
+  "ok": true,
+  "max": {
+   "arm_mm": 6.7,
+   "kb_mm": 0.0,
+   "lar_mage_mm": 103.6,
+   "golv_mm": 1.0,
+   "kb_golv_mm": -0.0,
+   "grepp_mm": 23.9,
+   "handtag_mm": 0.0,
+   "hopp_arm_grad": 8.5,
+   "hopp_kropp_grad": 11.6
+  },
+  "undantag": {
+   "lar_mage_mm": {
+    "grans": 110,
+    "varfor": "Swingens botten: låren går in i magen (kort #739, syns inte i sidvy). Att resa bålen gör att händerna inte når klockan."
+   }
+  }
+ }
+}

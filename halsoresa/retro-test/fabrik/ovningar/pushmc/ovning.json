@@ -1,0 +1,53 @@
+{
+ "id": "pushmc",
+ "namn": "ARMHÄVN. + KLÄTTRARE",
+ "rubrik": [
+  "ARMHÄVNING +",
+  "KLÄTTRARE!"
+ ],
+ "t": 3.6,
+ "skyltar": [
+  [
+   0,
+   "▼ ARMHÄVNING"
+  ],
+  [
+   0.5,
+   "KNÄ V + H ▲"
+  ]
+ ],
+ "hall": [
+  [
+   0.25,
+   0.3
+  ]
+ ],
+ "kamera": {
+  "vy": "sida",
+  "RW": 104,
+  "RH": 96,
+  "zc": 0.88
+ },
+ "kalla": {
+  "rorelse": "Interval Push-ups – Taco fleur CC BY-SA 4.0; T Push-Up – US Army PD (kort #740)"
+ },
+ "vand": false,
+ "tips": "",
+ "klotbana": false,
+ "_om": "Övningsrecept (pass-fabriken, kort #1159). t = sekunder per rep. skyltar = [fas 0-1, text]. hall = [fas, sekunder att hålla läget]. kamera.vy sida|fram.",
+ "kontroll": {
+  "ok": true,
+  "max": {
+   "arm_mm": 6.7,
+   "kb_mm": 0.0,
+   "lar_mage_mm": 0.0,
+   "golv_mm": 1.0,
+   "kb_golv_mm": -0.0,
+   "grepp_mm": 16.1,
+   "handtag_mm": 0.0,
+   "hopp_arm_grad": 14.3,
+   "hopp_kropp_grad": 13.2
+  },
+  "undantag": {}
+ }
+}

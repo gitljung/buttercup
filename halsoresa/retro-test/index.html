@@ -145,7 +145,19 @@ Object.assign(EX, {
   sqcurl: {a:'KNÄBÖJ-CURL +',  b:'PULLOVER!',    t:5.2, ner:'▼ BÖJ + CURL', upp:'PULLOVER ▲'},
 });
 Object.assign(NAMN, {atw:'AROUND THE WORLD', rdlrow:'MARKLYFT + ROW', pushmc:'ARMHÄVN. + KLÄTTRARE', sqcurl:'KNÄBÖJ-CURL + PULLOVER'});
-const PASS_B = ['swing', 'atw', 'rdlrow', 'pushmc', 'sqcurl'], ARB = 30, VILAB = 30, VARV = 3;
+let PASS_B = ['swing', 'atw', 'rdlrow', 'pushmc', 'sqcurl'], ARB = 30, VILAB = 30, VARV = 3;
+// ---------- kort #1159: pass-fabriken – pass B läses som data (fabrik/pass/b.json + övningsbibliotek med färdiga 24 fps-ark).
+// ?motor=gammal visar den gamla vägen (pixel-3D renderad i telefonen ur GLB, kort #740) för jämförelse.
+const FAB_PA = Q.get('motor') !== 'gammal';
+let FAB = null;
+const FAB_LADDAR = FAB_PA ? import('./fabrik/fabrik.js').then(m => m.ladda('b')).then(f => {
+  FAB = f; window.__fab = f;
+  const P = f.pass; PASS_B = P.ovningar.map(x => x.id); ARB = P.jobb; VILAB = P.vila; VARV = P.varv;
+  for (const id of PASS_B) { const o = f.ovn[id], sk = o.skyltar || [];
+    EX[id] = Object.assign({}, EX[id], {a: o.rubrik[0], b: o.rubrik[1], t: o.t, vand: !!o.vand, tips: o.tips || '', ner: (sk[0] || [])[1] || '▼', upp: (sk[1] || [])[1] || '▲'});
+    NAMN[id] = o.namn; }
+  listaTxt();
+}).catch(e => { console.error(e); window.__err = 'fabrik: ' + e; }) : Promise.resolve();
 let PASSID = Q.get('pass') === 'b' ? 'b' : 'a';
 function planB() {
   const st = [{typ:'redo', d:REDO, ex:PASS_B[0], xi:0, nv:1, b:true}];
@@ -214,7 +226,7 @@ function uiStep() {
   $('#stage').textContent = 'STAGE ' + ((s.xi ?? 4) + 1) + '-5';
   $('#set').textContent = s.b ? `VARV ${s.typ === 'vila' && !s.sista ? s.nv : s.s || 1}/${VARV}` : s.S ? `SET ${s.s}/${s.S}` : 'SET -';
   const sk = $('#skylt'); sk.classList.remove('in'); void sk.offsetWidth; sk.classList.add('in');
-  if (s.typ === 'vila' && s.b) { $('#skA').textContent = s.sista ? 'NEDVARVNING' : 'VILA 30 S'; $('#skB').textContent = s.sista ? 'ANDAS UT!' : 'ANDAS!'; }
+  if (s.typ === 'vila' && s.b) { $('#skA').textContent = s.sista ? 'NEDVARVNING' : `VILA ${VILAB} S`; $('#skB').textContent = s.sista ? 'ANDAS UT!' : 'ANDAS!'; }
   else if (s.typ === 'vila') { $('#skA').textContent = 'ANDAS UT'; $('#skB').textContent = 'VILA!'; }
   else if (s.typ === 'byt') { $('#skA').textContent = 'BYT'; $('#skB').textContent = 'SIDA!'; }
   else if (s.typ === 'nasta') { $('#skA').textContent = 'STAGE ' + pad(s.xi, 1) + ' CLEAR'; $('#skB').textContent = 'BRA JOBBAT!'; }
@@ -226,7 +238,7 @@ function uiStep() {
   $('#klab').textContent = PASSID === 'b' ? 'PASS KVAR' : 'TIME';
   const nx = s.typ === 'nasta' || s.typ === 'redo' || (s.b && s.typ === 'vila' && !s.sista);
   $('#next').classList.toggle('vis', nx);
-  if (nx && s.b) { $('#nextN').textContent = NAMN[s.ex]; $('#nextX').textContent = `30 S · VARV ${s.nv}/${VARV}`; }
+  if (nx && s.b) { $('#nextN').textContent = NAMN[s.ex]; $('#nextX').textContent = `${ARB} S · VARV ${s.nv}/${VARV}`; }
   else if (nx) { const p = PASS[s.xi]; $('#nextN').textContent = NAMN[p[0]]; $('#nextX').textContent = `${KORT ? 1 : p[1]} SET × ${p[2]}${EX[p[0]].sida ? ' / SIDA' : EX[p[0]].alt ? ' / SIDA' : ''}${EX[p[0]].varv ? ' VARV' : ''}`; }
   // segmentmätare: ett block per jobb-steg
   const jobb = ST.filter(x => x.typ === 'jobb'); const nu = ST.slice(0, I + 1).filter(x => x.typ === 'jobb').length - (J ? 1 : 0);
@@ -371,6 +383,17 @@ function hasse(t) {
   else { f = 0; yb = ((t / 500 | 0) % 2); flip = s.sida === 'H'; }                                     // vila: andas
   if (!START_KLAR) { id = 'swing'; f = Math.floor((t / 110) % 16); }
   const gy = golvY();
+  if (START_KLAR && PASSID === 'b' && FAB) {          // kort #1159: pass B ur pass-fabriken (färdiga ark, 24 fps)
+    const o = FAB.ovn[id]; if (!o) return;
+    const e = EX[id]; let p = 0, yb2 = 0;
+    if (s.typ === 'jobb') { p = (EL / e.t) % 1; if (e.vand && EL > s.d / 2) p = 1 - p; }
+    else if (s.typ === 'vila' && s.sista) { p = 0; yb2 = ((t / 500 | 0) % 2); }
+    else p = (t / (e.t * 1600)) % 1;
+    const a = o.ark, x = (W - a.RW) / 2 | 0, y = gy - a.RH + 3 + yb2;
+    rect('rgba(0,0,0,.45)', W / 2 - (id === 'pushmc' ? 44 : 22), gy, id === 'pushmc' ? 88 : 44, 2);
+    FAB.rita(X, o, p, x, y, {bana: true, skylt: s.typ === 'jobb'});
+    return;
+  }
   if (START_KLAR && PASSID === 'b') {                  // kort #740: pass B – alla fem övningarna som pixel-3D-Hasse
     const o = PX3D && PX3D.ovn && PX3D.ovn[id];
     if (!o) { X.font = '8px P2P'; X.textAlign = 'center'; X.textBaseline = 'top'; X.fillStyle = '#33f0ff'; X.fillText('LADDAR 3D-HASSE…', W / 2, gy - 50); return; }
@@ -429,9 +452,11 @@ function ram(ts) {
 // ---------- knappar ----------
 function startaPass(pid) {
   if (pid === 'a' || pid === 'b') PASSID = pid;
-  if (PASSID === 'b') laddaPx3d();
+  if (PASSID === 'b' && FAB_PA && !FAB) { FAB_LADDAR.then(() => FAB && startaPass(pid)); return; }   // kort #1159: vänta in passdata
+  if (PASSID === 'b' && !FAB_PA) laddaPx3d();
   ac(); LJ.start(); START_KLAR = true;
   ST = PASSID === 'b' ? planB() : plan(); I = 0; EL = 0; TOT = 0; SCORE = 0; PAUS = false; KOR = true;
+  if (Q.has('ovn')) { const k = ST.findIndex(x => x.typ === 'jobb' && x.ex === Q.get('ovn')); if (k > 0) I = k; }   // kort #1159: direktlänk till en övning
   $('#start').classList.add('dold'); document.body.classList.remove('pre'); $('#slut').classList.remove('vis');
   uiStep(); mitt('GET READY', 1500);
   if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {});
@@ -443,7 +468,8 @@ const ljudTxt = () => $('#bLjud').textContent = LJUD ? '♪ PÅ' : '♪ AV';
 $('#bLjud').onclick = () => { LJUD = !LJUD; localStorage.setItem('hr_retro_ljud', LJUD ? '1' : '0'); ljudTxt(); if (LJUD) LJ.rep(); };
 ljudTxt();
 addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); KOR ? $('#bPaus').click() : startaPass(); } if (e.key === 'ArrowRight') $('#bSkip').click(); });
-$('#lista').innerHTML = 'A: ' + PASS.map(([id]) => `<span>${NAMN[id]}</span>`).join(' · ') + '<br>B: 3 VARV × ' + PASS_B.map(id => `<span>${NAMN[id]}</span>`).join(' · ') + ' (30/30)';
+function listaTxt() { $('#lista').innerHTML = 'A: ' + PASS.map(([id]) => `<span>${NAMN[id]}</span>`).join(' · ') + `<br>B: ${VARV} VARV × ` + PASS_B.map(id => `<span>${NAMN[id]}</span>`).join(' · ') + ` (${ARB}/${VILAB})`; }
+listaTxt();
 $('#hi').textContent = pad(HI, 6);
 
 storlek();

@@ -1,0 +1,48 @@
+{
+ "id": "atw",
+ "namn": "AROUND THE WORLD",
+ "rubrik": [
+  "AROUND THE",
+  "WORLD!"
+ ],
+ "t": 2.4,
+ "tips": "Byt riktning halvvägs",
+ "vand": true,
+ "skyltar": [
+  [
+   0,
+   "● RUNT"
+  ],
+  [
+   0.5,
+   "MIDJAN ●"
+  ]
+ ],
+ "hall": [],
+ "kamera": {
+  "vy": "fram",
+  "RW": 96,
+  "RH": 96,
+  "zc": 0.0
+ },
+ "kalla": {
+  "rorelse": "nycklad bana runt midjan (kort #740)"
+ },
+ "klotbana": true,
+ "_om": "Övningsrecept (pass-fabriken, kort #1159). t = sekunder per rep. skyltar = [fas 0-1, text]. hall = [fas, sekunder att hålla läget]. kamera.vy sida|fram.",
+ "kontroll": {
+  "ok": true,
+  "max": {
+   "arm_mm": 1.7,
+   "kb_mm": 3.3,
+   "lar_mage_mm": 0.0,
+   "golv_mm": 0.0,
+   "kb_golv_mm": -0.0,
+   "grepp_mm": 22.0,
+   "handtag_mm": 1.5,
+   "hopp_arm_grad": 13.5,
+   "hopp_kropp_grad": 0.4
+  },
+  "undantag": {}
+ }
+}

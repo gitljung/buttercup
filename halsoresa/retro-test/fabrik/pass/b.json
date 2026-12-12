@@ -1,0 +1,27 @@
+{
+ "id": "b",
+ "namn": "15 MIN HELKROPP",
+ "typ": "intervall",
+ "varv": 3,
+ "jobb": 30,
+ "vila": 30,
+ "ovningar": [
+  {
+   "id": "swing"
+  },
+  {
+   "id": "atw"
+  },
+  {
+   "id": "rdlrow"
+  },
+  {
+   "id": "pushmc"
+  },
+  {
+   "id": "sqcurl"
+  }
+ ],
+ "kalla": "Strukturen efter trainwithmurph \"15 Minute Full Body Kettlebell Routine\" (bara form, ingen rörelse kopierad)",
+ "_om": "Pass som data (kort #1159). typ intervall: varv × övningar, jobb/vila i sekunder."
+}
