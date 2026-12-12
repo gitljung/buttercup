@@ -1,0 +1,7 @@
+# säkerhet 2026-12-11 (Fable-granskning): byggskript, loggar och interna anteckningar publiceras inte
+**/*.py
+**/*.pyc
+**/*.log
+**/*.sh
+**/.env*
+/README.md
