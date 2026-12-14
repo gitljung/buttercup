@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SHRIMP FAKKIN COCKTAIL · RÄKCOCKTAIL + 4 SÅSER · Buttercup</title>
+<meta name="description" content="America's Test Kitchens räkcocktail på svenska: jumboräkor i salt- och sockerlake, kallstart-poscherade i laken tills vattnet når 71 °C så att räkorna blir exakt 60 °C, isbad och fyra såser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Buttercup">
+<meta property="og:title" content="SHRIMP FAKKIN COCKTAIL · räkcocktail enligt America's Test Kitchen">
+<meta property="og:description" content="America's Test Kitchens räkcocktail på svenska: jumboräkor i salt- och sockerlake, kallstart-poscherade i laken tills vattnet når 71 °C så att räkorna blir exakt 60 °C, isbad och fyra såser.">
+<meta property="og:url" content="https://www.buttercup.nu/raksocktail/">
+<meta property="og:image" content="https://www.buttercup.nu/raksocktail/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.buttercup.nu/raksocktail/og.jpg">
+<link rel="stylesheet" href="/fonts/247c07de7d.css">
+<style>
+:root{
+  --buttercup:#FCC222; --chili:#C8340A; --oxblood:#8F1A00; --cream:#FFF6DC; --ink:#2A1206;
+  --display:"Anton","Impact","Haettenschweiler",sans-serif;
+  --label:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow",system-ui,sans-serif;
+  --ease:cubic-bezier(.45,0,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--buttercup);color:var(--oxblood);font-family:var(--body);font-size:17px;line-height:1.5;overflow-x:hidden;
+  background-image:radial-gradient(rgba(200,52,10,.13) 1.6px,transparent 1.8px);background-size:18px 18px}
+.bc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;background:var(--chili);color:var(--cream);
+  font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px;position:fixed;top:0;left:0;right:0;z-index:50}
+.bc-bar a{color:var(--cream);text-decoration:none}.bc-bar a:hover{text-decoration:underline}
+.bc-bar b{font-family:var(--display);font-weight:400;letter-spacing:.04em;font-size:18px;color:var(--buttercup)}
+
+/* ---------- HERO ---------- */
+header{padding:96px 16px 24px;text-align:center;position:relative}
+.eyebrow{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:15px;color:var(--oxblood);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--chili);margin:0;line-height:1.02;
+  font-size:clamp(64px,17vw,190px);letter-spacing:.01em;
+  text-shadow:4px 4px 0 var(--oxblood),8px 8px 0 rgba(143,26,0,.25)}
+h1 .row{display:block;white-space:nowrap}
+.recipe{display:inline-block;margin:22px 0 0;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:clamp(26px,4.4vw,40px);line-height:1;color:var(--cream);background:var(--chili);padding:10px 22px 12px;border-radius:14px;box-shadow:4px 4px 0 var(--oxblood);transform:rotate(-2deg)}
+.sub{font-family:var(--display);text-transform:uppercase;color:var(--oxblood);font-size:clamp(18px,3.2vw,26px);letter-spacing:.04em;margin:22px 0 0}
+.badge{display:inline-block;margin-top:16px;background:var(--chili);color:var(--cream);font-family:var(--label);font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;font-size:14px;padding:6px 14px;border-radius:999px;transform:rotate(-3deg)}
+
+/* ---------- INGREDIENT CARDS ---------- */
+main{max-width:1120px;margin:0 auto;padding:12px 16px 40px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(5,1fr);gap:18px}.stage{height:240px}}
+.steps a{color:var(--chili);font-weight:500}
+.card{position:relative;background:var(--cream);border:3px solid var(--chili);border-radius:22px;padding:18px 16px 18px;
+  box-shadow:6px 6px 0 var(--chili);text-align:center;overflow:hidden}
+.card::before{content:"";position:absolute;inset:7px;border:2px dashed rgba(200,52,10,.45);border-radius:16px;pointer-events:none}
+.num{position:absolute;top:14px;left:16px;font-family:var(--display);color:var(--chili);font-size:28px;line-height:1;z-index:2}
+.amt{position:absolute;top:12px;right:12px;z-index:3;background:var(--chili);color:var(--cream);font-family:var(--display);
+  font-size:22px;line-height:1;padding:8px 12px 9px;border-radius:12px;transform:rotate(4deg);box-shadow:3px 3px 0 var(--oxblood)}
+.amt.est{background:var(--buttercup);color:var(--chili);border:2px dashed var(--chili);box-shadow:3px 3px 0 var(--chili)}
+.stage{position:relative;height:290px;display:flex;align-items:flex-end;justify-content:center;margin:18px 0 6px}
+.stage img{height:100%;width:auto;max-width:80%;object-fit:contain;filter:drop-shadow(4px 5px 0 rgba(143,26,0,.18))}
+
+.card h2{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--chili);font-size:28px;line-height:1;margin:6px 0 4px;letter-spacing:.02em}
+.card p{margin:0;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:14px;color:var(--oxblood)}
+.card p.th{font-family:"Kanit",var(--label);font-weight:500;text-transform:none;letter-spacing:0;font-size:19px;color:var(--chili);margin-top:6px;line-height:1.25}
+
+/* ---------- METHOD ---------- */
+.panel{background:var(--cream);border:3px solid var(--chili);border-radius:22px;box-shadow:6px 6px 0 var(--chili);padding:26px 24px;margin:34px 0 0;position:relative}
+.panel h3{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--chili);font-size:clamp(30px,5vw,44px);margin:0 0 12px;line-height:1}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--display);font-size:22px;background:var(--chili);color:var(--cream);border-radius:50%;width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.store{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.store span{font-family:var(--display);text-transform:uppercase;font-size:20px;background:var(--buttercup);color:var(--chili);border:3px solid var(--chili);
+  border-radius:14px;padding:8px 14px;letter-spacing:.03em}
+.note{font-size:15px;color:var(--oxblood);opacity:.9}
+.note a{color:var(--chili)}
+footer{background:var(--chili);color:var(--cream);text-align:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom));font-family:var(--label);
+  font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:40px}
+footer a{color:var(--buttercup)}
+@media (max-width:700px){
+  .bc-bar{padding:6px 12px;font-size:12px}.bc-bar span{display:none}.bc-bar b{font-size:15px}
+  header{padding-top:78px}
+  .stage{height:190px;margin-top:30px}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .card:last-child{grid-column:1/-1}
+  .card{padding:12px 8px 14px;border-radius:18px;box-shadow:4px 4px 0 var(--chili)}
+  .num{font-size:20px;top:12px;left:12px}.amt{font-size:16px;padding:6px 8px 7px;top:9px;right:9px}
+  .card h2{font-size:20px}.card p{font-size:11px}.card p.th{font-size:15px}
+}
+.dish{margin-top:22px}
+.phase+.phase{margin-top:18px}
+.phase h4{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:17px;color:var(--oxblood);margin:0 0 10px;border-bottom:2px dashed rgba(200,52,10,.45);padding-bottom:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;margin:0 0 20px;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.legend i{font-style:normal;display:inline-block;font-family:var(--display);font-size:15px;padding:4px 9px;border-radius:9px;margin-right:6px;background:var(--chili);color:var(--cream)}
+.legend i.est{background:var(--buttercup);color:var(--chili);border:2px dashed var(--chili)}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+.hero-dish{display:block;width:min(760px,100%);height:auto;margin:10px auto 0;filter:drop-shadow(6px 8px 0 rgba(143,26,0,.22))}
+.timer{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 2px}
+.timer span{font-family:var(--display);text-transform:uppercase;font-size:18px;background:var(--chili);color:var(--cream);border-radius:12px;padding:6px 12px;letter-spacing:.03em}
+.timer span.est{background:var(--buttercup);color:var(--chili);border:2px dashed var(--chili)}
+
+h1{font-size:clamp(44px,13.2vw,170px)}
+.hero-dish{display:block;width:min(820px,100%);height:auto;margin:10px auto 0;filter:drop-shadow(6px 8px 0 rgba(143,26,0,.22))}
+.timer{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 2px}
+.timer span{font-family:var(--display);text-transform:uppercase;font-size:18px;background:var(--chili);color:var(--cream);border-radius:12px;padding:6px 12px;letter-spacing:.03em}
+.card p.th{font-family:var(--label);font-style:italic;font-weight:600;font-size:17px}
+.sec{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--chili);font-size:clamp(34px,6vw,56px);line-height:1;margin:44px 0 6px;text-align:center;
+  text-shadow:3px 3px 0 var(--oxblood)}
+.sec-sub{text-align:center;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px;margin:0 0 20px}
+@media (min-width:1000px){.grid.g5{grid-template-columns:repeat(5,1fr)}.grid.g5 .stage{height:210px}}
+.why{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:w}
+.why li{counter-increment:w;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.why li::before{content:counter(w);font-family:var(--display);font-size:22px;background:var(--oxblood);color:var(--buttercup);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.why b.k{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--chili);font-size:21px;letter-spacing:.02em;display:block;line-height:1.1;margin-bottom:2px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;margin:8px 0 14px;font-size:16px;background:#fff8e6;border:3px solid var(--chili);border-radius:16px;overflow:hidden}
+.tbl th{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;background:var(--chili);color:var(--cream);text-align:left;padding:9px 10px}
+.tbl td{padding:9px 10px;border-top:2px dashed rgba(200,52,10,.3);vertical-align:top}
+.tbl tr.on td{background:var(--buttercup);font-weight:700}
+.tbl td.t{font-family:var(--display);font-size:21px;color:var(--chili);white-space:nowrap}
+.warn{background:var(--chili);color:var(--cream);border-radius:14px;padding:12px 16px;margin:10px 0 0;font-weight:500}
+.warn b{color:var(--buttercup)}
+.sauces{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.sauces ul{margin:0 0 10px;padding-left:20px}.sauces li{margin:2px 0}
+.sauces h4{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--chili);font-size:26px;margin:0 0 8px;line-height:1}
+.tip{display:inline-block;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12px;background:var(--buttercup);color:var(--chili);border:2px dashed var(--chili);border-radius:8px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.tips{margin:6px 0 0;padding-left:0;list-style:none;display:grid;gap:9px}
+@media (max-width:700px){.card:last-child:nth-child(even){grid-column:auto}.tbl{font-size:14px}.tbl td,.tbl th{padding:7px 6px}.tbl td.t{font-size:17px}.why b.k{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="bc-bar"><a href="/">← Buttercup.nu</a><span>Kök · rätt</span><b>Plan B(lommeröd)</b></div>
+
+<header>
+  <p class="eyebrow">America's Test Kitchen · <i>The Best Shrimp Cocktail</i></p>
+  <h1><span class="row">SHRIMP FAKKIN</span><span class="row">COCKTAIL</span></h1>
+  <p class="recipe">KALLSTART · 71 °C → 60 °C</p>
+  <p class="sub">Räkcocktail enligt America's Test Kitchen · lake 15 min · kallt vatten upp till 71 °C · isbad · fyra såser</p>
+  <span class="badge">8 personer · 45 min</span>
+  <img class="hero-dish" src="img/serve.webp" alt="Kokta jumboräkor med stjärten kvar hängda runt en glasskål med krossad is och cocktailsås" width="1196" height="780">
+</header>
+
+<main>
+  <p class="legend"><span><i>900 g</i>Mängd och tid från receptet, omräknat till metriskt</span></p>
+
+  <h2 class="sec">Råvaror</h2>
+  <p class="sec-sub">Till räkorna · 8 personer</p>
+  <ul class="grid g5" id="g-ing"></ul>
+
+  <section class="panel">
+    <h3>Kallstart-poschering: varför det funkar</h3>
+    <p>Steve Dunn på Cook's Illustrated testade sig fram till fem saker som gör räkcocktailens räkor saftiga, möra och lagom fasta att doppa:</p>
+    <ol class="why">
+      <li><div><b class="k">Kort lake, mycket salt och socker</b>En kort stund i en superkoncentrerad lake av salt och socker kryddar räkorna snabbare och jämnare än torrsaltning. Sockret ger mer komplex smak.</div></li>
+      <li><div><b class="k">Släng inte laken</b>Räkorna poscheras i själva laken plus lite lätt saltat vatten. Då späds kryddningen inte ut.</div></li>
+      <li><div><b class="k">60 °C (140 °F) i kärnan</b>Tester med sous vide mellan 49 och 71 °C (120–160 °F) på jumboräkor 16–20 per pound, med stöd av Harold McGee, landade i 60 °C: saftiga, möra och lagom fasta för dipp.</div></li>
+      <li><div><b class="k">Starta i kallt vatten</b>Räkorna läggs i kallt vatten och värms tillsammans med det tills vattnet når måltemperaturen. Då blir de aldrig överkokta. Vanlig poschering i kokande vatten överkokar ytan, och temperaturchocken får räkorna att krulla ihop sig. Ångkokning blir ojämn.</div></li>
+      <li><div><b class="k">Mät vattnet, inte räkorna</b>Med rätt mängd räkor i rätt mängd vatten är räkorna 60 °C precis när vattnet når <b>71 °C (160 °F)</b>. Du behöver alltså bara ha termometern i vattnet.</div></li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h3>Räkstorlek &amp; vattentemp</h3>
+    <p>Receptet är byggt för <b>råa jumboräkor, 16–20 per pound</b>. Siffran anger hur många räkor som går på ett amerikanskt pound (454 g). Råa frysta black tiger- och vannameiräkor i Sverige säljs ofta märkta just <b>16/20</b> eller <b>21/25</b>, och det är samma räkning: antal per pound, inte per kilo. Räknat per kilo blir 16–20/lb ungefär 35–44 räkor per kg. Har du en annan storlek byter du bara slutmålet för vattnet:</p>
+    <table class="tbl">
+      <thead><tr><th>Märkning (st/lb)</th><th>≈ st per kg</th><th>Värm vattnet till</th></tr></thead>
+      <tbody>
+        <tr><td>21/25 · extra large</td><td>46–55</td><td class="t">68 °C <small>(155 °F)</small></td></tr>
+        <tr class="on"><td>16/20 · jumbo, receptet</td><td>35–44</td><td class="t">71 °C <small>(160 °F)</small></td></tr>
+        <tr><td>13/15 · extra jumbo</td><td>29–33</td><td class="t">73 °C <small>(163 °F)</small></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Köp <b>råa</b> räkor (gråa, genomskinliga), skalade och rensade men med stjärten kvar, eller skala dem själv. 900 g jumboräkor blir ungefär 30–40 räkor, alltså runt 4–5 per person.</p>
+    <p class="warn"><b>Varning:</b> förbehandlade räkor, som injicerats med saltlösning, blir för salta med den här laken. Välj obehandlade.</p>
+  </section>
+
+  <h2 class="sec">Kallstart i fyra steg</h2>
+  <p class="sec-sub">Lake → kall gryta → isbad → kyl</p>
+  <ul class="grid" id="g-step"></ul>
+
+  <section class="panel dish">
+    <h3>Så gör du</h3>
+    <div class="phase"><h4>Före start</h4>
+      <p>Tiderna gäller jumboräkor 16/20. Har du andra storlekar, se tabellen ovan. En <b>halv sats</b> funkar precis som den är skriven. En <b>dubbel sats</b> gör du i två separata omgångar, inte 1,8 kg räkor i samma gryta. Du behöver en <b>gjutjärnsgryta</b>, en <b>hålslev</b> eller sil-slev och en <b>stektermometer</b> som visar direkt.</p></div>
+    <div class="phase"><h4>1 · Lake</h4>
+      <ol class="steps">
+        <li><div><div class="timer"><span>15 min</span></div>Lös <b>2 msk salt</b> och <b>2 msk socker</b> i <b>1 l kallt vatten</b> i en stor bunke. Lägg i räkorna, täck och låt dem ligga i <b>15 minuter</b>. Gör under tiden ett <b>isbad</b>: ca <b>2 l is</b> och <b>1 l vatten</b> i en stor skål.</div></li>
+      </ol></div>
+    <div class="phase"><h4>2 · Kallstart i grytan</h4>
+      <ol class="steps">
+        <li><div>Vispa <b>1 l kallt vatten</b> och resten av saltet, <b>1 msk</b>, i en stor gjutjärnsgryta tills saltet har löst sig. Häll i räkorna <b>tillsammans med laken</b>.</div></li>
+        <li><div><div class="timer"><span>Medelvärme</span><span>71 °C (160 °F)</span><span>ca 12 min</span></div>Sätt grytan på medelvärme. Rör ofta tills <b>vattnet</b> visar <b>71 °C</b> och räkorna är fasta och rosa, ca <b>12 minuter</b>. Då är räkorna 60 °C i kärnan.</div></li>
+      </ol></div>
+    <div class="phase"><h4>3 · Isbad &amp; kyl</h4>
+      <ol class="steps">
+        <li><div><div class="timer"><span>10 min</span></div>Lyft <b>direkt</b> över räkorna med hålsleven till isbadet. Låt dem kallna helt, ca <b>10 minuter</b>.</div></li>
+        <li><div>Låt rinna av, lägg räkorna i en skål, täck och ställ i kylen tills det är dags att servera. Räkorna och såserna håller i kylen i <b>upp till 24 timmar</b>.</div></li>
+      </ol></div>
+  </section>
+
+  <h2 class="sec">Fyra såser</h2>
+  <p class="sec-sub">ATK:s såser · 1 cup = 2,4 dl</p>
+  <ul class="grid" id="g-sauce"></ul>
+
+  <section class="panel">
+    <h3>Såserna</h3>
+    <div class="sauces">
+      <div><h4>1 · Klassisk cocktailsås</h4><ul>
+        <li>2,4 dl ketchup</li><li>2 ½ tsk riven pepparrot (pepparrot på burk)</li><li>¼ tsk salt</li><li>¼ tsk svartpeppar</li>
+        <li>1 tsk anchochilipulver eller annat milt chilipulver</li><li>1 nypa cayennepeppar</li><li>1 msk citronsaft (1 liten citron)</li></ul>
+        <p>Rör ihop allt och smaka av. ATK tipsar om en färsk, nyöppnad burk pepparrot.</p></div>
+      <div><h4>2 · Chipotle-lime</h4><ul>
+        <li>2,4 dl ketchup</li><li>0,6 dl riven pepparrot</li><li>2 msk finhackad färsk koriander</li><li>2 tsk finhackad chipotle i adobo (burk)</li>
+        <li>1 tsk rivet limeskal + 2 tsk limesaft</li><li>1 tsk worcestershiresås</li></ul>
+        <p>Vispa ihop.</p></div>
+      <div><h4>3 · Creole remoulade</h4><ul>
+        <li>2,4 dl majonnäs</li><li>2 msk grovkornig senap</li><li>1 msk Louisiana-hot sauce, t.ex. Crystal eller Frank's RedHot</li><li>1 msk finhackad persilja</li>
+        <li>2 tsk kapris, hackad</li><li>2 tsk worcestershiresås</li><li>1 tsk rivet citronskal + 1 msk citronsaft</li><li>1 vitlöksklyfta, finhackad</li>
+        <li>½ tsk Old Bay</li><li>¼ tsk peppar</li></ul>
+        <p>Vispa ihop. Frys inte såsen, majonnäsen skär sig.</p></div>
+      <div><h4>4 · Krämig chermoula</h4><ul>
+        <li>0,6 dl citronsaft (2 citroner)</li><li>1 msk honung</li><li>1,2 dl rapsolja</li><li>3 msk extra virgin olivolja</li><li>2 vitlöksklyftor</li>
+        <li>½ tsk rökt paprika</li><li>½ tsk spiskummin</li><li>½ tsk malen koriander</li><li>½ tsk salt</li><li>⅛ tsk peppar</li>
+        <li>0,6 dl + 2 msk grekisk yoghurt (ca 0,9 dl)</li><li>4 tsk finhackad mynta</li><li>4 tsk finhackad koriander</li></ul>
+        <p>Mixa citronsaft och honung. Ringla i oljorna på medelhög hastighet och mixa 1 ½–2 minuter tills det är krämigt. Tillsätt kryddorna och vitlöken och mixa 10 sekunder. Tillsätt yoghurten och mixa 10 sekunder till, tills såsen är tjock som en dipp. Rör ner mynta och koriander och salta efter smak.</p></div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="panel">
+      <h3>Tips</h3>
+      <div class="store"><span>Råa 16/20</span><span>Stektermometer</span><span>Gjutjärn</span></div>
+      <p class="note">Allt märkt <span class="tip">Tips</span> är våra egna tillägg, inte ATK:s.</p>
+      <ul class="tips">
+        <li><span class="tip">Tips</span>Frysta räkor tinar du i kylen över natten, eller i en tät påse i kallt vatten. Låt dem rinna av innan de går i laken.</li>
+        <li><span class="tip">Tips</span>Receptet använder bordssalt. Ta vanligt fint salt, inte flingsalt, eftersom en matsked flingsalt väger mindre.</li>
+        <li><span class="tip">Tips</span>Läs ingredienslistan på räkpåsen. Står det salt eller tillsatser utöver räkor och vatten är räkorna troligen förbehandlade.</li>
+        <li><span class="tip">Tips</span>Har du ingen gjutjärnsgryta, ta en vid och tjockbottnad kastrull. Lita på termometern i vattnet, inte på klockan.</li>
+        <li><span class="tip">Tips</span>Old Bay och chipotle i adobo finns i välsorterade butiker och nätbutiker. Utan Old Bay: en nypa sellerisalt, lite paprikapulver och en aning cayenne.</li>
+        <li><span class="tip">Tips</span>Servera räkorna på krossad is med såserna i små skålar, så håller de sig kalla på bordet.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h3>Om receptet</h3>
+      <p class="note">Källa: <a href="https://www.americastestkitchen.com/features/shrimp-cocktail">America's Test Kitchen / Cook's Illustrated: “The Best Shrimp Cocktail” av Steve Dunn</a>. Metoden, de fem upptäckterna, receptet och de fyra såserna kommer därifrån. <b>Mängder, temperaturer och tider är ATK:s</b>, omräknade till metriskt: 2 pounds ≈ 900 g, 1 quart ≈ 1 l, 8 cups is ≈ 2 l, 1 cup = 2,4 dl och ¼ cup = 0,6 dl. Grader Celsius är avrundade. Antalet räkor per kilo och per person är vår omräkning. Svenska ersättningar som Crystal/Frank's och “pepparrot på burk” är våra förslag, och allt märkt <span class="tip">Tips</span> är våra egna tillägg.
+        Illustrationerna är tecknade med gpt-image.</p>
+    </section>
+  </div>
+</main>
+
+<footer>Shrimp fakkin cocktail · <a href="/gaikrajok/">gai fakkin krajok</a> · <a href="/kartoffelrulle/">potatis fakkin rulle</a> · <a href="/saephaeng/">saep fakkin nuea</a> · <a href="/">buttercup.nu</a></footer>
+
+<script>
+const ING=[
+  ["shrimp","Jumboräkor","Råa, skalade, rensade, stjärten kvar · 16/20","900 g","raw jumbo shrimp"],
+  ["salt","Salt","Fint bordssalt · 2 till laken, 1 till grytan","3 msk","table salt"],
+  ["sugar","Socker","Till laken","2 msk","sugar"],
+  ["water","Kallt vatten","Lake, gryta och isbad, 1 l var","3 × 1 l","cold water"],
+  ["ice","Is","Till isbadet · 8 cups","ca 2 l","ice"],
+];
+const STEP=[
+  ["brine","Lake","2 msk salt + 2 msk socker i 1 l kallt vatten","15 min","brine"],
+  ["pot","Kallstart","Räkor + lake + 1 l vatten, medelvärme","71 °C","cold-start poaching"],
+  ["icebath","Isbad","Lyft över direkt, låt kallna helt","10 min","ice bath"],
+  ["chilled","Kyl","Låt rinna av, täck, in i kylen","≤ 24 h","chill"],
+];
+const SAUCE=[
+  ["cocktail","Cocktailsås","2,4 dl ketchup · pepparrot · citron","","classic cocktail sauce"],
+  ["chipotle","Chipotle-lime","2,4 dl ketchup · chipotle · lime","","chipotle-lime cocktail sauce"],
+  ["remoulade","Remoulade","Creole · 2,4 dl majonnäs · senap","","creole rémoulade"],
+  ["chermoula","Chermoula","Krämig · yoghurt · citron · örter","","creamy chermoula"],
+];
+let n=0;
+[["g-ing",ING],["g-step",STEP],["g-sauce",SAUCE]].forEach(([id,arr])=>{
+  const g=document.getElementById(id);
+  arr.forEach(([k,name,sub,amt,en],i)=>{
+    n++;
+    g.insertAdjacentHTML('beforeend',
+     `<li class="card" data-k="${k}">
+        <span class="num">${String(i+1).padStart(2,'0')}</span>
+        ${amt?`<span class="amt">${amt}</span>`:''}
+        <div class="stage">
+          <img src="img/${k}.webp" alt="${name}" width="520" height="780" loading="${n<6?'eager':'lazy'}">
+        </div>
+        <h2>${name}</h2><p>${sub}</p><p class="th" lang="en">${en}</p>
+      </li>`);
+  });
+});
+</script>
+</body>
+</html>
