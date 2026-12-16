@@ -205,8 +205,8 @@ h1{font-size:clamp(52px,15vw,180px)}
 
   <section class="panel">
     <h3>Örterna</h3>
-    <p>I reelen vänds en stor näve örter ner på slutet. Vi har tittat igenom bildrutorna. <b>Dill</b> (<span class="th-i" lang="th">ผักชีลาว</span>, ”laotisk koriander”) och <b>vårlök</b> (<span class="th-i" lang="th">ต้นหอม</span>) syns tydligt. De breda, ljusgröna och släta bladen med gröna stjälkar ser ut som <b>citronbasilika / maenglak</b> (<span class="th-i" lang="th">แมงลัก</span>). Det har vi inte kunnat bekräfta, och reelen säger inget om det. Dill, vårlök och maenglak är en klassisk kombination i Isan-köket.</p>
-    <p class="note">Thailändska recept på samma rätt varierar örterna. Vanligt är <b>HOLY BASIL</b> (<span class="th-i" lang="th">กะเพรา</span>), horapha (<span class="th-i" lang="th">โหระพา</span>), koriander, sågtandskoriander (<span class="th-i" lang="th">ผักชีฝรั่ง</span>) och limeblad. Hittar du inte maenglak kan du ta något av dem.</p>
+    <p>I reelen vänds en stor näve örter ner på slutet. Vi har tittat igenom bildrutorna. <b>Dill</b> (<span class="th-i" lang="th">ผักชีลาว</span>, ”laotisk koriander”) och <b>vårlök</b> (<span class="th-i" lang="th">ต้นหอม</span>) syns tydligt. De gröna bladen är <b>HOLY BASIL</b> (<span class="th-i" lang="th">กะเพรา</span>), alltså inte thailändsk sötbasilika. Dill, vårlök och HOLY BASIL vänds ner precis innan servering, så att de bara mjuknar i värmen.</p>
+    <p class="note">Thailändska recept på samma rätt varierar örterna. Utöver HOLY BASIL förekommer horapha (<span class="th-i" lang="th">โหระพา</span>), citronbasilika (<span class="th-i" lang="th">แมงลัก</span>), koriander, sågtandskoriander (<span class="th-i" lang="th">ผักชีฝรั่ง</span>) och limeblad. Hittar du inte HOLY BASIL kan du ta något av dem.</p>
   </section>
 
   <div class="two">
@@ -259,7 +259,7 @@ const ING=[
   ["ice","Is + kallt vatten","I bunken, byts minst en gång","~2 × 2 kg",true,"น้ำแข็ง"],
   ["dill","Dill","Grovt plockad","~1 knippe",true,"ผักชีลาว"],
   ["springonion","Vårlök","3–4 cm bitar","~4 st",true,"ต้นหอม"],
-  ["maenglak","Citronbasilika","Maenglak, hela blad","~1 näve",true,"ใบแมงลัก"],
+  ["holybasil","HOLY BASIL","Plockade blad, på slutet","~1 näve",true,"ใบกะเพรา"],
   ["stickyrice","Klibbris","Till servering","~4 dl",true,"ข้าวเหนียว"],
 ];
 const STEP=[
@@ -269,7 +269,7 @@ const STEP=[
   ["potbowl","Is som lock","Låg värme under, is ovanpå","~2 × 15 min",true,"ใต้น้ำ"],
   ["condense","Kondens","Ångan droppar tillbaka","",false,"ไอน้ำ"],
   ["cooked","Egen saft","Mört kött, röd-orange spad","",false,"เปื่อย"],
-  ["herbs","Örter på slutet","Dill, vårlök, maenglak","",false,"ผัก"],
+  ["herbs","Örter på slutet","Dill, vårlök, HOLY BASIL","",false,"ผัก"],
 ];
 let n=0;
 [["g-ing",ING],["g-step",STEP]].forEach(([id,arr])=>{
