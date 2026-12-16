@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MOO FAKKIN TAI NAM · REVBEN UNDER VATTEN · Buttercup</title>
+<meta name="description" content="Sii khrong muu tai naam: fläskrevben i grovstött citrongräs, galangal och chili som kokar i sin egen saft under en bunke isvatten. Ingen extra vätska, kondensen droppar tillbaka. Med dill, vårlök och klibbris.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Buttercup">
+<meta property="og:title" content="MOO FAKKIN TAI NAM · ซี่โครงหมูใต้น้ำ, revben under vatten">
+<meta property="og:description" content="Sii khrong muu tai naam: fläskrevben i grovstött citrongräs, galangal och chili som kokar i sin egen saft under en bunke isvatten. Ingen extra vätska, kondensen droppar tillbaka. Med dill, vårlök och klibbris.">
+<meta property="og:url" content="https://www.buttercup.nu/mootainam/">
+<meta property="og:image" content="https://www.buttercup.nu/mootainam/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.buttercup.nu/mootainam/og.jpg">
+<link rel="stylesheet" href="/fonts/247c07de7d.css">
+<style>
+:root{
+  --buttercup:#FCC222; --chili:#C8340A; --oxblood:#8F1A00; --cream:#FFF6DC; --ink:#2A1206;
+  --display:"Anton","Impact","Haettenschweiler",sans-serif;
+  --label:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow",system-ui,sans-serif;
+  --ease:cubic-bezier(.45,0,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--buttercup);color:var(--oxblood);font-family:var(--body);font-size:17px;line-height:1.5;overflow-x:hidden;
+  background-image:radial-gradient(rgba(200,52,10,.13) 1.6px,transparent 1.8px);background-size:18px 18px}
+.bc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;background:var(--chili);color:var(--cream);
+  font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px;position:fixed;top:0;left:0;right:0;z-index:50}
+.bc-bar a{color:var(--cream);text-decoration:none}.bc-bar a:hover{text-decoration:underline}
+.bc-bar b{font-family:var(--display);font-weight:400;letter-spacing:.04em;font-size:18px;color:var(--buttercup)}
+
+/* ---------- HERO ---------- */
+header{padding:96px 16px 24px;text-align:center;position:relative}
+.eyebrow{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:15px;color:var(--oxblood);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--chili);margin:0;line-height:1.02;
+  font-size:clamp(64px,17vw,190px);letter-spacing:.01em;
+  text-shadow:4px 4px 0 var(--oxblood),8px 8px 0 rgba(143,26,0,.25)}
+h1 .row{display:block;white-space:nowrap}
+.recipe{display:inline-block;margin:22px 0 0;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:clamp(26px,4.4vw,40px);line-height:1;color:var(--cream);background:var(--chili);padding:10px 22px 12px;border-radius:14px;box-shadow:4px 4px 0 var(--oxblood);transform:rotate(-2deg)}
+.sub{font-family:var(--display);text-transform:uppercase;color:var(--oxblood);font-size:clamp(18px,3.2vw,26px);letter-spacing:.04em;margin:22px 0 0}
+.badge{display:inline-block;margin-top:16px;background:var(--chili);color:var(--cream);font-family:var(--label);font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;font-size:14px;padding:6px 14px;border-radius:999px;transform:rotate(-3deg)}
+
+/* ---------- INGREDIENT CARDS ---------- */
+main{max-width:1120px;margin:0 auto;padding:12px 16px 40px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(5,1fr);gap:18px}.stage{height:240px}}
+.steps a{color:var(--chili);font-weight:500}
+.card{position:relative;background:var(--cream);border:3px solid var(--chili);border-radius:22px;padding:18px 16px 18px;
+  box-shadow:6px 6px 0 var(--chili);text-align:center;overflow:hidden}
+.card::before{content:"";position:absolute;inset:7px;border:2px dashed rgba(200,52,10,.45);border-radius:16px;pointer-events:none}
+.num{position:absolute;top:14px;left:16px;font-family:var(--display);color:var(--chili);font-size:28px;line-height:1;z-index:2}
+.amt{position:absolute;top:12px;right:12px;z-index:3;background:var(--chili);color:var(--cream);font-family:var(--display);
+  font-size:22px;line-height:1;padding:8px 12px 9px;border-radius:12px;transform:rotate(4deg);box-shadow:3px 3px 0 var(--oxblood)}
+.amt.est{background:var(--buttercup);color:var(--chili);border:2px dashed var(--chili);box-shadow:3px 3px 0 var(--chili)}
+.stage{position:relative;height:290px;display:flex;align-items:flex-end;justify-content:center;margin:18px 0 6px}
+.stage img{height:100%;width:auto;max-width:80%;object-fit:contain;filter:drop-shadow(4px 5px 0 rgba(143,26,0,.18))}
+
+.card h2{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--chili);font-size:28px;line-height:1;margin:6px 0 4px;letter-spacing:.02em}
+.card p{margin:0;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:14px;color:var(--oxblood)}
+.card p.th{font-family:"Kanit",var(--label);font-weight:500;text-transform:none;letter-spacing:0;font-size:19px;color:var(--chili);margin-top:6px;line-height:1.25}
+
+/* ---------- METHOD ---------- */
+.panel{background:var(--cream);border:3px solid var(--chili);border-radius:22px;box-shadow:6px 6px 0 var(--chili);padding:26px 24px;margin:34px 0 0;position:relative}
+.panel h3{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--chili);font-size:clamp(30px,5vw,44px);margin:0 0 12px;line-height:1}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--display);font-size:22px;background:var(--chili);color:var(--cream);border-radius:50%;width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.store{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.store span{font-family:var(--display);text-transform:uppercase;font-size:20px;background:var(--buttercup);color:var(--chili);border:3px solid var(--chili);
+  border-radius:14px;padding:8px 14px;letter-spacing:.03em}
+.note{font-size:15px;color:var(--oxblood);opacity:.9}
+.note a{color:var(--chili)}
+footer{background:var(--chili);color:var(--cream);text-align:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom));font-family:var(--label);
+  font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:40px}
+footer a{color:var(--buttercup)}
+@media (max-width:700px){
+  .bc-bar{padding:6px 12px;font-size:12px}.bc-bar span{display:none}.bc-bar b{font-size:15px}
+  header{padding-top:78px}
+  .stage{height:190px;margin-top:30px}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .card:last-child{grid-column:1/-1}
+  .card{padding:12px 8px 14px;border-radius:18px;box-shadow:4px 4px 0 var(--chili)}
+  .num{font-size:20px;top:12px;left:12px}.amt{font-size:16px;padding:6px 8px 7px;top:9px;right:9px}
+  .card h2{font-size:20px}.card p{font-size:11px}.card p.th{font-size:15px}
+}
+.dish{margin-top:22px}
+.phase+.phase{margin-top:18px}
+.phase h4{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:17px;color:var(--oxblood);margin:0 0 10px;border-bottom:2px dashed rgba(200,52,10,.45);padding-bottom:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;margin:0 0 20px;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.legend i{font-style:normal;display:inline-block;font-family:var(--display);font-size:15px;padding:4px 9px;border-radius:9px;margin-right:6px;background:var(--chili);color:var(--cream)}
+.legend i.est{background:var(--buttercup);color:var(--chili);border:2px dashed var(--chili)}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+.hero-dish{display:block;width:min(760px,100%);height:auto;margin:10px auto 0;filter:drop-shadow(6px 8px 0 rgba(143,26,0,.22))}
+.timer{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 2px}
+.timer span{font-family:var(--display);text-transform:uppercase;font-size:18px;background:var(--chili);color:var(--cream);border-radius:12px;padding:6px 12px;letter-spacing:.03em}
+.timer span.est{background:var(--buttercup);color:var(--chili);border:2px dashed var(--chili)}
+
+h1{font-size:clamp(52px,15vw,180px)}
+.hero-dish{display:block;width:min(820px,100%);height:auto;margin:10px auto 0;filter:drop-shadow(6px 8px 0 rgba(143,26,0,.22))}
+.sec{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--chili);font-size:clamp(34px,6vw,56px);line-height:1;margin:44px 0 6px;text-align:center;
+  text-shadow:3px 3px 0 var(--oxblood)}
+.sec-sub{text-align:center;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px;margin:0 0 20px}
+.why{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:w}
+.why li{counter-increment:w;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.why li::before{content:counter(w);font-family:var(--display);font-size:22px;background:var(--oxblood);color:var(--buttercup);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.why b.k{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--chili);font-size:21px;letter-spacing:.02em;display:block;line-height:1.1;margin-bottom:2px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;margin:8px 0 14px;font-size:16px;background:#fff8e6;border:3px solid var(--chili);border-radius:16px;overflow:hidden}
+.tbl th{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;background:var(--chili);color:var(--cream);text-align:left;padding:9px 10px}
+.tbl td{padding:9px 10px;border-top:2px dashed rgba(200,52,10,.3);vertical-align:top}
+.tbl td:first-child{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:14px;color:var(--chili);white-space:nowrap}
+.tbl tr.on td{background:var(--buttercup)}
+.tip{display:inline-block;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12px;background:var(--buttercup);color:var(--chili);border:2px dashed var(--chili);border-radius:8px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.tips{margin:6px 0 0;padding-left:0;list-style:none;display:grid;gap:9px}
+.src{margin:6px 0 0;padding-left:20px;font-size:15px}.src li{margin:3px 0}.src a{color:var(--chili)}
+.card[data-k=cut] .stage img{width:100%;max-width:100%;height:auto;align-self:center}
+.th-i{font-family:Kanit,sans-serif;font-weight:500;letter-spacing:0;text-transform:none}
+@media (max-width:700px){.card:last-child:nth-child(even){grid-column:auto}.tbl{font-size:14px}.tbl td,.tbl th{padding:7px 6px}.tbl td:first-child{white-space:normal;font-size:12px}.why b.k{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="bc-bar"><a href="/">← Buttercup.nu</a><span>Kök · rätt</span><b>Plan B(lommeröd)</b></div>
+
+<header>
+  <p class="eyebrow">Isan · drinking food · <span class="th-i" lang="th">ซี่โครงหมูใต้น้ำ</span></p>
+  <h1><span class="row">MOO FAKKIN</span><span class="row">TAI NAM</span></h1>
+  <p class="recipe">REVBEN UNDER VATTEN</p>
+  <p class="sub">Grovstött pasta · isbunke som lock · egen saft · dill &amp; vårlök</p>
+  <span class="badge">4 personer · ca 1 ½ h</span>
+  <img class="hero-dish" src="img/serve.webp" alt="Skål med braserade fläskrevben i röd-orange spad, vänd med dill, vårlök och basilikablad, bredvid en korg klibbris" width="1400" height="686">
+</header>
+
+<main>
+  <p class="legend"><span><i class="est">~1,2 kg</i>Reelen anger inga mängder. Allt är vår uppskattning</span></p>
+
+  <h2 class="sec">Råvaror</h2>
+  <p class="sec-sub">4 personer, med klibbris</p>
+  <ul class="grid" id="g-ing"></ul>
+
+  <section class="panel">
+    <h3>Tekniken: motsatsen till ångkokning</h3>
+    <p><span class="th-i" lang="th">ใต้น้ำ</span> (tai naam) betyder ”under vatten”. Revbenen ligger alltså inte <i>i</i> vatten. De ligger i en torr gryta, och ovanpå grytan står en bunke full med is och kallt vatten som lock. Thailändska recept kallar upplägget ibland för <i>gryta på gryta</i>.</p>
+    <ol class="why">
+      <li><div><b class="k">Ingen vätska i grytan</b>Du häller inte i något vatten. Det enda som finns är revbenen, pastan och en skvätt olja.</div></li>
+      <li><div><b class="k">Värmen underifrån driver ut saft</b>När köttet och pastan blir varma börjar de släppa vätska, och den förångas.</div></li>
+      <li><div><b class="k">Den kalla bunken fångar ångan</b>Ångan slår i den iskalla botten på bunken och blir till droppar igen.</div></li>
+      <li><div><b class="k">Dropparna regnar tillbaka</b>Vätskan droppar ner på revbenen och öser dem hela tiden. Inget kokar bort, så saften blir koncentrerad och full av smak från pastan.</div></li>
+      <li><div><b class="k">Byt vattnet när det blir varmt</b>En ljummen bunke kondenserar sämre. När isen har smält och vattnet börjar bli varmt häller du ut det och fyller på kallt igen.</div></li>
+    </ol>
+    <p class="note">Vid vanlig ångkokning ligger vattnet under maten och ångan från vattnet tillagar den. Här är det tvärtom: vattnet ligger ovanpå, och ångan kommer från maten själv. Resultatet är mört kött i en liten mängd mustigt, röd-orange spad.</p>
+  </section>
+
+  <section class="panel">
+    <h3>Skär grovt, stöt grovt</h3>
+    <p>Pastan ska ha <b>synliga bitar</b>. Den ska inte bli slät. Du äter bitarna tillsammans med köttet, så skär dem redan på brädan i den form du vill ha dem i grytan.</p>
+    <table class="tbl">
+      <thead><tr><th></th><th>Slät currypasta (t.ex. röd curry)</th><th>Pastan här</th></tr></thead>
+      <tbody>
+        <tr><td>Citrongräs</td><td>Finhackas eller rivs för att försvinna helt i pastan</td><td><b>Tunna ringar</b>, 1–2 mm, så att de blir möra och går att äta</td></tr>
+        <tr><td>Galangal</td><td>Finhackad, stöts länge</td><td><b>Tunna skivor</b> tvärs över fibrerna</td></tr>
+        <tr><td>Schalottenlök, vitlök</td><td>Finhackade</td><td><b>Halverade lökar, hela klyftor</b>. Morteln krossar dem</td></tr>
+        <tr><td>Chili</td><td>Mest torkad chili, blötlagd och stött till mos</td><td><b>Färsk grön och röd i 1 cm bitar</b> plus några torkade som bara smulas sönder</td></tr>
+        <tr class="on"><td>Mortel</td><td>Länge, tills allt är en jämn pasta</td><td><b>Ett par minuter</b>. Sluta när allt är krossat men fortfarande har form</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Det hårda och torra går först i morteln: torkad chili och salt, sedan galangal och citrongräs, sist det saftiga (lök, vitlök, färsk chili). Saltet hjälper till att bryta ner fibrerna.</p>
+  </section>
+
+  <h2 class="sec">Sju steg</h2>
+  <p class="sec-sub">Skär → stöt → marinera → isbunke → kondens → egen saft → örter</p>
+  <ul class="grid" id="g-step"></ul>
+
+  <section class="panel dish">
+    <h3>Så gör du</h3>
+    <div class="phase"><h4>1 · Förbered</h4>
+      <ol class="steps">
+        <li><div>Be butiken såga <b>spareribsen</b> i 4–5 cm breda remsor tvärs över benen. Skär sedan mellan benen till små bitar med ett ben i varje. Färdigskurna ”korta revben” eller riblets funkar också.</div></li>
+        <li><div>Skär <b>citrongräset</b> i tunna ringar. Använd den nedre, ljusa delen och skala bort det sega yttersta bladet. Skiva <b>galangalen</b> tunt, halvera <b>schalottenlöken</b>, skala <b>vitlöken</b> och skär den <b>färska chilin</b> i ungefär 1 cm bitar. Strimla <b>limebladen</b> tunt och spara en näve till slutet.</div></li>
+      </ol></div>
+    <div class="phase"><h4>2 · Mortel &amp; marinad</h4>
+      <ol class="steps">
+        <li><div>Stöt den <b>torkade chilin</b> med <b>saltet</b> tills den smular sig. Lägg i galangal och citrongräs och stöt en stund. Lägg sist i lök, vitlök, färsk chili och lite limeblad och stöt bara tills allt är krossat. Pastan ska vara <b>grov</b>.</div></li>
+        <li><div><div class="timer"><span class="est">~30–60 min</span></div>Lägg revbenen i en påse eller skål med pastan, <b>fisksåsen</b> och <b>sockret</b>. Massera in pastan ordentligt så att varje bit blir täckt. Låt dem ligga i rumstemperatur medan du tar fram grytan och isen.</div></li>
+      </ol></div>
+    <div class="phase"><h4>3 · Under vatten</h4>
+      <ol class="steps">
+        <li><div><div class="timer"><span class="est">medelvärme</span><span class="est">~5–8 min</span></div>Värm <b>oljan</b> i en tjockbottnad gryta, gärna emaljerad gjutjärn. Lägg i revbenen med all pasta och fräs dem tills pastan doftar och köttet har tagit lite färg. Vänd dem några gånger så att pastan inte bränns.</div></li>
+        <li><div><div class="timer"><span class="est">låg värme</span><span class="est">~15 min</span></div>Sänk värmen. Ställ en <b>rostfri bunke</b> som är lite större än grytans öppning ovanpå, så att den sluter tätt. Fyll den med <b>is och kallt vatten</b>. Häll inget vatten i grytan.</div></li>
+        <li><div><div class="timer"><span class="est">~15 min till</span></div>Lyft bunken försiktigt och rakt upp. Dropparna under den ska falla tillbaka ner i grytan, och ångan är het. Vänd revbenen och skrapa botten. Häll ut det ljumma vattnet, fyll på ny is och nytt kallt vatten och ställ tillbaka bunken.</div></li>
+        <li><div><div class="timer"><span class="est">~30–45 min totalt</span></div>Känn på köttet. Det ska vara mört men sitta kvar lite på benet. Behöver det mer tid kör du en runda till med nytt isvatten. Ta sedan av bunken och låt spadet koka ihop några minuter. Smaka av med fisksås, salt och socker.</div></li>
+      </ol></div>
+    <div class="phase"><h4>4 · Avsluta</h4>
+      <ol class="steps">
+        <li><div>Stäng av värmen. Lägg en stor hög <b>dill</b>, <b>vårlök</b> och <b>basilikablad</b> ovanpå och vänd ner dem tills de precis har mjuknat. Det ser ut som för mycket, men örterna sjunker ihop.</div></li>
+        <li><div>Servera i en skål, med spadet över, med <b>klibbris</b> att doppa i saften.</div></li>
+      </ol></div>
+  </section>
+
+  <section class="panel">
+    <h3>Örterna</h3>
+    <p>I reelen vänds en stor näve örter ner på slutet. Vi har tittat igenom bildrutorna. <b>Dill</b> (<span class="th-i" lang="th">ผักชีลาว</span>, ”laotisk koriander”) och <b>vårlök</b> (<span class="th-i" lang="th">ต้นหอม</span>) syns tydligt. De breda, ljusgröna och släta bladen med gröna stjälkar ser ut som <b>citronbasilika / maenglak</b> (<span class="th-i" lang="th">แมงลัก</span>). Det har vi inte kunnat bekräfta, och reelen säger inget om det. Dill, vårlök och maenglak är en klassisk kombination i Isan-köket.</p>
+    <p class="note">Thailändska recept på samma rätt varierar örterna. Vanligt är <b>HOLY BASIL</b> (<span class="th-i" lang="th">กะเพรา</span>), horapha (<span class="th-i" lang="th">โหระพา</span>), koriander, sågtandskoriander (<span class="th-i" lang="th">ผักชีฝรั่ง</span>) och limeblad. Hittar du inte maenglak kan du ta något av dem.</p>
+  </section>
+
+  <div class="two">
+    <section class="panel">
+      <h3>Tips</h3>
+      <div class="store"><span>Emaljerad gryta</span><span>Rostfri bunke</span><span>Granitmortel</span></div>
+      <p class="note">Allt märkt <span class="tip">Tips</span> är våra egna tillägg och uppskattningar. Reelen visar tekniken men anger inga mängder eller tider.</p>
+      <ul class="tips">
+        <li><span class="tip">Tips</span>Bunken ska vara <b>bredare än grytans öppning</b> och vila på kanten runt om. Läcker det mycket ånga fungerar inte tekniken.</li>
+        <li><span class="tip">Tips</span>En nypa salt i isvattnet gör att det håller sig kallt lite längre.</li>
+        <li><span class="tip">Tips</span>Vill du ha det mer <i>nua</i>, alltså djupt och funkigt, ersätter du en del av fisksåsen med 1–2 msk <b>padaek</b> (<span class="th-i" lang="th">น้ำปลาร้า</span>, fermenterad fisksås). Det är vanligt i Isan.</li>
+        <li><span class="tip">Tips</span>Andy Rickers version har också färsk gurkmeja, korianderrot och svartpepparkorn i pastan. De passar bra här.</li>
+        <li><span class="tip">Tips</span>Bränner det i botten är värmen för hög eller grytan för tunn. Sänk värmen och skrapa loss det som fastnat med lite av kondensvattnet.</li>
+        <li><span class="tip">Tips</span>Samma metod funkar med kyckling på ben, då heter rätten <span class="th-i" lang="th">ไก่ใต้น้ำ</span> (gai tai naam). Den är den vanligaste versionen i Thailand.</li>
+        <li><span class="tip">Tips</span>Klibbris: blötlägg 4 dl riset i minst 4 timmar eller över natten och ånga det sedan i 20–25 minuter.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h3>Om receptet</h3>
+      <p class="note">Inspiration: <a href="https://www.instagram.com/reel/Dg_pjsHh32E/">Derek Lucci (@makebistro) på Instagram</a>, ”ซี่โครงหมูใต้น้ำ”, #makebistro. Från reelen kommer råvarorna, den grova skärningen och tekniken med isbunken som lock.
+        Rätten är hemmamat och dryckesmat, <i>kap klaem</i> (<span class="th-i" lang="th">กับแกล้ม</span>), från Isan i nordöstra Thailand. Andy Ricker tar med den i boken <i>The Drinking Food of Thailand</i>. <b>Mängder och tider är våra egna uppskattningar.</b> De är avstämda mot källorna nedan och skalade till 4 personer. Texten är skriven med egna ord. Illustrationerna är tecknade med gpt-image.</p>
+      <ul class="src">
+        <li><a href="https://www.instagram.com/reel/Dg_pjsHh32E/">Derek Lucci / makebistro: reelen</a></li>
+        <li><a href="https://www.foodnetwork.com/fnk/recipes/thai-pork-ribs-sii-khrong-muu-tai-naam-7151569">Andy Ricker: Sii Khrong Muu Tai Naam (Food Network)</a></li>
+        <li><a href="https://krua.co/recipe/kai-tai-nam">krua.co: ไก่ใต้น้ำ</a></li>
+        <li><a href="https://pantip.com/topic/40740058">Pantip: หมูใต้น้ำ</a></li>
+        <li><a href="https://food.trueid.net/detail/aB4oJ4GbY14g">TrueID: ซี่โครงหมูใต้น้ำ</a></li>
+        <li><a href="https://cooking.kapook.com/view216780.html">Kapook: ไก่ใต้น้ำ</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>Moo fakkin tai nam · <a href="/raksocktail/">shrimp fakkin cocktail</a> · <a href="/gaikrajok/">gai fakkin krajok</a> · <a href="/saephaeng/">saep fakkin nuea</a> · <a href="/">buttercup.nu</a></footer>
+
+<script>
+const ING=[
+  ["ribs","Fläskrevben","Spareribs i 4–5 cm bitar","~1,2 kg",true,"ซี่โครงหมู"],
+  ["lemongrass","Citrongräs","Tunna ringar","~3 st",true,"ตะไคร้"],
+  ["galangal","Galangal","Tunna skivor","~4 cm",true,"ข่า"],
+  ["shallot","Schalottenlök","Halverade","~5 små",true,"หอมแดง"],
+  ["garlic","Vitlök","Skalad, krossas i morteln","~8 klyftor",true,"กระเทียม"],
+  ["chili","Färsk chili","Grön + röd, 1 cm bitar","~6 st",true,"พริกขี้หนู"],
+  ["driedchili","Torkad chili","Hel, smulas i morteln","~6 st",true,"พริกแห้ง"],
+  ["kaffirlime","Limeblad","Kaffirlime, strimlade","~6 st",true,"ใบมะกรูด"],
+  ["salt","Salt","Till morteln + efter smak","~1 tsk",true,"เกลือ"],
+  ["fish","Fisksås","Marinad + efter smak","~1 ½ msk",true,"น้ำปลา"],
+  ["sugar","Socker","Rundar av","~1 tsk",true,"น้ำตาลทราย"],
+  ["oil","Olja","Neutral, till grytan","~1 msk",true,"น้ำมันพืช"],
+  ["ice","Is + kallt vatten","I bunken, byts minst en gång","~2 × 2 kg",true,"น้ำแข็ง"],
+  ["dill","Dill","Grovt plockad","~1 knippe",true,"ผักชีลาว"],
+  ["springonion","Vårlök","3–4 cm bitar","~4 st",true,"ต้นหอม"],
+  ["maenglak","Citronbasilika","Maenglak, hela blad","~1 näve",true,"ใบแมงลัก"],
+  ["stickyrice","Klibbris","Till servering","~4 dl",true,"ข้าวเหนียว"],
+];
+const STEP=[
+  ["cut","Skär grovt","Ringar, skivor, hela klyftor","",false,"หั่น"],
+  ["mortar","Stöt grovt","Synliga bitar, ingen slät pasta","",false,"ตำ"],
+  ["marinate","Massera in","Pasta + revben i påse","~30 min",true,"หมัก"],
+  ["potbowl","Is som lock","Låg värme under, is ovanpå","~2 × 15 min",true,"ใต้น้ำ"],
+  ["condense","Kondens","Ångan droppar tillbaka","",false,"ไอน้ำ"],
+  ["cooked","Egen saft","Mört kött, röd-orange spad","",false,"เปื่อย"],
+  ["herbs","Örter på slutet","Dill, vårlök, maenglak","",false,"ผัก"],
+];
+let n=0;
+[["g-ing",ING],["g-step",STEP]].forEach(([id,arr])=>{
+  const g=document.getElementById(id);
+  arr.forEach(([k,name,sub,amt,est,th],i)=>{
+    n++;
+    g.insertAdjacentHTML('beforeend',
+     `<li class="card" data-k="${k}">
+        <span class="num">${String(i+1).padStart(2,'0')}</span>
+        ${amt?`<span class="amt${est?' est':''}" title="${est?'Vår uppskattning, reelen anger ingen mängd':''}">${amt}</span>`:''}
+        <div class="stage">
+          <img src="img/${k}.webp" alt="${name}" width="520" height="780" loading="${n<6?'eager':'lazy'}">
+        </div>
+        <h2>${name}</h2><p>${sub}</p><p class="th" lang="th">${th}</p>
+      </li>`);
+  });
+});
+</script>
+</body>
+</html>
