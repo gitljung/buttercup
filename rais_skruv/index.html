@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RAIS 4″ foderskruv – offert OF5523 i 3D</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Interaktiv 3D-modell av 4″ rörskruv från RAIS AB (offert OF5523) för grisfoder ur storsäck: delar, priser, lutning och kapacitet.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="buttercup.nu">
+<meta property="og:title" content="RAIS 4″ foderskruv – offert OF5523 i 3D">
+<meta property="og:description" content="Storsäck → skruv → foderautomat. Delar, priser, lutning och kapacitet i kg/min.">
+<meta property="og:url" content="https://www.buttercup.nu/rais_skruv/">
+<meta property="og:image" content="https://www.buttercup.nu/rais_skruv/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fonts/0164e253be.css">
+<style>
+:root{--y:#FCC222;--chili:#C8340A;--cream:#FFF6DC;--ink:#2A1206}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--y);color:var(--ink);font-family:Barlow,Arial,sans-serif;overflow:hidden}
+.bc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;background:var(--chili);color:var(--cream);font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px;position:fixed;top:0;left:0;right:0;z-index:30;height:36px}
+.bc-bar a{color:var(--cream);text-decoration:none}
+#view{position:fixed;left:0;top:36px;right:380px;bottom:0}
+#view canvas{display:block}
+#lbl{position:absolute;inset:0;pointer-events:none}
+.tag{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;line-height:1.1;background:var(--cream);color:var(--ink);border:2px solid var(--ink);padding:3px 6px;border-radius:4px;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+.tag b{color:var(--chili)}
+.tag.ext{border-style:dashed;opacity:.92}
+.tag small{font-weight:600;opacity:.75}
+.dim{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;color:var(--ink);background:rgba(252,194,34,.85);padding:0 4px;border-radius:3px;white-space:nowrap}
+.dim.est{color:var(--chili)}
+#panel{position:fixed;top:36px;right:0;bottom:0;width:380px;background:var(--cream);border-left:3px solid var(--ink);overflow-y:auto;z-index:20;padding:14px 16px 40px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1;margin:2px 0 4px;color:var(--chili);text-transform:uppercase;letter-spacing:.01em}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:19px;margin:16px 0 6px;text-transform:uppercase;color:var(--ink)}
+.sub{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:15px;margin:0 0 8px}
+.tabs{display:flex;gap:4px;margin:10px 0 6px;position:sticky;top:-14px;background:var(--cream);padding:6px 0;z-index:2}
+.tabs button{flex:1;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;border:2px solid var(--ink);background:var(--cream);color:var(--ink);padding:6px 2px;border-radius:5px;cursor:pointer}
+.tabs button.on{background:var(--chili);color:var(--cream)}
+.pane{display:none}.pane.on{display:block}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+.row label{flex:0 0 132px;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:15px}
+.row input[type=range]{flex:1;accent-color:var(--chili);height:24px}
+.row output{flex:0 0 58px;text-align:right;font-family:"Barlow Condensed",sans-serif;font-weight:700}
+.row select{flex:1;font:inherit;padding:4px;border:2px solid var(--ink);border-radius:4px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:5px 9px;border-radius:16px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--y)}
+.chip.red{background:var(--chili);color:var(--cream)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-bottom:1px dashed rgba(42,18,6,.35);padding:4px 3px;vertical-align:top;text-align:left}
+th{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:13px}
+td.n{text-align:right;white-space:nowrap}
+.big{font-family:Anton,Impact,sans-serif;font-size:34px;color:var(--chili);line-height:1}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.kpi div{border:2px solid var(--ink);border-radius:6px;padding:6px 8px;background:#fff}
+.kpi span{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:13px;text-transform:uppercase}
+.kpi b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;color:var(--chili)}
+.note{font-size:12.5px;line-height:1.35;background:#fff;border:2px dashed var(--ink);border-radius:6px;padding:7px 9px;margin:8px 0}
+.warn{background:#ffe1d6;border:2px solid var(--chili);border-radius:6px;padding:6px 9px;font-size:13px;margin:6px 0}
+.formula{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#fff;border:1px solid var(--ink);padding:6px;border-radius:4px;overflow-x:auto;white-space:pre}
+.pill{display:inline-block;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;padding:1px 5px;border-radius:3px;margin-right:3px}
+.v{background:#2f7d32;color:#fff}.r{background:#3567a8;color:#fff}.a{background:var(--chili);color:#fff}
+ol,ul{padding-left:20px;font-size:13.5px;line-height:1.4}
+li{margin:4px 0}
+a{color:var(--chili)}
+#legend{position:fixed;left:10px;bottom:10px;z-index:15;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:13px;background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:4px 8px}
+@media (max-width:760px){
+  #view{right:0;bottom:46vh}
+  #panel{top:auto;left:0;width:auto;height:46vh;border-left:0;border-top:3px solid var(--ink);padding:8px 12px 30px}
+  h1{font-size:22px}
+  .sub{font-size:13px}
+  .tag{font-size:10px;padding:2px 4px;box-shadow:1px 1px 0 var(--ink)}
+  .dim{font-size:10px}
+  .row input[type=range]{height:30px}
+  .row select{font-size:16px}
+  #legend{display:none}
+  .tag .d,.tag small{display:none}
+  .bc-bar{font-size:12px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="bc-bar"><a href="/">← buttercup.nu</a><span>RAIS OF5523 · 4″ skruv</span></div>
+<div id="view"><div id="lbl"></div></div>
+<div id="legend">Röd text = uppskattat mått</div>
+<aside id="panel">
+  <h1>4″ foderskruv – RAIS</h1>
+  <p class="sub">Offert OF5523 · 17 dec 2026 · storsäck → skruv → foderautomat</p>
+  <div class="chips" id="chips">
+    <button class="chip red" data-act="explode">Sprängvy</button>
+    <button class="chip on" data-t="labels">Etiketter</button>
+    <button class="chip on" data-t="dims">Mått</button>
+    <button class="chip" data-t="cut">Snittvy</button>
+    <button class="chip on" data-t="run">Kör</button>
+    <button class="chip on" data-t="bag">Storsäck</button>
+  </div>
+  <div class="chips">
+    <button class="chip" data-v="over">Översikt</button>
+    <button class="chip" data-v="side">Sida</button>
+    <button class="chip" data-v="inlet">Inlopp</button>
+    <button class="chip" data-v="drive">Drivände</button>
+  </div>
+  <div class="tabs">
+    <button class="on" data-p="p-mod">Modell</button>
+    <button data-p="p-cap">Kapacitet</button>
+    <button data-p="p-fakta">Fakta</button>
+    <button data-p="p-q">Frågor</button>
+  </div>
+
+  <section class="pane on" id="p-mod">
+    <div class="row"><label>Lutning</label><input type="range" id="ang" min="0" max="45" step="1" value="15"><output id="ang_o"></output></div>
+    <div class="row"><label>Mellandel (0,5 m i offert)</label><input type="range" id="mid" min="0" max="3" step="0.5" value="0.5"><output id="mid_o"></output></div>
+    <div class="row"><label>Utlopp till</label><select id="target"><option value="auto">Foderautomat (~0,9 m hög)</option><option value="trag">Tråg på golvet</option></select></div>
+    <div class="row"><label>Storsäck</label><select id="bagkg"><option value="500">500 kg</option><option value="1000" selected>1000 kg</option></select></div>
+    <div id="warns"></div>
+    <h2>Offertens delar</h2>
+    <table id="bom"></table>
+    <div class="note"><span class="pill v">verifierat</span> = läst på raisab.se eller offerten. <span class="pill r">referens</span> = MAFA:s 102 mm-skruv (annan tillverkare, samma rörmått). <span class="pill a">uppskattat</span> = mitt antagande, fråga RAIS. Storsäck, ställning, foderautomat och upphängning ingår inte i offerten.</div>
+  </section>
+
+  <section class="pane" id="p-cap">
+    <div class="row"><label>Foder</label><select id="mat"><option value="pel">Grispellets (0,65 kg/l)</option><option value="mjol">Mjöl/krossat (0,50 kg/l)</option><option value="custom">Egen volymvikt</option></select></div>
+    <div class="row"><label>Volymvikt kg/l</label><input type="range" id="rho" min="0.40" max="0.80" step="0.01" value="0.65"><output id="rho_o"></output></div>
+    <div class="row"><label>Varvtal (offert 25)</label><input type="range" id="rpm" min="10" max="60" step="1" value="25"><output id="rpm_o"></output></div>
+    <div class="row"><label>Stigning inlopp <span style="color:var(--chili)">(uppsk.)</span></label><input type="range" id="pin" min="30" max="80" step="5" value="40"><output id="pin_o"></output></div>
+    <div class="row"><label>Fyllnadsgrad inlopp</label><input type="range" id="fill" min="0.4" max="1" step="0.05" value="0.85"><output id="fill_o"></output></div>
+    <div class="row"><label>Giva (kg)</label><input type="range" id="giva" min="5" max="100" step="5" value="30"><output id="giva_o"></output></div>
+    <div class="kpi">
+      <div><span>Kapacitet</span><b id="k_kgmin"></b></div>
+      <div><span>Per timme</span><b id="k_kgh"></b></div>
+      <div><span>Tid för giva</span><b id="k_giva"></b></div>
+      <div><span>Tömma storsäck</span><b id="k_bag"></b></div>
+    </div>
+    <div class="formula" id="formula"></div>
+    <div class="note" id="capnote"></div>
+  </section>
+
+  <section class="pane" id="p-fakta">
+    <h2>Vad är det?</h2>
+    <p style="font-size:13.5px;line-height:1.4">En 4″ <b>rörskruv</b> (Ø102 mm rör) med <b>ärtspiral</b>, byggd av tre färdiga sektioner: inlopp 1,5 m med S-kupa och halv stigning, 0,5 m mellandel och 1,0 m utloppsdel. Skruven <b>dras</b> från utloppsänden av en snäckväxelmotor 0,25 kW, 25 varv/min, enfas med startkondensator. Rör totalt <b>3,0 m</b>. RAIS säljer 4″-skruvar för foder, spannmål och pellets.</p>
+    <h2>Verifierat / referens / antaget</h2>
+    <table id="facts"></table>
+    <h2>Grisfoder ur storsäck</h2>
+    <ul>
+      <li><b>Pellets</b> rinner bra. Storsäckens pip Ø35–45 cm är mycket större än skruven behöver – brovalv är ovanligt.</li>
+      <li><b>Mjöl/krossat</b> kan bilda brovalv och "råtthål", särskilt fint malt, fett eller fuktigt foder (The Pig Site 2021). Räkna med att knacka/massera säcken eller sätta en vibrator/omrörare. MAFA säljer omrörare just för "svårflödande och klumpbildande material, pulver och egenproducerat foder" (0,37 kW, 11 rpm).</li>
+      <li><b>Halv stigning vid inloppet</b> är rätt val under en fylld kupa: den drar jämnt och begränsar hur mycket som går in, så resten av skruven (full stigning) går halvfull och lättare. MAFA gör samma sak ("reducerad stigning, normalt halv").</li>
+      <li><b>Fukt och damm</b>: MAFA:s motorer är IP55 och ska ha regnskydd, hållas fria från damm och <b>aldrig spolas med vatten</b>; snäckväxeln tål inte korrosiv miljö. Grisstall = ammoniak + fukt + högtryckstvätt → placera motorn utanför tvättzonen och fråga om IP-klass och rostskydd.</li>
+      <li><b>Enfasmotor + startkondensator</b>: ger extra startmoment, men startkondensatorn är gjord för korta starter. Undvik pulskörning (MAFA: "undvik pulskörning"). Kör en hel giva per start.</li>
+      <li><b>Dosering</b>: enklast med tidsstyrning. Kör skruven i 1 minut, väg fodret → kg/min. Sedan timer (tidrelä/veckour) som styr en kontaktor med motorskydd. Elen ska kopplas av behörig elinstallatör, med låsbar arbetsbrytare vid motorn och nödstopp (MAFA, SS-EN 60204-1).</li>
+      <li><b>Säkerhet</b>: Öppna in-/utlopp ska skyddas enligt SS-EN ISO 13857. Öppning &gt;120 mm kräver minst 1200 mm rör/slang innan spiralen; &lt;120 mm minst 850 mm (MAFA). S-kupan är öppen när säcken är borta → galler med små maskor som inte kan tas bort utan verktyg. Grisarna får inte nå varken inlopp, utlopp eller drivänden.</li>
+    </ul>
+    <h2>Pris mot andra</h2>
+    <table id="prices"></table>
+    <p style="font-size:12px">Källor: <a href="https://raisab.se/produkter/motorer-skruvar/rorskruvar/" target="_blank" rel="noopener">raisab.se rörskruvar</a> · <a href="https://raisab.se/produkt/motorer-med-vaxellada/" target="_blank" rel="noopener">raisab.se snäckväxelmotorer</a> · <a href="https://furab.se/produkt-kategori/reservdelar/rorskruv/rorskruv-4-tum-o102mm/" target="_blank" rel="noopener">Furab 4″ (Ø102)</a> · <a href="https://mafa.se/app/uploads/2025/10/100-62-se_manual_102_152-mm_rev3.pdf" target="_blank" rel="noopener">MAFA manual 102–152 mm</a> · <a href="https://www.mafa.se/app/uploads/2025/10/omrorare_pds_sv.pdf" target="_blank" rel="noopener">MAFA omrörare</a> · <a href="https://www.thepigsite.com/articles/overcoming-bridging-issues-in-bulk-feed-bins" target="_blank" rel="noopener">The Pig Site: bridging</a> · <a href="https://sagmoto-trucks.com/blog/e3-max-feed-bulk-transport-application.html" target="_blank" rel="noopener">volymvikt grispellets 0,55–0,70</a> · <a href="https://www.bevi.se/om-oss/kunskapsbanken/tumregler-for-dimensionering-av-driftkondensatorer-och-startkondensatorer" target="_blank" rel="noopener">Bevi kondensatorer</a></p>
+  </section>
+
+  <section class="pane" id="p-q">
+    <h2>Frågor till Patrik Bergqvist</h2>
+    <p style="font-size:12.5px">RAIS AB, 0512-301700, info@raisab.com</p>
+    <ol id="questions"></ol>
+  </section>
+</aside>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+
+// ---------- data ----------
+const OFFER = [
+  {id:'314609HS', name:'Ärt 4″ förlängning inlopp S-kupa #300 halvstig', web:'1,5 m inlopp, S-kupa #300, halv stigning, ärtspiral', pris:3525, webb:3468},
+  {id:'314601',   name:'Ärt 4″ förlängning 0,5 m', web:'50 cm förlängning, ärtspiral', pris:1068, webb:1068},
+  {id:'314607F',  name:'Ärt 4″ förlängning 1,0 m utlopp', web:'1 m utlopp, ärtspiral', pris:1100, webb:1087},
+  {id:'930106F',  name:'Snäckväxel 0,25 kW 25 rpm 50vxl (enfas) inkl startkonden', web:'finns ej i webbshoppen', pris:9172, webb:null},
+  {id:'314687',   name:'Drivaxel 4″ 50växel inkl bult', web:'Drivaxel 4″ 50växel inkl bult', pris:1003, webb:1003},
+];
+const kr = n => n==null?'–':n.toLocaleString('sv-SE')+' kr';
+
+// mm-mått. src: v = verifierat, r = referens (MAFA 102), a = antaget
+const D = {
+  tubeOD:{v:102,s:'v'}, wall:{v:1.5,s:'a'}, spiralOD:{v:88,s:'r'}, core:{v:24,s:'r'},
+  pitchFull:{v:80,s:'r'}, halfLen:{v:500,s:'a'}, sleeveL:{v:120,s:'a'},
+  inletL:{v:1500,s:'v'}, outletL:{v:1000,s:'v'},
+  kupaBot:{v:300,s:'a'}, kupaTop:{v:520,s:'a'}, kupaH:{v:330,s:'a'}, outletD:{v:160,s:'r'},
+};
+
+// ---------- params ----------
+const P = {ang:15, mid:0.5, target:'auto', bagkg:1000, rho:0.65, mat:'pel', rpm:25, pin:40, fill:0.85, giva:30,
+  labels:true, dims:true, cut:false, run:true, bag:true, explode:0, explodeT:0, timeScale:6};
+window.__P = P;
+
+// ---------- three setup ----------
+const view = document.getElementById('view'), lblEl = document.getElementById('lbl');
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.localClippingEnabled = true;
+renderer.shadowMap.enabled = true;
+view.prepend(renderer.domElement);
+const css = new CSS2DRenderer({element:lblEl});
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xFCC222);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 100);
+camera.position.set(2.2, 2.6, 5.4);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(1.6, 1.0, 0); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xfff6dc, 0x8a6a20, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(3,6,4); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-4,right:6,top:5,bottom:-3});
+scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(14,10), new THREE.MeshStandardMaterial({color:0xd9a91a, roughness:1}));
+floor.rotation.x = -Math.PI/2; floor.position.set(1.5,0,0); floor.receiveShadow = true; scene.add(floor);
+const grid = new THREE.GridHelper(10, 20, 0x2A1206, 0x2A1206); grid.material.opacity=.12; grid.material.transparent=true; grid.position.set(1.5,0.001,0); scene.add(grid);
+
+const clipPlane = new THREE.Plane(new THREE.Vector3(0,0,-1), 0);
+const M = {
+  galv: new THREE.MeshStandardMaterial({color:0xc9ced3, metalness:.35, roughness:.45, transparent:true, opacity:.32, side:THREE.DoubleSide, depthWrite:false}),
+  galvS: new THREE.MeshStandardMaterial({color:0xb8bec4, metalness:.35, roughness:.5, side:THREE.DoubleSide}),
+  spiral: new THREE.MeshStandardMaterial({color:0x7d858c, metalness:.5, roughness:.35, side:THREE.DoubleSide}),
+  half: new THREE.MeshStandardMaterial({color:0xC8340A, metalness:.3, roughness:.45, side:THREE.DoubleSide}),
+  steel: new THREE.MeshStandardMaterial({color:0x5b6168, metalness:.5, roughness:.4}),
+  motor: new THREE.MeshStandardMaterial({color:0x2c5d8f, metalness:.3, roughness:.5}),
+  gear: new THREE.MeshStandardMaterial({color:0x8d969e, metalness:.4, roughness:.45}),
+  cap: new THREE.MeshStandardMaterial({color:0x222222, roughness:.7}),
+  frame: new THREE.MeshStandardMaterial({color:0x2A1206, roughness:.7}),
+  bag: new THREE.MeshStandardMaterial({color:0xf3efe4, roughness:.95}),
+  feeder: new THREE.MeshStandardMaterial({color:0x9aa3a9, metalness:.4, roughness:.5, side:THREE.DoubleSide}),
+  pellet: new THREE.MeshStandardMaterial({color:0x8a5a2b, roughness:.9}),
+};
+const clipMats = [M.galv, M.galvS];
+
+// ---------- helpers ----------
+const mm = v => v/1000;
+function mesh(g, m, parent){ const o = new THREE.Mesh(g,m); o.castShadow = true; o.receiveShadow = true; parent && parent.add(o); return o; }
+function tubeX(len, rOut, rIn, m, parent, seg=48){ // hollow tube along +x from 0..len
+  const shape = new THREE.Shape(); shape.absarc(0,0,rOut,0,Math.PI*2,false);
+  const hole = new THREE.Path(); hole.absarc(0,0,rIn,0,Math.PI*2,true); shape.holes.push(hole);
+  const g = new THREE.ExtrudeGeometry(shape,{depth:len, bevelEnabled:false, curveSegments:seg});
+  g.rotateY(Math.PI/2); // extrude along +x
+  return mesh(g, m, parent);
+}
+function cylX(len, r, m, parent, seg=24){ const g = new THREE.CylinderGeometry(r,r,len,seg); g.rotateZ(-Math.PI/2); g.translate(len/2,0,0); return mesh(g,m,parent); }
+function flight(x0, x1, pitchAt, rIn, rOut, th0){ // helix ribbon, returns {geo, th}
+  const pos=[], idx=[]; let th=th0, x=x0, i=0; const ds=0.003;
+  while(true){
+    pos.push(x, rIn*Math.cos(th), rIn*Math.sin(th), x, rOut*Math.cos(th), rOut*Math.sin(th));
+    if(i>0){ const a=(i-1)*2; idx.push(a,a+1,a+2, a+1,a+3,a+2); }
+    i++; if(x>=x1) break;
+    const step = Math.min(ds, x1-x); th += 2*Math.PI*step/pitchAt(x); x += step;
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
+  return {geo:g, th};
+}
+function label(html, cls, parent, pos, g2){ const d=document.createElement('div'); d.className=cls; d.innerHTML=html; const o=new CSS2DObject(d); o.position.copy(pos); o.userData.g2=g2||'labels'; parent.add(o); return o; }
+function line(pts, parent, color=0x2A1206){ const g=new THREE.BufferGeometry().setFromPoints(pts); const l=new THREE.Line(g,new THREE.LineBasicMaterial({color})); parent.add(l); return l; }
+function dimLine(a, b, off, txt, est, parent){ // a,b Vector3 in parent space, off = offset vector
+  const g = new THREE.Group(); g.userData.isDim = true; parent.add(g);
+  const a2=a.clone().add(off), b2=b.clone().add(off);
+  line([a,a2],g); line([b,b2],g); line([a2,b2],g);
+  const t = b2.clone().sub(a2).normalize().multiplyScalar(0.03), n = off.clone().normalize().multiplyScalar(0.03);
+  line([a2.clone().add(t).add(n), a2, a2.clone().add(t).sub(n)], g); line([b2.clone().sub(t).add(n), b2, b2.clone().sub(t).sub(n)], g);
+  label(txt + (est?' <small>uppskattat</small>':''), 'dim'+(est?' est':''), g, a2.clone().add(b2).multiplyScalar(.5), 'dims');
+  return g;
+}
+
+// ---------- model ----------
+let root = new THREE.Group(); scene.add(root);
+let parts = {}, pellets = null, G = {};
+function disposeAll(o){ o.traverse(c=>{ if(c.isCSS2DObject) c.element.remove(); if(c.geometry) c.geometry.dispose(); }); }
+
+function build(){
+  scene.remove(root); disposeAll(root); root = new THREE.Group(); scene.add(root); parts = {};
+  const ang = THREE.MathUtils.degToRad(P.ang);
+  const Lin = mm(D.inletL.v), Lmid = P.mid, Lout = mm(D.outletL.v), L = Lin+Lmid+Lout;
+  const rT = mm(D.tubeOD.v)/2, rTi = rT - mm(D.wall.v), rS = mm(D.spiralOD.v)/2, rC = mm(D.core.v)/2;
+  const h0 = 0.42; // inlet axis height (antaget)
+  const pFull = mm(D.pitchFull.v), pHalf = mm(P.pin), hl = mm(D.halfLen.v);
+  const kupaX = 0.32; // kupa centre from inlet end (antaget)
+  const pitchAt = x => (x < kupaX + hl/2 ? pHalf : pFull);
+  G = {ang, L, Lin, Lmid, Lout, rT, rS, rC, h0, kupaX, pitchAt, outX: L-0.14};
+
+  // screw frame: origin at inlet end on axis, x along screw, rotated by ang about z
+  const S = new THREE.Group(); S.position.set(0,h0,0); S.rotation.z = ang; root.add(S); G.S = S;
+  const sec = (key, x0, len, title, it, extra) => { // tube section
+    const g = new THREE.Group(); g.userData.ex = new THREE.Vector3(); S.add(g); parts[key]=g;
+    tubeX(len, rT, rTi, M.galv, g); return g; };
+  // sections + explode offsets (local x)
+  const gIn = sec('in',0,Lin); gIn.userData.exv = new THREE.Vector3(-0.35,0,0);
+  const gMid = sec('mid',0,Lmid); gMid.position.x = Lin; gMid.userData.exv = new THREE.Vector3(0,0,0);
+  const gOut = sec('out',0,Lout); gOut.position.x = Lin+Lmid; gOut.userData.exv = new THREE.Vector3(0.25,0,0);
+  if(Lmid===0) gMid.visible=false;
+
+  // couplings (skarvmanchett)
+  const sl = mm(D.sleeveL.v);
+  [[gIn,Lin],[gMid,Lmid]].forEach(([g,x],i)=>{ if(i===1 && Lmid===0) return; const c = tubeX(sl, rT+0.004, rT+0.0005, M.galvS, g); c.position.x = x - sl/2; c.userData.cl=1; });
+  // spirals (rotor per section; rotate together)
+  const rotors = [];
+  const mkRotor = (g, x0g, len, end) => { const r = new THREE.Group(); g.add(r); rotors.push(r);
+    // phase continuity: compute theta at x0g along whole screw
+    let th=0, x=0; while(x<x0g){ const s=Math.min(0.003,x0g-x); th+=2*Math.PI*s/pitchAt(x); x+=s; }
+    const xEnd = end ?? len;
+    if (x0g===0){ // split into half & full colour
+      const a = flight(0, Math.min(kupaX+hl/2,len), pitchAt, rC, rS, 0); mesh(a.geo, M.half, r);
+      const b = flight(kupaX+hl/2, xEnd, x=>pitchAt(x), rC, rS, a.th); b.geo.translate(0,0,0); mesh(b.geo, M.spiral, r);
+    } else {
+      const f = flight(0, xEnd, xx=>pitchAt(xx+x0g), rC, rS, th); mesh(f.geo, M.spiral, r);
+    }
+    cylX(len, rC, M.steel, r, 16);
+    return r; };
+  mkRotor(gIn, 0, Lin);
+  if(Lmid>0) mkRotor(gMid, Lin, Lmid);
+  const rOut = mkRotor(gOut, Lin+Lmid, Lout, Lout-0.22);
+  // kicker paddle at outlet
+  const kick = mesh(new THREE.BoxGeometry(0.07,0.006,rS*1.8), M.spiral, rOut); kick.position.set(Lout-0.14,0,0);
+  G.rotors = rotors;
+
+  // inlet end bearing plate
+  const eb = cylX(0.012, rT+0.012, M.steel, gIn); eb.position.x = -0.012;
+  const ebb = cylX(0.04, 0.03, M.steel, gIn); ebb.position.x = -0.05;
+
+  // outlet: hole underside + spout down (world vertical) - drawn in section frame then counter-rotated
+  const spout = new THREE.Group(); spout.position.set(Lout-0.14, 0, 0); spout.rotation.z = -ang; gOut.add(spout);
+  const rO = mm(D.outletD.v)/2;
+  const sp = new THREE.Mesh(new THREE.CylinderGeometry(rO, rO, 0.18, 32, 1, true), M.galvS); sp.position.y = -0.09 - rT*0.6; spout.add(sp); sp.castShadow=true;
+  const sc = new THREE.Mesh(new THREE.CylinderGeometry(rO+0.006, rO+0.006, 0.02, 32, 1, true), M.steel); sc.position.y = -0.17-rT*0.6; spout.add(sc);
+  G.spoutY = -0.18 - rT*0.6;
+
+  // drive: drivaxel + gearbox + motor + capacitor
+  const drive = new THREE.Group(); drive.position.x = Lout; gOut.add(drive); parts.drive = drive; drive.userData.exv = new THREE.Vector3(0.5,0,0);
+  const axle = new THREE.Group(); axle.position.x = Lout; gOut.add(axle); parts.axle = axle; axle.userData.exv = new THREE.Vector3(0.36,0,0);
+  cylX(0.17, 0.0125, M.steel, axle, 16).position.x = -0.07;  // drivaxel Ø25 (uppskattat)
+  const fl = cylX(0.008, rT+0.02, M.steel, drive); fl.position.x = 0.0;
+  const gb = mesh(new THREE.BoxGeometry(0.085, 0.14, 0.12), M.gear, drive); gb.position.set(0.055, 0.0, 0);
+  const gbc = mesh(new THREE.CylinderGeometry(0.06,0.06,0.09,32), M.gear, drive); gbc.rotation.z=Math.PI/2; gbc.position.set(0.055,0.03,0);
+  const mo = new THREE.Group(); mo.position.set(0.055, 0.06, -0.06); drive.add(mo); // motor axis along -z
+  const mb = mesh(new THREE.CylinderGeometry(0.068,0.068,0.20,32), M.motor, mo); mb.rotation.x = Math.PI/2; mb.position.z = -0.12;
+  for(let k=0;k<10;k++){ const fin=mesh(new THREE.BoxGeometry(0.004,0.145,0.18), M.motor, mo); fin.position.z=-0.12; fin.rotation.z = k*Math.PI/10; }
+  const fan = mesh(new THREE.CylinderGeometry(0.07,0.07,0.06,32), M.gear, mo); fan.rotation.x=Math.PI/2; fan.position.z=-0.25;
+  const cb = mesh(new THREE.BoxGeometry(0.08,0.05,0.09), M.motor, mo); cb.position.set(0,0.085,-0.11);
+  const cap = mesh(new THREE.CylinderGeometry(0.022,0.022,0.08,20), M.cap, mo); cap.rotation.z=Math.PI/2; cap.position.set(0,0.125,-0.11);
+  G.motorWorld = ()=>{ const v=new THREE.Vector3(); mb.getWorldPosition(v); return v; };
+
+  // ---------- world-vertical items: kupa, bag stand, feeder ----------
+  S.updateMatrixWorld(true);
+  const kupaW = S.localToWorld(new THREE.Vector3(kupaX, 0, 0));
+  const kb = mm(D.kupaBot.v), kt = mm(D.kupaTop.v), kh = mm(D.kupaH.v);
+  const kupa = new THREE.Group(); kupa.position.copy(kupaW); root.add(kupa); parts.kupa = kupa; kupa.userData.exv = new THREE.Vector3(0,0.35,0);
+  const kg = new THREE.CylinderGeometry(kt/Math.SQRT2, kb/Math.SQRT2, kh, 4, 1, true); kg.rotateY(Math.PI/4);
+  const kmesh = mesh(kg, M.galvS, kupa); kmesh.position.y = rT*0.7 + kh/2;
+  const rim = mesh(new THREE.BoxGeometry(kt+0.03,0.02,kt+0.03), M.steel, kupa); rim.position.y = rT*0.7+kh; rim.material = M.steel;
+  const rimHole = mesh(new THREE.BoxGeometry(kt-0.01,0.022,kt-0.01), new THREE.MeshBasicMaterial({color:0x3a2a10}), kupa); rimHole.position.y = rT*0.7+kh+0.001;
+  // galler
+  const gr = new THREE.Group(); gr.position.y = rT*0.7+kh-0.03; kupa.add(gr);
+  for(let i=-6;i<=6;i++){ mesh(new THREE.BoxGeometry(0.004,0.004,kt*0.9), M.steel, gr).position.x = i*kt/14; mesh(new THREE.BoxGeometry(kt*0.9,0.004,0.004), M.steel, gr).position.z = i*kt/14; }
+  G.kupaTopY = kupaW.y + rT*0.7 + kh; G.kupaWx = kupaW.x;
+
+  // big bag + stand (not in offer)
+  const bagG = new THREE.Group(); root.add(bagG); parts.bag = bagG; bagG.userData.exv = new THREE.Vector3(0,0.75,0); bagG.userData.isBag = true;
+  const bagVol = P.bagkg / (P.rho*1000); // m3
+  const bw = 0.9, bh = Math.min(1.6, Math.max(0.7, bagVol/(bw*bw*0.92)));
+  const spoutL = 0.35, spoutD = 0.40;
+  const bagBot = G.kupaTopY + spoutL;
+  bagG.position.set(kupaW.x, 0, 0);
+  const sgeo = new THREE.CylinderGeometry(spoutD/2*0.55, spoutD/2*0.45, spoutL+0.05, 24); const spm = mesh(sgeo, M.bag, bagG); spm.position.y = G.kupaTopY + spoutL/2 - 0.02;
+  const cone = mesh(new THREE.CylinderGeometry(bw*0.62, spoutD/2*0.6, 0.18, 4), M.bag, bagG); cone.rotation.y=Math.PI/4; cone.position.y = bagBot+0.09;
+  const body = mesh(new THREE.BoxGeometry(bw, bh, bw), M.bag, bagG); body.position.y = bagBot + 0.18 + bh/2;
+  const topY = bagBot + 0.18 + bh;
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{ const lp = mesh(new THREE.TorusGeometry(0.08,0.012,6,16,Math.PI), M.bag, bagG); lp.position.set(sx*bw*0.42, topY, sz*bw*0.42); lp.rotation.y = sx*sz>0?Math.PI/4:-Math.PI/4; });
+  const fH = topY + 0.25, fW = bw + 0.25;
+  const stand = new THREE.Group(); root.add(stand); stand.position.set(kupaW.x,0,0); parts.stand = stand; stand.userData.isBag = true;
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{ mesh(new THREE.BoxGeometry(0.06,fH,0.06), M.frame, stand).position.set(sx*fW/2, fH/2, sz*fW/2); });
+  [[0,-1],[0,1]].forEach(([_,sz])=>{ mesh(new THREE.BoxGeometry(fW+0.06,0.06,0.06), M.frame, stand).position.set(0,fH,sz*fW/2); });
+  [[-1],[1]].forEach(([sx])=>{ mesh(new THREE.BoxGeometry(0.06,0.06,fW+0.06), M.frame, stand).position.set(sx*fW/2,fH,0); });
+  [[-1],[1]].forEach(([sx])=>{ mesh(new THREE.BoxGeometry(0.05,0.05,fW), M.frame, stand).position.set(sx*fW/2,0.35,0); });
+  G.standH = fH; G.bagH = bh;
+
+  // feeder / trough
+  const outW = S.localToWorld(new THREE.Vector3(G.outX, 0, 0));
+  const fd = new THREE.Group(); fd.position.set(outW.x, 0, 0); root.add(fd); parts.feeder = fd;
+  let fTop;
+  if(P.target==='auto'){
+    fTop = 0.9;
+    const hop = mesh(new THREE.CylinderGeometry(0.42,0.20,0.55,4,1,true), M.feeder, fd); hop.rotation.y=Math.PI/4; hop.position.y = 0.9-0.275;
+    const base = mesh(new THREE.BoxGeometry(0.9,0.25,0.75), M.feeder, fd); base.position.y = 0.125;
+    const trough = mesh(new THREE.BoxGeometry(1.0,0.10,0.85), M.steel, fd); trough.position.y=0.05;
+  } else {
+    fTop = 0.22;
+    const tr = mesh(new THREE.BoxGeometry(1.2,0.22,0.45), M.feeder, fd); tr.position.y = 0.11;
+    const inn = mesh(new THREE.BoxGeometry(1.15,0.2,0.4), new THREE.MeshStandardMaterial({color:0x6b4a1e}), fd); inn.position.y = 0.125;
+  }
+  G.fTop = fTop; G.outW = outW;
+  const dropTop = outW.y + G.spoutY;
+  if(dropTop > fTop + 0.02){ const dl = dropTop - fTop + 0.05; const dp = mesh(new THREE.CylinderGeometry(mm(D.outletD.v)/2-0.004, mm(D.outletD.v)/2-0.004, dl, 24, 1, true), M.galv, fd); dp.position.set(0, fTop + dl/2 - 0.05, 0); dp.userData.drop=1; }
+  G.dropTop = dropTop;
+
+  // supports (not in offer): leg at outlet
+  const leg = new THREE.Group(); root.add(leg); parts.legs = leg;
+  const mkLeg = (x)=>{ const w = S.localToWorld(new THREE.Vector3(x,-rT,0)); if (w.y < 0.08) return; const p = mesh(new THREE.BoxGeometry(0.04,w.y,0.04), M.frame, leg); p.position.set(w.x, w.y/2, -0.0); mesh(new THREE.BoxGeometry(0.2,0.01,0.2), M.frame, leg).position.set(w.x,0.005,0); };
+  mkLeg(Lin*0.85); mkLeg(L-0.4);
+
+  // ---------- labels ----------
+  const up = (x,y)=>new THREE.Vector3(x,y,0);
+  const tag = (o, html, ext)=>label(html, 'tag'+(ext?' ext':''), o.g, o.p);
+  tag({g:gIn,p:up(Lin*0.62,0.13)}, `<b>314609HS</b><span class=d> · inlopp 1,5 m, S-kupa #300, halv stigning</span><br>3 525 kr`);
+  if(Lmid>0) tag({g:gMid,p:up(Lmid/2,0.34)}, `<b>314601</b><span class=d> · förlängning ${(Lmid).toLocaleString('sv-SE')} m</span><br>${Lmid===0.5?'1 068 kr':'<small>offert: 0,5 m 1 068 kr</small>'}`);
+  tag({g:gOut,p:up(Lout*0.5,0.15)}, `<b>314607F</b><span class=d> · utlopp 1,0 m</span><br>1 100 kr`);
+  tag({g:axle,p:up(0.03,-0.13)}, `<b>314687</b><span class=d> · drivaxel 4″ 50-växel</span><br>1 003 kr`);
+  tag({g:drive,p:up(0.10,0.30)}, `<b>930106F</b><span class=d> · snäckväxelmotor 0,25 kW 25 rpm, enfas + startkond.</span><br>9 172 kr`);
+  label(`Storsäck ${P.bagkg} kg · ~90×90×${Math.round(bh*100)} cm <small>ingår ej</small>`, 'tag ext', bagG, new THREE.Vector3(0.55, bagBot+0.18+bh*0.75, 0));
+  label(`Storsäcksställning <small>ingår ej · uppskattad</small>`, 'tag ext', stand, new THREE.Vector3(-fW/2, fH*0.45, fW/2));
+  label(P.target==='auto'?`Foderautomat <small>ingår ej</small>`:`Tråg <small>ingår ej</small>`, 'tag ext', fd, new THREE.Vector3(0.45, fTop+0.12, 0.3));
+
+  // ---------- dimensions ----------
+  const dimG = new THREE.Group(); S.add(dimG); parts.dimS = dimG;
+  const off = new THREE.Vector3(0,-0.26,0);
+  dimLine(up(0,0), up(Lin,0), off, '1 500 mm', false, dimG);
+  if(Lmid>0) dimLine(up(Lin,0), up(Lin+Lmid,0), off, `${Math.round(Lmid*1000)} mm`, false, dimG);
+  dimLine(up(Lin+Lmid,0), up(L,0), off, '1 000 mm', false, dimG);
+  dimLine(up(0,0), up(L,0), new THREE.Vector3(0,-0.40,0), `Rör totalt ${Math.round(L*1000).toLocaleString('sv-SE')} mm`, false, dimG);
+  dimLine(up(0,0), up(kupaX+hl/2,0), new THREE.Vector3(0,0.0,0.22), `halv stigning ~${Math.round((kupaX+hl/2)*1000)} mm`, true, dimG);
+  const wd = new THREE.Group(); root.add(wd); parts.dimW = wd;
+  dimLine(new THREE.Vector3(outW.x+0.5,0,0), new THREE.Vector3(outW.x+0.5,outW.y,0), new THREE.Vector3(0.0,0,0), `Utlopp (axel) ${Math.round(outW.y*1000)} mm`, false, wd);
+  dimLine(new THREE.Vector3(-fW/2,0,fW/2), new THREE.Vector3(-fW/2,fH,fW/2), new THREE.Vector3(-0.2,0,0), `Ställning ~${(fH).toFixed(2).replace('.',',')} m`, true, stand);
+  dimLine(new THREE.Vector3(kupaW.x-kt/2,G.kupaTopY,0), new THREE.Vector3(kupaW.x+kt/2,G.kupaTopY,0), new THREE.Vector3(0,0,0.45), `S-kupa ~${D.kupaTop.v} mm`, true, wd);
+  // tube cross-section callout
+  label(`Ø102 rör · spiral ~Ø88 · stigning ~80 / halv ~${P.pin} mm`, 'dim est', gOut, up(0.35,-0.13), 'dims');
+
+  // ---------- pellets ----------
+  const N = 260;
+  pellets = new THREE.InstancedMesh(new THREE.SphereGeometry(0.007,6,4), M.pellet, N); root.add(pellets);
+  pellets.userData.st = Array.from({length:N},(_,i)=>({x: Math.random()*L*0.95, a: (Math.random()-.5)*1.6, r: Math.random(), fall:-1, y:0, vy:0}));
+
+  applyCut(); applyVis(); updateWarnings(); updateCap(); updateBOM();
+}
+
+// ---------- state toggles ----------
+function applyCut(){
+  clipMats.forEach(m=>{ m.clippingPlanes = P.cut ? [clipPlane] : []; m.needsUpdate = true; });
+  M.galv.opacity = P.cut ? 0.9 : 0.32; M.galv.depthWrite = P.cut; M.galv.needsUpdate = true;
+}
+function applyVis(){
+  root.traverse(o=>{ if(o.isCSS2DObject){ const g2=o.userData.g2; let vis = g2==='dims'? P.dims : P.labels; let p=o.parent; while(p){ if(p.userData.isBag && !P.bag) vis=false; if(p.userData.isDim && !P.dims) vis=false; p=p.parent;} o.visible = vis; o.element.style.display = vis?'':'none'; } });
+  root.traverse(o=>{ if(o.userData.isDim) o.visible = P.dims; });
+  if(parts.bag) parts.bag.visible = P.bag; if(parts.stand) parts.stand.visible = P.bag;
+}
+function updateWarnings(){
+  const w = [];
+  if(G.dropTop < G.fTop + 0.02) w.push(`Utloppet (${Math.round((G.dropTop)*1000)} mm) ligger under ${P.target==='auto'?'foderautomatens':'trågets'} överkant (${Math.round(G.fTop*1000)} mm). Öka lutningen eller sänk mottagaren.`);
+  if(P.ang > 30) w.push('Över ca 30° sjunker kapaciteten tydligt och fyllnaden blir känsligare – fråga RAIS om max lutning med halv stigning.');
+  if(P.mid !== 0.5) w.push(`Mellandel ${String(P.mid).replace('.',',')} m avviker från offerten (0,5 m).`);
+  document.getElementById('warns').innerHTML = w.map(t=>`<div class="warn">${t}</div>`).join('');
+}
+
+// ---------- capacity ----------
+function angleFactor(a){ return Math.max(0.4, 1 - 0.01*a); } // tumregel, uppskattad
+function calc(){
+  const Ds = D.spiralOD.v/1000, dc = D.core.v/1000, p = P.pin/1000;
+  const A = Math.PI/4*(Ds*Ds - dc*dc);           // m2
+  const Vrev = A*p*1000;                           // liter per varv
+  const k = angleFactor(P.ang);
+  const lmin = Vrev*P.rpm*P.fill*k;                // l/min
+  const kgmin = lmin*P.rho;
+  // MAFA ref: träpellets 0,65 kg/l, 102 mm, halv stigning i inlopp: 20 rpm 218 kg/h, 29 rpm 316 kg/h
+  const mafa = (218 + (316-218)*(P.rpm-20)/9) * (P.rho/0.65) * k / 60;
+  return {A, Vrev, k, lmin, kgmin, kgh:kgmin*60, mafa};
+}
+const f1 = (v,d=1)=>v.toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d});
+function mins(m){ if(m<60) return f1(m, m<10?1:0)+' min'; const h=Math.floor(m/60); return h+' h '+Math.round(m-h*60)+' min'; }
+function updateCap(){
+  const c = calc();
+  document.getElementById('k_kgmin').textContent = f1(c.kgmin,1)+' kg/min';
+  document.getElementById('k_kgh').textContent = Math.round(c.kgh)+' kg/h';
+  document.getElementById('k_giva').textContent = mins(P.giva/c.kgmin);
+  document.getElementById('k_bag').textContent = mins(P.bagkg/c.kgmin);
+  document.getElementById('formula').textContent =
+`Q = π/4 · (D² − d²) · s · n · φ · k(α) · ρ
+D = ${D.spiralOD.v} mm spiral   d = ${D.core.v} mm centrumrör
+s = ${P.pin} mm stigning i inloppet (styr flödet)
+Volym/varv = ${f1(c.A*1e4,1)} cm² · ${P.pin} mm = ${f1(c.Vrev,3)} l
+n = ${P.rpm} rpm   φ = ${f1(P.fill,2)}   k(${P.ang}°) = ${f1(c.k,2)}
+Q = ${f1(c.Vrev,3)} · ${P.rpm} · ${f1(P.fill,2)} · ${f1(c.k,2)} = ${f1(c.lmin,2)} l/min
+  × ${f1(P.rho,2)} kg/l = ${f1(c.kgmin,2)} kg/min`;
+  document.getElementById('capnote').innerHTML =
+   `<b>Jämförelse, uppmätt:</b> MAFA:s 102 mm-skruv med halv stigning i inloppet ger 218 kg/h vid 20 rpm och 316 kg/h vid 29 rpm (träpellets 0,65 kg/l). Omräknat till ${P.rpm} rpm, ${f1(P.rho,2)} kg/l och ${P.ang}° ≈ <b>${f1(c.mafa,1)} kg/min</b>. Räkna med ett spann mellan min formel och MAFA:s mätning tills ni har vägt själva.<br><br>
+   <b>Uppskattat:</b> stigning, fyllnadsgrad och lutningsfaktorn k(α) = 1 − 0,01·α (tumregel). Spiralmåtten är MAFA:s, inte RAIS:s. <b>Volymvikt:</b> grispellets 0,55–0,70 kg/l, mjöl 0,45–0,55 kg/l (Sagmoto); MAFA anger pellets kofoder 0,60, kycklingmjöl 0,55, vete 0,75.<br><br>
+   <b>Giva:</b> en slaktgris äter ungefär 2,5–3 kg/dag (antaget). ${P.giva} kg räcker t.ex. till en dag för ca ${Math.round(P.giva/2.75)} grisar.<br>
+   <b>Motorn:</b> 0,25 kW vid 25 rpm ger ca ${Math.round(9550*0.25/25*0.55)} Nm på axeln om växelns verkningsgrad är ~55 % (snäckväxel med hög utväxling, uppskattat). Effektbehovet för 3 m och ~${Math.round(c.kgh)} kg/h är litet; det kritiska är <b>startmomentet</b> med full kupa.`;
+  return c;
+}
+
+function updateBOM(){
+  const sum = OFFER.reduce((s,o)=>s+o.pris,0);
+  document.getElementById('bom').innerHTML = `<tr><th>Art.nr</th><th>Del</th><th class="n">Pris</th></tr>` +
+    OFFER.map(o=>`<tr><td><b>${o.id}</b></td><td>${o.name}</td><td class="n">${kr(o.pris)}</td></tr>`).join('') +
+    `<tr><td></td><td><b>Netto</b> · moms 3 967</td><td class="n"><b>${kr(sum)}</b></td></tr><tr><td></td><td><b>Summa inkl. moms</b> · Ex Works, hämtas · giltig t.o.m. 2027-01-16</td><td class="n"><b>19 835 kr</b></td></tr>`;
+}
+function fillStatic(){
+  const F = [
+    ['v','314609HS = "1,5 m 4″ förlängning inlopp S-kupa #300 halv stigning ärtspiral" – alltså 1,5 m, inte 1 m','raisab.se (SKU i sidan)'],
+    ['v','314601 = 50 cm förlängning ärtspiral; 314607F = 1 m utlopp ärtspiral; 314687 = drivaxel 4″ 50-växel','raisab.se'],
+    ['v','Varje förlängning = komplett sektion med spiral, skarvmanchett och skarvaxel','raisab.se'],
+    ['v','Rör totalt 1,5 + 0,5 + 1,0 = 3,0 m (+ drivände ca 0,3 m)','räknat'],
+    ['v','4″ = ytterrör Ø102 mm','Furab, MAFA'],
+    ['v','RAIS snäckväxelmotorer är från Bevi; 930106F (0,25 kW 25 rpm enfas) finns inte i webbshoppen','raisab.se'],
+    ['v','RAIS: 4″ rörskruv för foder, spannmål, träpellets; svensktillverkad; passar många andra fabrikat','raisab.se'],
+    ['r','Spiral Ø88, centrumrör Ø24×3, full stigning ~80 mm, reducerad ~50 mm, skarvtapp Ø18','MAFA 102 mm'],
+    ['r','In-/utlopp RK/OK160, max pelletsstorlek 8 mm, motor IP55, ljud ~85 dB(A)','MAFA 102 mm'],
+    ['r','Kapacitet halv stigning i inlopp: 20 rpm 218 kg/h, 29 rpm 316 kg/h (träpellets 0,65)','MAFA 102 mm'],
+    ['a','"Ärt" = ärtspiral, en skonsammare spiraltyp som RAIS och Furab säljer parallellt med vanlig spiral. Exakt skillnad okänd','fråga RAIS'],
+    ['a','Halv stigning ≈ 40 mm över de första ~0,55 m; rörets godstjocklek 1,5 mm','antaget'],
+    ['a','S-kupa #300: öppning 300×300 mm mot röret, topp ~520 mm, höjd ~330 mm','antaget'],
+    ['a','Växel storlek 50 med hålaxel ~Ø25, motor IEC 71 (Ø~140); "50vxl" = växelstorlek 50','antaget'],
+    ['a','Storsäck 90×90 cm, pip Ø40 cm; ställning, stöd och automat','antaget, ingår ej'],
+  ];
+  document.getElementById('facts').innerHTML = F.map(([s,t,src])=>`<tr><td><span class="pill ${s}">${s==='v'?'verif.':s==='r'?'ref.':'antag.'}</span></td><td>${t}<br><small style="opacity:.7">${src}</small></td></tr>`).join('');
+  document.getElementById('prices').innerHTML = `<tr><th>Art.nr</th><th class="n">Offert</th><th class="n">RAIS webb</th><th>Annat</th></tr>` +
+   [['314609HS',3525,3468,'1 m-varianten 3 367 (halvstig, ej ärt); Furab inlopp RK160 ärt 1 m 3 079'],
+    ['314601',1068,1068,'—'],
+    ['314607F',1100,1087,'Furab utloppsspiral 1 m FS (bara spiral) 795'],
+    ['930106F',9172,null,'RAIS trefas 0,75 kW 29 rpm 6 898; 1,1 kW enfas 7 756 (trefas 7 015)'],
+    ['314687',1003,1003,'Furab drivaxel 4″ 701 (kan vara annan växelstorlek)']]
+   .map(r=>`<tr><td>${r[0]}</td><td class="n">${kr(r[1])}</td><td class="n">${kr(r[2])}</td><td>${r[3]}</td></tr>`).join('') +
+   `<tr><td colspan="4"><small>Webbpriser exkl. moms, 17 dec 2026. Offerten ligger på listpris (+70 kr totalt). Motorn är dyrast – ett trefasalternativ kan vara billigare om det finns 400 V i stallet.</small></td></tr>`;
+  const Q = [
+    'Vad skiljer ärtspiralen från vanlig spiral (plåttjocklek, kantprofil, spel mot röret, centrumrör)? Passar den grisfoder, både pellets och mjöl?',
+    'Mått på S-kupa #300: öppning, höjd, ytterkant och plåt? Går storsäckens pip (Ø35–45 cm) att knyta fast, finns krage, lock och galler?',
+    'Hur lång del av 1,5 m-inloppet har halv stigning, och hur många mm är halv resp. full stigning? Ingår ändlager?',
+    'Rörets godstjocklek, spiralens ytterdiameter och hur skarvarna låses (bult genom skarvaxel?).',
+    'Utloppet: storlek (RK160?), vinkel, kan vi få rakt ner eller 45°, och hur ansluter vi rör/slang till foderautomaten?',
+    'Motor 930106F: tillverkare (Bevi?), IP-klass, rostskydd för grisstall (ammoniak, fukt), utväxling, vridmoment, märkström, växelstorlek/hålaxel.',
+    'Enfas med startkondensator: har den startrelä/centrifugalbrytare? Hur många starter per timme tål den? Klarar den start med full kupa mjöl?',
+    'Räcker 0,25 kW / 25 rpm för 3 m vid 15–30° lutning? Vilken är max lutning med halv stigning i inloppet?',
+    'Uppmätt kapacitet i kg/min vid 25 rpm för grispellets resp. mjöl? Hur mycket sjunker den med lutning?',
+    'Brovalv: rekommenderar ni vibrator, omrörare eller storsäcksställning med "massage" för mjöl? Säljer ni en ställning?',
+    'Styrning: rekommenderad timer/dosering, motorskydd, varvtalsvakt eller nivåvakt så skruven inte går tom?',
+    'Säkerhet: vilket inloppsgaller och utloppsskydd behövs enligt SS-EN ISO 13857 när grisarna går nära?',
+    'Finns ett trefasalternativ (t.ex. 930109F 0,75 kW 29 rpm, 6 898 kr) och vad kostar det med rätt drivaxel?',
+    'Pris: 314609HS 3 525 mot 3 468 på webben, 314607F 1 100 mot 1 087 – går det att matcha webbpriset? Leveranstid? Upphängning/stöd som tillbehör?',
+  ];
+  document.getElementById('questions').innerHTML = Q.map(q=>`<li>${q}</li>`).join('');
+}
+
+// ---------- UI ----------
+const bind = (id, key, fmt, rebuild=true) => { const el=document.getElementById(id), o=document.getElementById(id+'_o');
+  const set=()=>{ const v = el.type==='range'? parseFloat(el.value) : el.value; P[key] = (key==='bagkg')? +v : v; if(o) o.textContent = fmt(P[key]); };
+  set(); el.addEventListener('input', ()=>{ set(); if(key==='mat') onMat(); rebuild ? (needs=true) : updateCap(); }); };
+let needs = false;
+bind('ang','ang', v=>v+'°');
+bind('mid','mid', v=>String(v).replace('.',',')+' m');
+bind('target','target', v=>v);
+bind('bagkg','bagkg', v=>v, true);
+bind('rho','rho', v=>f1(v,2), false);
+bind('rpm','rpm', v=>v+' rpm', false);
+bind('pin','pin', v=>v+' mm', true);
+bind('fill','fill', v=>Math.round(v*100)+' %', false);
+bind('giva','giva', v=>v+' kg', false);
+bind('mat','mat', v=>v, false);
+function onMat(){ const r = {pel:0.65, mjol:0.50}[P.mat]; if(r){ P.rho=r; const el=document.getElementById('rho'); el.value=r; document.getElementById('rho_o').textContent=f1(r,2);} updateCap(); }
+document.getElementById('bagkg').addEventListener('change',()=>{needs=true;});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p)); });
+document.querySelectorAll('.chip[data-t]').forEach(b=>b.onclick=()=>{ const k=b.dataset.t; P[k]=!P[k]; b.classList.toggle('on',P[k]); if(k==='cut') applyCut(); applyVis(); });
+document.querySelector('.chip[data-act=explode]').onclick = e => { P.explode = P.explode?0:1; e.target.textContent = P.explode?'Montera':'Sprängvy'; };
+const VIEWS = {
+  over: ()=>[new THREE.Vector3(G.L*0.48, 1.05, 0), new THREE.Vector3(0.35, 0.42, 1)],
+  side: ()=>[new THREE.Vector3(G.L*0.45, 1.2, 0), new THREE.Vector3(0, 0.08, 1)],
+  inlet:()=>[new THREE.Vector3(G.kupaWx, G.kupaTopY*0.75, 0), new THREE.Vector3(-0.6, 0.45, 0.8)],
+  drive:()=>[G.motorWorld(), new THREE.Vector3(0.7, 0.35, 0.65)],
+};
+const DIST = {over:6.0, side:6.0, inlet:2.4, drive:1.4};
+function setView(k){ const [t,dir] = VIEWS[k](); const portrait = innerWidth < 760; const d = DIST[k]*(portrait?1.12:1);
+  controls.target.copy(t); camera.position.copy(t).add(dir.normalize().multiplyScalar(d)); controls.update(); }
+document.querySelectorAll('.chip[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+
+// ---------- loop ----------
+const tmp = new THREE.Vector3(), mtx = new THREE.Matrix4(), q0 = new THREE.Quaternion(), s1 = new THREE.Vector3(1,1,1);
+function update(dt){
+  if(needs){ needs=false; build(); }
+  // explode tween
+  P.explodeT += (P.explode - P.explodeT) * Math.min(1, dt*4);
+  const e = P.explodeT;
+  ['in','mid','out','axle','drive','kupa','bag'].forEach(k=>{ const g=parts[k]; if(!g||!g.userData.exv) return; if(!g.userData.base) g.userData.base=g.position.clone(); g.position.copy(g.userData.base).addScaledVector(g.userData.exv, e); });
+  if(parts.legs) parts.legs.visible = e<0.05; if(parts.feeder) parts.feeder.position.z = e*0.0;
+  // rotation (screw turns at rpm × timeScale)
+  const run = P.run && e < 0.05;
+  const w = 2*Math.PI*P.rpm/60 * P.timeScale;
+  if(run) G.rotors.forEach(r=>r.rotation.x -= w*dt); // negativ rotation om +x matar mot +x (se flight-geometri)
+  // pellets
+  if(pellets){
+    pellets.visible = run || e<0.05;
+    const st = pellets.userData.st, L = G.L;
+    for(let i=0;i<st.length;i++){
+      const p = st[i];
+      if(run){
+        if(p.fall<0){ p.x += G.pitchAt(p.x)*P.rpm/60*P.timeScale*dt*(0.85+0.3*p.r);
+          if(p.x > G.outX){ p.fall=0; G.S.localToWorld(tmp.set(G.outX, -G.rT*0.6, 0)); p.wx=tmp.x+(p.r-.5)*0.08; p.y=tmp.y; p.vy=0; p.wz=(p.a)*0.04; } }
+        else { p.vy -= 9.81*dt; p.y += p.vy*dt; if(p.y < G.fTop-0.04){ p.fall=-1; p.x = G.kupaX - 0.15 + Math.random()*0.3; } }
+      }
+      if(p.fall<0){ const rr = G.rS*0.75*Math.sqrt(p.r); tmp.set(p.x, -rr*Math.cos(p.a*0.7), rr*Math.sin(p.a*0.7)); G.S.localToWorld(tmp); }
+      else tmp.set(p.wx, p.y, p.wz);
+      mtx.compose(tmp, q0, s1); pellets.setMatrixAt(i, mtx);
+    }
+    pellets.instanceMatrix.needsUpdate = true;
+  }
+}
+function render(){ controls.update(); renderer.render(scene,camera); css.render(scene,camera); }
+function resize(){ const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height); css.setSize(r.width, r.height); camera.aspect = r.width/r.height; camera.fov = r.width<r.height? 60:45; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(view);
+let last = performance.now();
+function loop(t){ const dt = Math.min(0.05,(t-last)/1000); last=t; update(dt); render(); requestAnimationFrame(loop); }
+if(innerWidth<760){ P.dims=false; document.querySelector('.chip[data-t=dims]').classList.remove('on'); }
+fillStatic(); build(); resize(); setView('over'); requestAnimationFrame(loop);
+window.__app = {P, G:()=>G, rebuild:()=>{build();}, adv:(sec)=>{ for(let t=0;t<sec;t+=0.05) update(0.05); render(); }, render, setView, calc};
+window.__three = {THREE, scene, renderer, camera, controls, root:()=>root};
+</script>
+</body>
+</html>
