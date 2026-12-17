@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="buttercup.nu">
 <meta property="og:title" content="Sommarboden Höllviken – volymmodell i 3D">
-<meta property="og:description" content="SketchUp-modellen i webbläsaren: vrid och zooma, tänd och släck lager, mät avstånd och se skuggorna över dygnet.">
+<meta property="og:description" content="v2: 2,5 våningar i gatuplan med garage under gården – jämför med originalet från 2022, mät och se skuggorna över dygnet.">
 <meta property="og:url" content="https://www.buttercup.nu/sommarboden/">
 <meta property="og:image" content="https://www.buttercup.nu/sommarboden/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -89,7 +89,8 @@ details[open]>summary::after{content:'－'}
 <div id="hint"></div>
 <div id="panel">
   <h2 id="ph">Sommarboden</h2>
-  <div class="sub">Höllviken · SketchUp-volymmodell 2022-01-25</div>
+  <div class="sub" id="subt">Höllviken · v2 2,5 vån + garage · 2026-12-17</div>
+  <div class="tg" id="verbar" style="margin:4px 0 8px"><button data-ver="v2" class="on">v2 · 2,5 vån</button><button data-ver="orig">Original 2022</button><button id="gBtn">Visa garage</button></div>
   <details open id="dViews"><summary>Vyer</summary>
     <div class="tg" id="views"></div>
   </details>
@@ -102,6 +103,11 @@ details[open]>summary::after{content:'－'}
   <details><summary>Mät</summary>
     <div class="tg"><button id="mOn">Mät avstånd</button><button id="mClr">Rensa</button></div>
     <p class="mini">Slå på och klicka/tryck på två punkter i modellen – avståndet visas i meter (snett avstånd, plus höjdskillnad och plan längd).</p>
+  </details>
+  <details id="dV2" open><summary>v2 – lager &amp; material</summary>
+    <div id="v2layers"></div>
+    <div id="v2mats" style="margin-top:6px"></div>
+    <p class="mini" id="v2note"></p>
   </details>
   <details><summary>Lager (SketchUp-taggar)</summary>
     <div class="tg" style="margin-bottom:6px"><button id="lAll">Alla på</button><button id="lOrig">Som i SketchUp</button><button id="tEdge" class="on">Kantlinjer</button></div>
@@ -161,8 +167,16 @@ function eastVec() { const a = SITE.northAngle * Math.PI / 180; return new THREE
 // ---------- load ----------
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 const bar = $('#load .bar i');
-const gltf = await new Promise((res, rej) => loader.load('sommarboden.glb?v=1', res,
-  e => { if (e.total) bar.style.width = (100 * e.loaded / e.total).toFixed(0) + '%'; }, rej)).catch(e => { $('#lt').textContent = 'KUNDE INTE LADDA MODELLEN'; throw e; });
+const PROG = [0, 0, 0, 0];
+const prog = (i, e) => { PROG[i * 2] = e.loaded; if (e.total) PROG[i * 2 + 1] = e.total; const t = PROG[1] + PROG[3]; if (t) bar.style.width = (100 * (PROG[0] + PROG[2]) / t).toFixed(0) + '%'; };
+const [gltf, gltf2] = await Promise.all([
+  new Promise((res, rej) => loader.load('sommarboden.glb?v=1', res, e => prog(0, e), rej)),
+  new Promise((res, rej) => loader.load('sommarboden_v2.glb?v=1', res, e => prog(1, e), rej)),
+]).catch(e => { $('#lt').textContent = 'KUNDE INTE LADDA MODELLEN'; throw e; });
+const QS = new URLSearchParams(location.search);
+let VER = QS.get('ver') === 'orig' ? 'orig' : 'v2';
+let GARAGE = QS.get('garage') === '1';
+const V2 = (gltf2.parser.json.extras || {}).v2 || {};
 $('#lt').textContent = 'BYGGER SCEN…';
 await new Promise(r => setTimeout(r, 30));
 const META = gltf.parser.json.extras || {};
@@ -209,6 +223,17 @@ function toFloat(g) {
   out.setIndex(idx ? Array.from(idx) : [...Array(g.attributes.position.count).keys()]);
   return out;
 }
+// v2 categories: 'v1' = volumes/platform replaced in v2, 'low' = things on the old raised yard (+3,3) that drop 0,8 m to street level in v2
+const V1ONLY = new Set(['grupp_772', 'grupp_917', 'grupp_769', 'grupp_767', 'grupp_911', 'grupp_916', '4_radhus_10']);
+const KEEP = new Set(['grupp_771', 'grupp_768']);
+const YARD_DROP = 0.8;
+const propBox = PROP ? PROP.b.clone().expandByScalar(2) : null;
+for (const it of items) if (it.zone === 1 && propBox && Math.abs(it.b.min.y - 3.3) < 0.15 && it.b.max.y < 12 && propBox.containsPoint(it.b.getCenter(new THREE.Vector3()).setY(propBox.min.y + 1))) it.low = true;
+function category(o, it) {
+  let p = o;
+  while (p && p !== root) { if (V1ONLY.has(p.name)) return 'v1'; if (KEEP.has(p.name)) return 'keep'; p = p.parent; }
+  return (it.zone === 0 || it.low) ? 'low' : 'keep';
+}
 const buckets = new Map();
 const layerTris = {};
 for (const it of items) {
@@ -219,8 +244,9 @@ for (const it of items) {
     if (!chain.length) chain.push('Layer0');
     chain.sort();
     const mats = Array.isArray(o.material) ? o.material : [o.material];
-    const key = it.zone + '|' + chain.join('§') + '|' + mats[0].uuid + '|' + (o.geometry.attributes.uv ? 1 : 0);
-    if (!buckets.has(key)) buckets.set(key, {zone: it.zone, chain, mat: mats[0], geos: []});
+    const cat = category(o, it);
+    const key = it.zone + '|' + cat + '|' + chain.join('§') + '|' + mats[0].uuid + '|' + (o.geometry.attributes.uv ? 1 : 0);
+    if (!buckets.has(key)) buckets.set(key, {zone: it.zone, cat, chain, mat: mats[0], geos: []});
     const g = toFloat(o.geometry); g.applyMatrix4(o.matrixWorld);
     buckets.get(key).geos.push(g);
     const t = g.index.count / 3; for (const l of chain) layerTris[l] = (layerTris[l] || 0) + t;
@@ -238,7 +264,7 @@ for (const b of buckets.values()) {
   if (m.transparent) m.depthWrite = false;
   const mesh = new THREE.Mesh(g, m);
   mesh.castShadow = !m.transparent; mesh.receiveShadow = true;
-  mesh.userData = {zone: b.zone, chain: b.chain};
+  mesh.userData = {zone: b.zone, chain: b.chain, cat: b.cat};
   world.add(mesh); MERGED.push(mesh); triTotal += g.index.count / 3;
 }
 // edges (SketchUp look)
@@ -251,18 +277,64 @@ function buildEdges() {
     const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 25), edgeMat);
     e.raycast = () => {}; m.add(e); m.userData.edge = e;
   }
+  for (const m of V2M) {
+    if (m.material.transparent || !['v2 Byggnader', 'v2 Ramp'].includes(m.userData.layer)) continue;
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 25), edgeMat2);
+    e.raycast = () => {}; m.add(e); m.userData.edge = e;
+  }
 }
+const edgeMat2 = new THREE.LineBasicMaterial({color: '#2A1206', transparent: true, opacity: 0.28});
 
 // ---------- ground ----------
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshStandardMaterial({color: '#c9c4a6', roughness: 1}));
 ground.rotation.x = -Math.PI / 2; ground.position.y = (snap ? snap.b.min.y : 0) - 0.08; ground.receiveShadow = true; scene.add(ground);
+
+// ---------- v2 (generated GLB) ----------
+const v2root = gltf2.scene; scene.add(v2root); v2root.updateMatrixWorld(true);
+const V2M = [];
+const V2L = {'v2 Byggnader': true, 'v2 Fönster & balkonger': true, 'v2 Gård (gatuplan)': true, 'v2 Ramp': true, 'v2 Garage': false};
+const V2LBL = {'v2 Byggnader': 'Byggnader A, B, D, E', 'v2 Fönster & balkonger': 'Fönster, balkonger, markiser, räcken', 'v2 Gård (gatuplan)': 'Gård & mark i gatuplan (+2,5)', 'v2 Ramp': 'Garageramp från sydväst', 'v2 Garage': 'Garage under gården'};
+v2root.traverse(o => {
+  if (!o.isMesh) return;
+  const ud = (o.parent && o.parent.userData && o.parent.userData.layer) ? o.parent.userData : o.userData;
+  o.userData.layer = ud.layer; o.userData.vol = ud.vol;
+  const m = o.material; m.userData.op = m.opacity; m.userData.tr = m.transparent;
+  if (m.map) { m.map.anisotropy = 8; m.map.colorSpace = THREE.SRGBColorSpace; }
+  if (m.transparent) m.depthWrite = false;
+  o.castShadow = !m.transparent && ud.layer !== 'v2 Garage'; o.receiveShadow = true;
+  V2M.push(o);
+});
+const GHOST = {'v2 Byggnader': 0.14, 'v2 Fönster & balkonger': 0.1, 'v2 Gård (gatuplan)': 0.15};
+function applyGhost() {
+  const mats = new Set();
+  for (const o of V2M) {
+    const g = GARAGE && GHOST[o.userData.layer]; const m = o.material;
+    if (mats.has(m)) continue; mats.add(m);
+    if (g) { m.transparent = true; m.opacity = Math.min(m.userData.op, g); m.depthWrite = false; }
+    else { m.transparent = m.userData.tr; m.opacity = m.userData.op; m.depthWrite = !m.userData.tr; }
+    m.needsUpdate = true;
+  }
+  for (const o of V2M) o.castShadow = !o.material.transparent && o.userData.layer !== 'v2 Garage';
+  // street-level context surfaces (roads, pavements) would hide the garage: ghost them too
+  for (const m of MERGED) {
+    const bb = m.geometry.boundingBox;
+    if (m.userData.zone !== 1 || bb.max.y > 6.0 || bb.min.y < -3 || m.userData.cat === 'low') continue;
+    if (GARAGE) { if (!m.userData.origMat) { m.userData.origMat = m.material; const c = m.material.clone(); c.transparent = true; c.opacity = 0.22; c.depthWrite = false; m.userData.ghostMat = c; } m.material = m.userData.ghostMat; m.castShadow = false; }
+    else if (m.userData.origMat) { m.material = m.userData.origMat; m.castShadow = !m.material.transparent; }
+  }
+}
 
 // ---------- layer + zone state ----------
 const LSTATE = {};
 const usedLayers = Object.keys(layerTris);
 for (const l of usedLayers) LSTATE[l] = ORIGVIS[l] !== undefined ? ORIGVIS[l] : true;
 function applyVis() {
-  for (const m of MERGED) m.visible = ZONES[m.userData.zone].on && m.userData.chain.every(l => LSTATE[l]);
+  const v2 = VER === 'v2';
+  for (const m of MERGED) {
+    m.visible = ZONES[m.userData.zone].on && m.userData.chain.every(l => LSTATE[l]) && !(v2 && m.userData.cat === 'v1') && !(v2 && GARAGE && m.userData.cat === 'low');
+    m.position.y = (v2 && m.userData.cat === 'low') ? -YARD_DROP : 0;
+  }
+  for (const o of V2M) o.visible = v2 && ZONES[0].on && (V2L[o.userData.layer] || (GARAGE && o.userData.layer === 'v2 Garage')) && !(GARAGE && o.userData.layer === 'v2 Fönster & balkonger');
   updateStats();
 }
 const LBL = {'Layer0': 'Layer0 (otaggat)'};
@@ -290,7 +362,46 @@ function layerUI() {
 }
 $('#lAll').onclick = () => { for (const l of usedLayers) LSTATE[l] = true; layerUI(); applyVis(); };
 $('#lOrig').onclick = () => { for (const l of usedLayers) LSTATE[l] = ORIGVIS[l] !== false; layerUI(); applyVis(); };
-$('#tEdge').onclick = e => { const on = !e.target.classList.contains('on'); e.target.classList.toggle('on', on); if (on) buildEdges(); MERGED.forEach(m => { if (m.userData.edge) m.userData.edge.visible = on; }); };
+$('#tEdge').onclick = e => { const on = !e.target.classList.contains('on'); e.target.classList.toggle('on', on); if (on) buildEdges(); MERGED.concat(V2M).forEach(m => { if (m.userData.edge) m.userData.edge.visible = on; }); };
+// ---------- v2 UI ----------
+const MATINFO = [
+  ['#ECE9E2', 'A · vit puts/fasadskiva med liggande fogar', 'Bild 1 Hörnan Falsterbovägen'],
+  ['#C8A070', 'B + takvåningar · stående ljus träpanel', 'Bild 2–3 Terrassen / Butiker'],
+  ['#F1EFEA', 'D, E · vit stående panel, träklädd bottenvåning', 'Bild 4, 7 Radhusen'],
+  ['#55707a', 'Glasade lokaler i bottenvåningen (A, B)', 'Bild 1, 3'],
+  ['#CCA366', 'Balkonger med stående träräcke', 'Bild 1, 3'],
+  ['#78995A', 'Gröna markiser över balkongerna', 'Bild 1, 3'],
+  ['#8C7864', 'Brant sadeltak över B:s takvåning', 'Bild 2'],
+  ['#73875A', 'Sedumtak + takterrasser på radhusen', 'Bild 4, 7'],
+];
+function v2UI() {
+  const box = $('#v2layers'); box.innerHTML = '';
+  for (const n of Object.keys(V2L)) {
+    const row = document.createElement('label'); row.className = 'lay' + (V2L[n] ? '' : ' off');
+    row.innerHTML = `<input type="checkbox" ${V2L[n] ? 'checked' : ''}><span></span>`;
+    row.querySelector('span').textContent = V2LBL[n];
+    row.querySelector('input').onchange = e => { V2L[n] = e.target.checked; row.classList.toggle('off', !V2L[n]); if (n === 'v2 Garage' && !V2L[n] && GARAGE) setGarage(false); applyVis(); };
+    box.appendChild(row);
+  }
+  $('#v2mats').innerHTML = '<div class="mini" style="margin:0 0 4px;font-weight:700;opacity:1">Material ur presentationens renderingar (2021-10-07)</div>' +
+    MATINFO.map(m => `<div class="lay" style="cursor:default"><i style="flex:0 0 16px;height:16px;border:1.5px solid var(--ink);border-radius:4px;background:${m[0]}"></i><span style="white-space:normal">${m[1]} <small>· ${m[2]}</small></span></div>`).join('');
+  $('#v2note').textContent = 'v2: allt i gatuplan (+2,5) – den upphöjda gården, trappan och stödmuren längs Falsterbovägen är borta. A och B har två hela våningar plus en indragen takvåning (2,5 vån). Radhusen D och E var redan 2,5 vån och har bara sänkts 0,8 m till gatuplan. F (Sommarboden-paviljongen) och villan C är orörda. Garaget ligger under hela gården och har en ramp från gatan i sydväst.';
+}
+function setVer(v) {
+  VER = v; document.querySelectorAll('[data-ver]').forEach(b => b.classList.toggle('on', b.dataset.ver === v));
+  $('#gBtn').style.display = v === 'v2' ? '' : 'none'; $('#dV2').style.display = v === 'v2' ? '' : 'none';
+  if (v !== 'v2' && GARAGE) setGarage(false);
+  $('#subt').textContent = v === 'v2' ? 'Höllviken · v2 2,5 vån + garage · 2026-12-17' : 'Höllviken · Original: SketchUp-volymmodell 2022-01-25';
+  document.querySelectorAll('.chip[data-ver]').forEach(c => c.textContent = v === 'v2' ? 'v2 ⇄ original' : 'Original ⇄ v2');
+  applyVis();
+}
+function setGarage(on) {
+  GARAGE = on; $('#gBtn').classList.toggle('on', on); $('#gBtn').textContent = on ? 'Dölj garage' : 'Visa garage';
+  document.querySelectorAll('.chip[data-g]').forEach(c => c.classList.toggle('on', on));
+  applyGhost(); applyVis();
+}
+document.querySelectorAll('#verbar [data-ver]').forEach(b => b.onclick = () => setVer(b.dataset.ver));
+$('#gBtn').onclick = () => { if (VER !== 'v2') setVer('v2'); setGarage(!GARAGE); if (GARAGE) VIEWS['Garage'](); };
 
 // ---------- key figures ----------
 const F = (v, d = 1) => v.toLocaleString('sv-SE', {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -300,7 +411,39 @@ function visibleBox(filter) {
   return b;
 }
 let VOLS = []; // proposal volumes, set after load
+let VOLS2 = []; // v2 volumes measured from the v2 GLB
+function updateStatsV2() {
+  const rows = [];
+  const byId = Object.fromEntries((V2.volymer || []).map(v => [v.id, v]));
+  rows.push(['<b>v2 – volymer</b>', '<small>våningar före → efter · höjd</small>']);
+  VOLS2.forEach((m, k) => {
+    const v = byId[m.id]; if (!v) return;
+    const fv = v.fore.plan.length, ev = v.efter.plan.length;
+    rows.push([`<a href="#" data-vol2="${k}" style="color:inherit"><i style="display:inline-block;width:11px;height:11px;border:1.5px solid var(--ink);border-radius:3px;background:${m.col};vertical-align:-1px;margin-right:6px"></i>${v.namn}</a>`,
+      `${({A: '3 + 2 delplan → 2 + ½', B: '3 + ½ → 2 + ½', D: '2 + ½ (oförändrat)', E: '2 + ½ (oförändrat)'})[m.id] || ''} · ${F(m.h)} m`]);
+    rows.push([`<small style="padding-left:17px;display:inline-block">${F(m.L)}×${F(m.B)} m · fotavtryck ${F(v.efter.fot, 0)} m²</small>`,
+      `<small>BTA ${F(v.efter.bta_hela, 0)} + ${F(v.efter.bta_takv, 0)} = <b>${F(v.efter.bta, 0)} m²</b></small>`]);
+  });
+  rows.push(['BTA v2, hela våningar', `${F(V2.bta_efter_hela, 0)} m²`]);
+  rows.push(['BTA v2, indragna takvåningar', `${F(V2.bta_efter_takv, 0)} m²`]);
+  rows.push(['<b>BTA v2 totalt (A, B, D, E)</b>', `<b>${F(V2.bta_efter, 0)} m²</b>`]);
+  rows.push(['varav lokaler i bottenvåning (A, B)', `≈ ${F(V2.lokal_bv, 0)} m²`]);
+  rows.push(['BTA original 2022 (samma volymer)', `${F(V2.bta_fore, 0)} m²`]);
+  const g = V2.garage || {};
+  if (g.platser) {
+    rows.push(['<b>Garage under gården</b>', `<b>${g.platser} p-platser</b>`]);
+    rows.push(['Garage-BTA (1 plan)', `${F(g.bta, 0)} m²`]);
+    rows.push(['Yta per plats (inkl. körbanor, ramp)', `${F(g.m2_per_plats)} m²`]);
+    rows.push(['Garagegolv / våningshöjd', `${F(g.vaningshojd)} m under gatan / ${F(g.vaningshojd)} m`]);
+    rows.push(['Ramp', `${F(g.bredd || g.ramp.bredd)} × ${F(g.ramp.langd, 0)} m, max 15 %`]);
+    rows.push(['Trapphus/hiss-kärnor', Object.entries(g.karnor).map(([k, n]) => `${k}:${n}`).join(' ')]);
+  }
+  rows.push(['Högsta v2-volym över gatan', `${F(Math.max(...VOLS2.map(v => v.h)))} m`]);
+  $('#stats').innerHTML = '<table>' + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</table><p class="mini">BTA = uppmätt fotavtryck per plan × antal plan, med den indragna takvåningen redovisad separat. Bottenvåningen i A och B är 3,5 m (lokaler), övriga våningar 3,0 m. Höjden räknas från gatan (+2,5 m i modellen). Garaget: p-platser 2,5 × 5,0 m, körbana 6,0 m och pelare var 8,0 m längs körbanan. Kärnor, ramp och en tvärgång vid rampens fot är räknade som förlorad yta. Det här är en volymstudie, inte bygglovs-BTA.</p>';
+  document.querySelectorAll('[data-vol2]').forEach(a => a.onclick = e => { e.preventDefault(); const v = VOLS2[+a.dataset.vol2]; frameBox(v.box, N.clone().multiplyScalar(-1).add(E.clone().multiplyScalar(-0.8)).add(UP.clone().multiplyScalar(0.7)), 1.0); flash(v); });
+}
 function updateStats() {
+  if (VER === 'v2' && VOLS2.length) return updateStatsV2();
   const rows = [];
   if (VOLS.length) {
     rows.push(['<b>Förslagets volymer</b>', '<small>L × B · höjd · fotavtryck</small>']);
@@ -341,6 +484,9 @@ const VIEWS = {
   'Framsida (söder)': () => frameBox(FOCUS, N.clone().multiplyScalar(-1).add(UP.clone().multiplyScalar(0.12)), 0.8),
   'Ovanifrån': () => { const c = FOCUS.getCenter(new THREE.Vector3()), s = FOCUS.getSize(new THREE.Vector3()); const r = Math.max(s.x, s.z) * 0.62 / Math.tan(camera.fov * Math.PI / 360) / Math.min(1, camera.aspect); flyTo(c.clone().add(new THREE.Vector3(0, r, 0)).add(N.clone().multiplyScalar(-0.01 * r)), c); },
   'Hela tomten': () => frameBox(ZONES[0].box, N.clone().multiplyScalar(-1).add(UP.clone().multiplyScalar(0.9)), 0.75),
+  // same angle as Hugo's screenshot: from Falsterbovägen (NW) towards the pavilion F, A to the left, B to the right
+  'Mot Falsterbovägen': () => { const t = new THREE.Vector3(196, 4, -150), o = new THREE.Vector3(-0.749, 0, -0.662), k = Math.min(2.4, Math.max(1, 1.25 / camera.aspect)); flyTo(t.clone().add(o.multiplyScalar(70).add(new THREE.Vector3(-4, 28, 14)).multiplyScalar(k)), t); },
+  'Garage': () => { const t = new THREE.Vector3(221, -0.5, -152), k = Math.min(2.2, Math.max(1, 1.25 / camera.aspect)); flyTo(t.clone().add(new THREE.Vector3(-52, 128, 54).multiplyScalar(k)), t); },
 };
 (META.scenes || []).forEach(sc => { VIEWS['SketchUp: ' + sc.name] = () => { flyTo(new THREE.Vector3(...sc.eye), new THREE.Vector3(...sc.eye).lerp(new THREE.Vector3(...sc.target), 0.12)); }; });
 function viewUI() {
@@ -350,6 +496,8 @@ function viewUI() {
     if (!k.startsWith('SketchUp')) { const c = document.createElement('button'); c.className = 'chip'; c.textContent = k; c.onclick = () => VIEWS[k](); ch.appendChild(c); }
   }
   for (const [txt, fn] of [['Mät', () => $('#mOn').click()], ['Skuggor', () => $('#sShad').click()]]) { const c = document.createElement('button'); c.className = 'chip'; c.textContent = txt; c.onclick = fn; ch.appendChild(c); }
+  { const c = document.createElement('button'); c.className = 'chip'; c.dataset.ver = 'toggle'; c.textContent = 'v2 ⇄ original'; c.onclick = () => setVer(VER === 'v2' ? 'orig' : 'v2'); ch.prepend(c); }
+  { const c = document.createElement('button'); c.className = 'chip'; c.dataset.g = '1'; c.textContent = 'Garage'; c.onclick = () => $('#gBtn').click(); c.style.order = 0; ch.insertBefore(c, ch.children[1]); }
 }
 
 // ---------- sun ----------
@@ -405,7 +553,7 @@ $('#sMin').oninput = e => { SUN.min = +e.target.value; updateSun(); };
 document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { SUN.day = +b.dataset.d; $('#sDay').value = SUN.day; document.querySelectorAll('[data-d]').forEach(x => x.classList.toggle('on', x === b)); updateSun(); });
 let playing = false;
 $('#sPlay').onclick = e => { playing = !playing; e.target.classList.toggle('on', playing); e.target.textContent = playing ? '❚❚ Pausa' : '▶ Spela dagen'; };
-$('#sShad').onclick = e => { SUN.shadows = !SUN.shadows; $('#sShad').classList.toggle('on', SUN.shadows); renderer.shadowMap.enabled = SUN.shadows; sun.castShadow = SUN.shadows; MERGED.forEach(m => m.material.needsUpdate = true); ground.material.needsUpdate = true; };
+$('#sShad').onclick = e => { SUN.shadows = !SUN.shadows; $('#sShad').classList.toggle('on', SUN.shadows); renderer.shadowMap.enabled = SUN.shadows; sun.castShadow = SUN.shadows; MERGED.concat(V2M).forEach(m => m.material.needsUpdate = true); ground.material.needsUpdate = true; };
 
 // ---------- measure ----------
 const ray = new THREE.Raycaster();
@@ -415,7 +563,7 @@ const lineMat = new THREE.LineBasicMaterial({color: '#C8340A', depthTest: false}
 function pick(ev) {
   const r = canvas.getBoundingClientRect();
   ray.setFromCamera(new THREE.Vector2((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1), camera);
-  const hits = ray.intersectObjects(MERGED.filter(m => m.visible).concat(ground), false);
+  const hits = ray.intersectObjects(MERGED.filter(m => m.visible).concat(V2M.filter(m => m.visible && !m.material.transparent), ground), false);
   return hits.length ? hits[0].point : null;
 }
 function hint(t) { const h = $('#hint'); h.textContent = t || ''; h.style.display = t ? 'block' : 'none'; }
@@ -515,11 +663,24 @@ layerUI(); viewUI();
 if (MOB()) $('#dViews').open = false;
 VOLS = findVolumes();
 if (PROP) PROP.dims = footprint(PROP.o);
+{ // v2 volumes, measured from the generated GLB (same footprint routine as the original)
+  const COL = {A: '#ECE9E2', B: '#C8A070', D: '#F1EFEA', E: '#F1EFEA'};
+  for (const id of ['A', 'B', 'D', 'E']) {
+    const g = new THREE.Group();
+    v2root.traverse(o => { if (o.isMesh && o.userData.vol === id && o.userData.layer === 'v2 Byggnader') { const c = new THREE.Mesh(o.geometry, o.material); c.matrixAutoUpdate = false; c.matrixWorld.copy(o.matrixWorld); g.add(c); } });
+    g.updateMatrixWorld = () => {};
+    if (!g.children.length) continue;
+    const fp = footprint(g);
+    VOLS2.push({...fp, id, col: COL[id], h: fp.box.max.y - 2.5});
+  }
+}
+v2UI();
+$('#gBtn').style.display = VER === 'v2' ? '' : 'none';
 FOCUS = PROP ? PROP.b.clone() : ZONES[0].box.clone();
-applyVis();
+setVer(VER); if (GARAGE) setGarage(true);
 if (!MOB()) buildEdges(); else { $('#tEdge').classList.remove('on'); }
 nObj.position.copy(FOCUS.getCenter(new THREE.Vector3())).addScaledVector(N, FOCUS.getSize(new THREE.Vector3()).length() * 0.55).setY(FOCUS.min.y + 0.5);
-$('#about').innerHTML = `Konverterad från Hugos SketchUp-fil (SketchUp 2019, 2022-01-25) med SketchUp C API → glTF. Grupper, komponenter, taggar och material följer med. Norr: ${SITE.northSource}. Sol beräknad för ${SITE.lat.toFixed(4)}° N, ${SITE.lon.toFixed(4)}° E, svensk tid. Skuggorna är en förenkling (en ljuskälla, ingen terräng utanför flygfotot).`;
+$('#about').innerHTML = `<b>v2 (2026-12-17)</b> är genererad med ett eget skript utifrån originalets uppmätta planformer (sommarboden_v2.glb). Originalet går att visa med knappen ”Original 2022”. Originalet är konverterat från Hugos SketchUp-fil (SketchUp 2019, 2022-01-25) med SketchUp C API → glTF. Grupper, komponenter, taggar och material följer med. Norr: ${SITE.northSource}. Sol beräknad för ${SITE.lat.toFixed(4)}° N, ${SITE.lon.toFixed(4)}° E, svensk tid. Skuggorna är en förenkling (en ljuskälla, ingen terräng utanför flygfotot).`;
 
 function resize() {
   const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); lr.setSize(w, h); camera.aspect = w / h;
@@ -558,7 +719,7 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera); lr.render(scene, camera);
 });
 $('#load').style.opacity = 0; setTimeout(() => $('#load').remove(), 450);
-window.__app = {THREE, scene, camera, controls, renderer, MERGED, ZONES, LSTATE, get VOLS(){return VOLS}, PROP, SUN, updateSun, VIEWS, applyVis, layerTris, META, items, pick, M};
+window.__app = {THREE, scene, camera, controls, renderer, MERGED, ZONES, LSTATE, get VOLS(){return VOLS}, get VOLS2(){return VOLS2}, PROP, SUN, updateSun, VIEWS, applyVis, layerTris, META, items, pick, M, V2, V2M, V2L, setVer, setGarage, get VER(){return VER}};
 window.__ok = true;
 </script>
 </body>
