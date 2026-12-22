@@ -438,7 +438,9 @@ function hasse(t) {
 }
 let START_KLAR = false, T0 = 0;
 // ---------- kort #739: val 2D-pixel / 3D-pixel-Hasse (bara swing; övriga övningar har 2D-arken) ----------
-let H3 = Q.has('hasse') ? Q.get('hasse') === '3d' : localStorage.getItem('hr_retro_h3') === '1', PX3D = null, PX3D_LADDAR = null;
+// kort #1262: ?hasse=mall = 3D-pixel-arken med Pixelorama-mallens huvud + palett (fabrik.js läser ark_mall.*)
+const MALL = Q.get('hasse') === 'mall';
+let H3 = Q.has('hasse') ? (Q.get('hasse') === '3d' || MALL) : localStorage.getItem('hr_retro_h3') === '1', PX3D = null, PX3D_LADDAR = null;
 function laddaPx3d() {
   if (FAB_PA) return FAB_LADDAR;                     // kort #1161 (val a): färdiga ark – three.js/GLB laddas aldrig i telefonen
   if (PX3D || PX3D_LADDAR) return PX3D_LADDAR;
@@ -447,7 +449,7 @@ function laddaPx3d() {
   return PX3D_LADDAR;
 }
 function hTxt() {
-  $('#bHasse').textContent = 'HASSE: ' + (H3 ? ((FAB_PA ? FAB : PX3D) ? '3D-PIXEL' : '3D LADDAR…') : '2D-PIXEL');
+  $('#bHasse').textContent = 'HASSE: ' + (H3 ? ((FAB_PA ? FAB : PX3D) ? (MALL ? 'MALL' : '3D-PIXEL') : '3D LADDAR…') : '2D-PIXEL');
   $('#bH3').textContent = H3 ? '3D' : '2D';
 }
 function satH3(v) { H3 = v; localStorage.setItem('hr_retro_h3', v ? '1' : '0'); if (v) laddaPx3d().then(hTxt); hTxt(); }

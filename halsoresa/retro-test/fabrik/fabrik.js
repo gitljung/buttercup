@@ -4,6 +4,7 @@
 //   ovningar/<id>/ark.png+json – färdigrenderat pixel-3D-ark (24 fps) + klotets bana i pixlar
 // Arken ritas vid bygget (~/code/hasse3d/fabrik/arkbygge) – telefonen laddar bara PNG, ingen three.js/GLB.
 const BAS = new URL('./', import.meta.url).href;
+const HASSE = new URLSearchParams(location.search).get('hasse');   // kort #1262: 'mall' = Pixelorama-mallens huvud
 const bild = src => new Promise((ok, fel) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fel; i.src = src; });
 const json = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 
@@ -11,7 +12,10 @@ export async function ladda(passId = 'b') {
   const pass = await json(`${BAS}pass/${passId}.json`);
   const ovn = {};
   await Promise.all(pass.ovningar.map(async ({ id }) => {
-    const [o, m, im] = await Promise.all([json(`${BAS}ovningar/${id}/ovning.json`), json(`${BAS}ovningar/${id}/ark.json`), bild(`${BAS}ovningar/${id}/ark.png`)]);
+    // kort #1262: ?hasse=mall = Pixelorama-mallens huvud + palett (ark_mall.*) där det finns, annars fabrikens vanliga ark
+    let ark = 'ark';
+    if (HASSE === 'mall') ark = await fetch(`${BAS}ovningar/${id}/ark_mall.json`, { method: 'HEAD', cache: 'no-cache' }).then(r => r.ok ? 'ark_mall' : 'ark', () => 'ark');
+    const [o, m, im] = await Promise.all([json(`${BAS}ovningar/${id}/ovning.json`), json(`${BAS}ovningar/${id}/${ark}.json`), bild(`${BAS}ovningar/${id}/${ark}.png`)]);
     ovn[id] = { ...o, ark: m, img: im, fasFn: hallFas(o.t, o.hall || []) };
   }));
   return { pass, ovn, rita };
