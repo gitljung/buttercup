@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070709">
+<link rel="icon" href="../icon-192.png">
+<title>Hasses Hälsoresa · ASCII · 15 min helkropp</title>
+<!-- Kort #1268: Hasse i en boxningsring av tecken. Egen sida – live-appen (/halsoresa/) och retro-test är orörda. Ljusarken byggs i ~/code/hasse3d/fabrik/ascii. -->
+<style>
+@font-face{font-family:JBM;src:url(fonts/JetBrainsMono.woff2) format('woff2');font-weight:100 800;font-display:block}
+:root{--bg:#070709;--ljus:#f6f1e4;--gul:#ffd628;--rod:#ff4a3c;--bla:#8fb4ff;--dov:#a29f9a;--sida:max(16px,env(safe-area-inset-left))}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ljus);overflow:hidden;font-family:JBM,ui-monospace,monospace;font-variant-ligatures:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#scen{position:fixed;inset:0;width:100%;height:100%;display:block}
+.lager{position:fixed;left:var(--sida);right:max(16px,env(safe-area-inset-right))}
+#hud{top:max(12px,env(safe-area-inset-top));font-size:13px;font-weight:700;line-height:1.5}
+#hud .rad{display:flex;justify-content:space-between;gap:12px}
+#hud .bar{white-space:pre;overflow:hidden;color:var(--gul);letter-spacing:0}
+#hud .bar span{color:#5d5b62}
+#rub{top:calc(max(12px,env(safe-area-inset-top)) + 50px);margin:0;font-weight:800;line-height:.98;letter-spacing:-.035em;white-space:pre;text-shadow:0 0 18px var(--bg),0 0 6px var(--bg),0 2px 0 var(--bg)}
+#rub i{font-style:normal;color:var(--rod)}
+#rub .nasta{color:var(--gul)}
+#fas{text-align:center;font-weight:800;font-size:17px;letter-spacing:.02em;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg)}
+.lab{position:fixed;font-size:13px;font-weight:700;color:var(--dov);white-space:pre;text-shadow:0 0 5px var(--bg)}
+.lab b{color:var(--ljus);font-weight:800}
+#kn{bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:6px}
+button{font:700 15px JBM,monospace;color:var(--ljus);background:transparent;border:0;min-height:48px;padding:0 4px;cursor:pointer;white-space:pre}
+button::before{content:'[ ';color:var(--rod)}button::after{content:' ]';color:var(--rod)}
+@media (hover:hover){button:hover{color:var(--bg);background:var(--ljus)}}
+button:active{color:var(--bg);background:var(--gul)}
+button:focus-visible{outline:2px solid var(--gul);outline-offset:2px}
+#start,#slut{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:max(26px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) var(--sida);background:linear-gradient(rgba(7,7,9,.72),rgba(7,7,9,0) 38%,rgba(7,7,9,0) 58%,rgba(7,7,9,.93) 74%)}
+h1{margin:0;font-weight:800;font-size:min(15.6vw,112px);line-height:.95;letter-spacing:-.04em}
+h1 small{display:block;font-size:15px;letter-spacing:0;line-height:1.5;margin-bottom:10px;font-weight:700}
+h1 i{font-style:normal;color:var(--rod)}
+.info{font-size:14px;line-height:1.55;margin:0 0 14px;font-weight:500;max-width:62ch}
+.info b{font-weight:800;color:var(--gul)}
+button.stor{font-size:21px;font-weight:800;color:var(--bg);background:var(--gul);width:100%;min-height:60px;max-width:420px}
+button.stor::before,button.stor::after{color:var(--bg)}
+button.stor:disabled{background:#4a4850;color:var(--ljus)}
+[hidden]{display:none!important}
+.dolj{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body:not(.kor) .spel{visibility:hidden}
+@media (min-aspect-ratio:85/100){
+  :root{--sida:max(32px,env(safe-area-inset-left))}
+  #hud{right:32px;font-size:clamp(12px,1.9vh,15px)}#hud .rad{justify-content:flex-start;gap:4ch}
+  #kn{justify-content:flex-start;gap:14px}
+  #start,#slut{background:linear-gradient(90deg,rgba(7,7,9,.9),rgba(7,7,9,.55) 34%,rgba(7,7,9,0) 52%);padding-right:32px}
+  h1{font-size:min(7vw,16vh)}.info{max-width:44ch}
+}
+</style>
+</head>
+<body>
+<canvas id="scen" role="img" aria-label="Hasse visar övningen i en boxningsring ritad med tecken"></canvas>
+<div id="hud" class="lager spel"><div class="rad"><span id="rond"></span><span id="kvar"></span></div><div class="bar" id="bar" aria-hidden="true"></div></div>
+<h2 id="rub" class="lager spel" aria-hidden="true"></h2>
+<div id="fas" class="lager spel" aria-hidden="true"></div>
+<div id="lR" class="lab spel"></div><div id="lT" class="lab spel"></div>
+<div id="kn" class="lager spel"><button id="bPaus">PAUS</button><button id="bSkip">HOPPA</button><button id="bLjud">LJUD PÅ</button></div>
+<div id="start"><h1><small>HASSES HÄLSORESA</small>3 ROUNDS<br>1 BELL<i>.</i></h1>
+  <div><p class="info" id="info"></p><button class="stor" id="bStart" disabled>LADDAR</button></div></div>
+<div id="slut" hidden><h1><small>HASSES HÄLSORESA</small>STILL<br>STANDING<i>.</i></h1><div><p class="info" id="slutT"></p><button class="stor" id="bIgen">EN GÅNG TILL</button></div></div>
+<div class="dolj" aria-live="polite" id="live"></div>
+<script type="module">
+import { Ascii, ladda } from './ascii.js?v=3';
+const $ = s => document.getElementById(s), Q = new URLSearchParams(location.search), FART = Math.max(.25, Math.min(20, +Q.get('fart') || 1));
+const LUGN = matchMedia('(prefers-reduced-motion: reduce)').matches, p2 = n => String(Math.max(0, n)).padStart(2, '0'), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+window.__err = null; addEventListener('error', e => { window.__err = String(e.message); }); addEventListener('unhandledrejection', e => { window.__err = String(e.reason); });
+const ORDNA = s => s.replace(/▼/g, 'v').replace(/▲/g, '^').replace(/●/g, 'o');
+
+// ---------- passet: en enda tid T styr allt (steg, reps, rubriker) ----------
+const REDO = 6; let D, ST = [], SLUT = 0, T = 0, KOR = false, PAUS = false, FORRA = null;
+function plan() {
+  const P = D.pass, L = [{ typ: 'redo', id: P.ovningar[0], varv: 1, d: REDO }];
+  for (let v = 1; v <= P.varv; v++) P.ovningar.forEach((id, i) => {
+    L.push({ typ: 'jobb', id, varv: v, i, d: P.jobb, reps: Math.floor(P.jobb / D.ovn[id].t + 1e-6) });
+    const sist = v === P.varv && i === P.ovningar.length - 1, ny = i === P.ovningar.length - 1;
+    L.push({ typ: 'vila', id: sist ? id : P.ovningar[(i + 1) % P.ovningar.length], varv: v + (ny && !sist ? 1 : 0), i, d: P.vila, sist, ny: ny && !sist });
+  });
+  let t = 0; for (const s of L) { s.t0 = t; t += s.d; } SLUT = t; return L;
+}
+const steg = t => { let i = 0; while (i < ST.length - 1 && t >= ST[i].t0 + ST[i].d) i++; return i; };
+
+// ---------- ljud (WebAudio, inga filer) ----------
+let AC = null, LJUD = localStorage.getItem('hr_ascii_ljud') !== '0';
+const ac = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} return AC; };
+function ton(f, t0, d, v, typ = 'sine') { if (!AC || !LJUD) return; const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + t0; o.type = typ; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .05); }
+const gong = n => { for (let i = 0; i < n; i++) for (const [m, v, d] of [[1, .2, 1.5], [2.41, .11, 1.1], [3.9, .07, .7], [5.6, .05, .35]]) ton(620 * m, i * .32, d, v); };
+const klapp = () => [0, .16, .32].forEach(t => { ton(1150, t, .05, .16, 'square'); ton(420, t, .06, .2, 'triangle'); });
+const tick = () => { ton(1650, 0, .05, .07, 'triangle'); }, nedr = () => ton(740, 0, .12, .14, 'triangle');
+
+// ---------- layout ----------
+const A = new Ascii($('scen'), LUGN); let L = {};
+function layout() {
+  A.storlek(); const c = A.cw / A.dpr, h = A.ch / A.dpr, ox = A.off[0] / A.dpr, oy = A.off[1] / A.dpr, { K, R } = A, H = innerHeight;
+  if (A.staende) {
+    const sif = L.sif = Math.max(9, Math.min(15, Math.round(R * .118))), knR = Math.ceil(64 / h);
+    L.sifY = R - knR - sif - 1; const labY = L.sifY - Math.ceil(24 / h); L.tempoY = labY - 2;
+    const fot = L.tempoY - 13; A.bygg(K >> 1, fot, Math.min(Math.round(200 / h), fot - 50)); L.repsX = 4; L.tidX = K - 4;
+    const y = oy + labY * h + 2; $('lR').style.cssText = `left:${ox + 4 * c}px;top:${y}px`; $('lT').style.cssText = `right:${innerWidth - ox - (K - 4) * c}px;top:${y}px`;
+    $('fas').style.cssText = `top:${oy + (L.tempoY - 3.6) * h}px`; L.tempo = [Math.round(K / 2 - 30), 60];
+  } else {
+    const fot = R - 13; A.bygg(K >> 1, fot, 3); const sif = L.sif = 16; L.tidX = K - 6; L.repsX = K - 6; L.sifY = Math.round(R * .17); L.repsY = L.sifY + sif + 7;
+    const hx = innerWidth - ox - (K - 6) * c; $('lT').style.cssText = `right:${hx}px;top:${oy + L.sifY * h - 24}px`; $('lR').style.cssText = `right:${hx}px;top:${oy + L.repsY * h - 24}px`;
+    L.tempoY = R - 5; L.tempo = [(K >> 1) - 30, 60]; $('fas').style.cssText = `top:${oy + (R - 3.5) * h}px;left:${ox + ((K >> 1) - 40) * c}px;right:auto;width:${80 * c}px;font-size:${Math.max(13, h * 1.35)}px`;
+  }
+  RUBN = ''; 
+}
+let RUBN = '';
+// rubriken "knackas fram": rätt bokstav landar från vänster, resten är brus
+// Når rubriken skulle ligga över Hasse krymper den till en rad efter 4 sekunder.
+function rubrik(rader, alder, o) {
+  const nasta = rader[0].startsWith('NEXT:');
+  if (o && alder > 4 && A.staende && rader.length > 1) { const st = Math.min(104, (innerWidth - 32) / (Math.max(...rader.map(r => r.length)) * .565)); if (62 + rader.length * st * .98 > (A.off[1] + (A.fot - o.ark.golv) * A.ch) / A.dpr + 6) { rader = [rader.join(' ')]; alder -= 4; } }
+  const len = Math.max(...rader.map(r => r.length)), bred = A.staende ? innerWidth - 32 : innerWidth * .30, st = Math.min(A.staende ? 104 : innerHeight * .19, bred / (len * .565)), klar = LUGN ? 1e9 : Math.floor(alder / .028);
+  let n = 0; const br = "#%&@$*+=<>/";
+  const h = rader.map((r, i) => { let ut = ''; for (const c of r) { const k = n++; ut += k < klar || c === ' ' ? (c === '.' ? '<i>.</i>' : esc(c)) : k < klar + 5 ? esc(br[(k * 7 + klar * 3) % br.length]) : ' '; } return i === 0 && nasta && klar >= 5 ? `<span class="nasta">NEXT:</span>${ut.slice(5)}` : ut; }).join('\n');
+  if (h !== RUBN) { RUBN = h; $('rub').style.fontSize = st + 'px'; $('rub').innerHTML = h; }
+}
+const SATT = {}; const txt = (id, h) => { if (SATT[id] !== h) { SATT[id] = h; $(id).innerHTML = h; } };
+
+// ---------- en bildruta av passet vid tiden T ----------
+function rita(T, tb) {
+  const i = steg(T), s = ST[i], el = T - s.t0, o = D.ovn[s.id], P = D.pass, kvar = s.d - el, jobb = s.typ === 'jobb';
+  const stot = jobb ? Math.max(0, 1 - el / 1.2) : 0, stam = jobb ? .35 + .65 * Math.max(0, 1 - el / 3) : s.typ === 'vila' ? .15 + .6 * Math.max(0, 1 - el / 3) : .2;
+  A.borja(tb, stam); A.rep(A.buf, tb, stot);
+  let fas = 0, rep = 0;
+  if (jobb) { rep = Math.min(s.reps, Math.floor(el / o.t + 1e-6)); let p = (el / o.t) % 1; if (o.vand && el >= s.d / 2) p = 1 - p; fas = A.hasse(o, p, 1); }
+  else if (s.sist) A.hasse(D.ovn[s.id], 0, .85);
+  else A.hasse(o, tb / (o.t * 1.6), .62);
+  // siffrorna i tecken
+  const sek = Math.ceil(kvar - 1e-6), f = jobb ? (sek <= 3 ? [255, 84, 66] : [255, 214, 40]) : sek <= 3 && !s.sist ? [255, 84, 66] : [143, 180, 255];
+  A.siffror(p2(sek), L.tidX, L.sifY, L.sif, f, 1);
+  if (A.staende) A.siffror(jobb ? p2(rep) : p2(s.sist ? 0 : D.pass.jobb / o.t | 0), L.repsX, L.sifY, L.sif, jobb ? [246, 241, 228] : [120, 118, 126]);
+  else A.siffror(jobb ? p2(rep) : p2(s.sist ? 0 : D.pass.jobb / o.t | 0), L.repsX, L.repsY, L.sif, jobb ? [246, 241, 228] : [120, 118, 126], 1);
+  if (jobb) { const [x, w] = L.tempo, n = Math.round((el / o.t % 1) * (w - 2)); A.text(A.buf, '[' + '='.repeat(n) + '>' + ' '.repeat(Math.max(0, w - 3 - n)) + ']', x, L.tempoY, [255, 214, 40]); A.text(A.buf, '.'.repeat(Math.max(0, w - 3 - n)), x + n + 2, L.tempoY, [98, 96, 104]); }
+  A.visa();
+  // text i samma typsnitt
+  const varv = s.varv, nr = ST.slice(0, i + 1).filter(x => x.typ === 'jobb').length, tot = P.varv * P.ovningar.length, B = Math.max(20, Math.min(tot * 3, Math.floor((innerWidth - 40) / 8.2) - 2)), full = Math.round((jobb ? nr - 1 + el / s.d : nr) / tot * B);
+  txt('rond', `ROUND ${varv}/${P.varv}`); const r = Math.max(0, SLUT - Math.max(T, REDO)); txt('kvar', `KVAR ${p2(Math.floor(Math.ceil(r) / 60))}:${p2(Math.ceil(r) % 60)}`);
+  txt('bar', '[' + '#'.repeat(full) + '<span>' + '.'.repeat(B - full) + '</span>]');
+  txt('lT', jobb ? 'SEK KVAR' : s.typ === 'redo' ? 'START OM' : 'VILA'); txt('lR', jobb ? `REPS AV <b>${s.reps}</b>` : s.sist ? 'REPS' : 'NÄSTA: REPS');
+  let ft = ''; if (jobb) { for (const [a, t] of o.skyltar) if (fas >= a) ft = ORDNA(t); if (o.vand && el >= s.d / 2 - .2 && el < s.d / 2 + 2.4) ft = '<- BYT HÅLL ->'; } else if (o.tips && !s.sist) ft = o.tips.toUpperCase(); txt('fas', esc(ft));
+  const nasta = o.rubrik.map((x, k) => (k ? '' : 'NEXT: ') + x.replace(/\.$/, ''));
+  if (s.typ === 'redo') el < 2.6 ? rubrik([`ROUND ${varv}.`], el) : rubrik(nasta, el - 2.6, o);
+  else if (jobb) rubrik(o.rubrik, el, o);
+  else if (s.sist) el < 4 ? rubrik(['BREATHE.'], el) : rubrik(['WALK', 'IT OFF.'], el - 4);
+  else if (s.ny && kvar < 4) rubrik([`ROUND ${varv}.`], 4 - kvar);
+  else el < 3 ? rubrik(['BREATHE.'], el) : rubrik(nasta, el - 3, o);
+  return { i, s, rep, sek };
+}
+function handelser(r) {   // ljud + skärmläsare när något ändras
+  const f = FORRA; FORRA = r; if (!f) return;
+  if (r.i !== f.i) { gong(r.s.typ === 'jobb' ? 1 : r.s.ny ? 3 : 2); const o = D.ovn[r.s.id]; $('live').textContent = r.s.typ === 'jobb' ? `${o.kort}, ${r.s.d} sekunder` : r.s.sist ? 'Sista vilan. Andas ut.' : `Vila. Nästa: ${o.kort}`; return; }
+  if (r.s.typ === 'jobb' && r.rep > f.rep) tick();
+  if (r.sek !== f.sek) { if (r.s.typ === 'jobb' && r.sek === 10) klapp(); if (r.sek <= 3 && r.sek > 0) nedr(); }
+}
+
+// ---------- slinga ----------
+let F0 = 0, TB = 0, SENAST = 0, MS = 0;
+function ram(ts) {
+  requestAnimationFrame(ram); if (window.__film) return;
+  const dt = F0 ? Math.min(.25, (ts - F0) / 1000) : 0; F0 = ts; TB += dt; if (KOR && !PAUS) T += dt * FART;
+  if (ts - SENAST < 30) return; SENAST = ts; const t0 = performance.now();
+  if (KOR) { if (T >= SLUT) return slut(); if (PAUS) return; handelser(rita(T, TB)); }
+  else if (D) { const id = D.pass.ovningar[Math.floor(TB / 6) % D.pass.ovningar.length], o = D.ovn[id]; A.borja(TB, .3); A.rep(A.buf, TB, 0); A.hasse(o, TB / o.t); A.visa(); }
+  MS = MS * .95 + (performance.now() - t0) * .05;
+}
+let VAK = null; const vaken = async () => { try { VAK = await navigator.wakeLock.request('screen'); } catch (e) {} };
+function starta() {
+  ac(); ST = plan(); T = 0; FORRA = null; PAUS = false; KOR = true; const j = Q.get('ovn') && ST.find(s => s.typ === 'jobb' && s.id === Q.get('ovn')); if (j) T = j.t0;
+  if (Q.has('t')) T = +Q.get('t'); $('bPaus').textContent = 'PAUS'; $('start').hidden = true; $('slut').hidden = true; document.body.classList.add('kor'); gong(1); vaken();
+}
+function slut() { KOR = false; gong(3); document.body.classList.remove('kor'); const j = ST.filter(s => s.typ === 'jobb'); $('slutT').innerHTML = `<b>${D.pass.varv}</b> ronder, <b>${j.length}</b> övningar à ${D.pass.jobb} sekunder, ungefär <b>${j.reduce((a, s) => a + s.reps, 0)}</b> reps. Bra jobbat!`; $('slut').hidden = false; if (VAK) VAK.release().catch(() => {}); }
+const pausa = v => { if (!KOR) return; PAUS = v; txt('bPaus', PAUS ? 'FORTSÄTT' : 'PAUS'); if (!v) { ac(); vaken(); } };
+$('bStart').onclick = $('bIgen').onclick = starta; $('bPaus').onclick = () => pausa(!PAUS);
+$('bSkip').onclick = () => { const s = ST[steg(T)]; T = s.t0 + s.d; if (PAUS && T < SLUT) handelser(rita(T, TB)); };
+const lj = () => $('bLjud').textContent = LJUD ? 'LJUD PÅ' : 'LJUD AV'; $('bLjud').onclick = () => { LJUD = !LJUD; localStorage.setItem('hr_ascii_ljud', LJUD ? '1' : '0'); lj(); ac(); tick(); }; lj();
+addEventListener('keydown', e => { if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return; if (e.key === ' ') { e.preventDefault(); KOR ? pausa(!PAUS) : D && starta(); } if (e.key === 'ArrowRight' && KOR) $('bSkip').click(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pausa(true); });   // skärmen släckt = klockan står
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (KOR && PAUS) rita(T, TB); }, 80); });
+
+try {
+  await document.fonts.load('800 20px JBM', 'ABC0');
+  layout(); D = await ladda('data/pass_b.json', (n, m) => { $('bStart').textContent = `LADDAR ${n}/${m}`; });
+  const P = D.pass; ST = plan(); $('info').innerHTML = `<b>${Math.round((SLUT - REDO) / 60)} min.</b> ${P.ovningar.map((i, k) => { const n = D.ovn[i].kort.toLowerCase(); return k ? n : n[0].toUpperCase() + n.slice(1); }).join(', ')}. ${P.jobb} sekunder jobb, ${P.vila} sekunder vila.`;
+  $('bStart').disabled = false; $('bStart').textContent = 'STARTA'; requestAnimationFrame(ram); if (Q.has('auto')) starta(); window.__ready = true;
+} catch (e) { window.__err = String(e); $('info').textContent = 'Det gick inte att ladda passet. Ladda om sidan – hjälper inte det behövs en nyare webbläsare.'; $('bStart').textContent = 'FEL'; console.error(e); }
+window.__ascii = { A, rita, starta, layout, pausa, plan: () => ST, get T() { return T; }, set T(v) { T = v; FORRA = null; }, get ms() { return MS; }, get slut() { return SLUT; }, get D() { return D; } };
+</script>
+</body>
+</html>
